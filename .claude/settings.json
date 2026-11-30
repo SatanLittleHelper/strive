@@ -9,6 +9,16 @@
             "command": "node \"$CLAUDE_PROJECT_DIR/.claude/ai-dev-kit/rules/hooks/enforce-commit-rules.js\""
           }
         ]
+      },
+      {
+        "matcher": "Bash",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "if [ -f \"$CLAUDE_PROJECT_DIR/.claude/ai-dev-kit/rules/hooks/flow-guard.js\" ]; then node \"$CLAUDE_PROJECT_DIR/.claude/ai-dev-kit/rules/hooks/flow-guard.js\"; fi",
+            "timeout": 10
+          }
+        ]
       }
     ],
     "SessionStart": [
@@ -17,6 +27,26 @@
           {
             "type": "command",
             "command": "if [ -f \"$CLAUDE_PROJECT_DIR/.claude/ai-dev-kit/rules/hooks/kit-sync.js\" ]; then node \"$CLAUDE_PROJECT_DIR/.claude/ai-dev-kit/rules/hooks/kit-sync.js\" --agent claude; else echo '{\"systemMessage\":\"ai-dev-kit: submodule .claude/ai-dev-kit не инициализирован. Выполни: git submodule update --init .claude/ai-dev-kit\"}'; fi",
+            "timeout": 10
+          }
+        ]
+      },
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "if [ -f \"$CLAUDE_PROJECT_DIR/.claude/ai-dev-kit/rules/hooks/flow-guard.js\" ]; then node \"$CLAUDE_PROJECT_DIR/.claude/ai-dev-kit/rules/hooks/flow-guard.js\"; fi",
+            "timeout": 10
+          }
+        ]
+      }
+    ],
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "if [ -f \"$CLAUDE_PROJECT_DIR/.claude/ai-dev-kit/rules/hooks/flow-guard.js\" ]; then node \"$CLAUDE_PROJECT_DIR/.claude/ai-dev-kit/rules/hooks/flow-guard.js\"; fi",
             "timeout": 10
           }
         ]
@@ -31,7 +61,8 @@
     "angular-best-practices@ai-dev-kit": true,
     "nestjs-best-practices@ai-dev-kit": true,
     "superpowers@superpowers-marketplace": true,
-    "plannotator@plannotator": true
+    "plannotator@plannotator": true,
+    "quick-actions@ai-dev-kit": true
   },
   "extraKnownMarketplaces": {
     "ai-dev-kit": {
