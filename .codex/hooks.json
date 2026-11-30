@@ -10,6 +10,39 @@
             "timeout": 10
           }
         ]
+      },
+      {
+        "matcher": "startup",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "f=\"$(git rev-parse --show-toplevel)/.claude/ai-dev-kit/rules/hooks/flow-guard.js\"; if [ -f \"$f\" ]; then node \"$f\"; fi",
+            "timeout": 10
+          }
+        ]
+      }
+    ],
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "f=\"$(git rev-parse --show-toplevel)/.claude/ai-dev-kit/rules/hooks/flow-guard.js\"; if [ -f \"$f\" ]; then node \"$f\"; fi",
+            "timeout": 10
+          }
+        ]
+      }
+    ],
+    "PreToolUse": [
+      {
+        "matcher": "Bash",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "f=\"$(git rev-parse --show-toplevel)/.claude/ai-dev-kit/rules/hooks/flow-guard.js\"; if [ -f \"$f\" ]; then node \"$f\"; fi",
+            "timeout": 10
+          }
+        ]
       }
     ]
   }
