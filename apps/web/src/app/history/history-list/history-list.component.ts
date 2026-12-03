@@ -1,13 +1,12 @@
 import { DatePipe } from '@angular/common';
-import { ChangeDetectionStrategy, Component, computed, inject } from '@angular/core';
+import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { TuiTitle } from '@taiga-ui/core';
 import { TuiBadge, TuiSkeleton } from '@taiga-ui/kit';
 import { TuiCardLarge, TuiHeader } from '@taiga-ui/layout';
-import { getResourceViewState } from '../../api/resource-view-state';
+import type { SessionListResponse } from '@strive/api-interfaces';
 import { SessionsService } from '../../sessions';
-import { EmptyStateComponent } from '../../shared/empty-state';
-import { ErrorStateComponent } from '../../shared/error-state';
+import { ResourceStateComponent } from '../../shared/resource-state';
 import { formatSessionSummary } from '../format-session-summary';
 import { SESSION_DATE_FORMAT, SKELETON_ROWS } from '../history.constants';
 
@@ -15,8 +14,7 @@ import { SESSION_DATE_FORMAT, SKELETON_ROWS } from '../history.constants';
   selector: 'app-history-list',
   imports: [
     DatePipe,
-    EmptyStateComponent,
-    ErrorStateComponent,
+    ResourceStateComponent,
     RouterLink,
     TuiBadge,
     TuiCardLarge,
@@ -34,10 +32,7 @@ export class HistoryListComponent {
   protected readonly dateFormat = SESSION_DATE_FORMAT;
   protected readonly formatSessionSummary = formatSessionSummary;
 
-  protected readonly state = computed(() =>
-    getResourceViewState({
-      status: this.sessions.status(),
-      isEmpty: !this.sessions.hasValue() || this.sessions.value().sessions.length === 0,
-    }),
-  );
+  // ответ — объект { sessions }, а не массив, поэтому предикат пустоты свой
+  protected readonly isListEmpty = (value: SessionListResponse | undefined): boolean =>
+    (value?.sessions.length ?? 0) === 0;
 }

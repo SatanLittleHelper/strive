@@ -26,7 +26,7 @@
 
 ## Список задач
 
-- [ ] S1 — [web] Списки: `history-list` и `workout-list` на `app-resource-state` (Jira: TBD) (est: 1–2д / agent: 0.5–1д) (depends: workout-feedback:H1)
+- [x] S1 — [web] Списки: `history-list` и `workout-list` на `app-resource-state` (Jira: TBD) (est: 1–2д / agent: 0.5–1д) (depends: workout-feedback:H1)
 - [ ] S2 — [web] Расширение компонента проекцией `[empty]`/`[error]` и переход страниц деталей `workout-details` и `history-details` (состояние «не найдено» вместо ошибки) (Jira: TBD) (est: 1–2.5д / agent: 0.5–1.2д) (depends: workout-feedback:H1)
 - [ ] S3 — [web] `active-session` на `app-resource-state`: пустое состояние со ссылкой «Выбрать тренировку» (Jira: TBD) (est: 1–2д / agent: 0.5–1д) (depends: S2)
 
@@ -36,7 +36,7 @@
 | -------------------------- | ------- | --------- |
 | Сумма по шагам             | 3–6.5д  | 1.5–3.2д  |
 | Критический путь (S2 → S3) | 2–4.5д  | 1–2.2д    |
-| Осталось (незакрытые шаги) | 3–6.5д  | 1.5–3.2д  |
+| Осталось (незакрытые шаги) | 2–4.5д  | 1–2.2д    |
 
 Допущения: см. `Context`. Суммы — простое сложение диапазонов, это грубая оценка. Зависимости от `workout-feedback:H1` в критический путь не входят.
 

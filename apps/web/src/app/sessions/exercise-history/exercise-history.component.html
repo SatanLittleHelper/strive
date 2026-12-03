@@ -38,22 +38,24 @@
 	}
 	<app-resource-state
 		emptyMessage="Это упражнение ещё не выполнялось"
-		[state]="viewState()"
-		(retry)="retry.emit()"
+		[isEmpty]="isHistoryEmpty"
+		[resource]="resource()"
 	>
-		@for (group of groups(); track group.sessionId) {
-			<div
-				appearance="neutral"
-				class="grid gap-2"
-				role="group"
-				tuiCardLarge
-				[attr.aria-label]="group.finishedAt | date: dateFormat"
-			>
-				<p tuiTitle>{{ group.finishedAt | date: dateFormat }}</p>
-				@for (set of group.sets; track set.setNumber) {
-					<ng-container [ngTemplateOutlet]="setRow" [ngTemplateOutletContext]="{ $implicit: set }" />
-				}
-			</div>
-		}
+		<ng-template #readyContent>
+			@for (group of groups(); track group.sessionId) {
+				<div
+					appearance="neutral"
+					class="grid gap-2"
+					role="group"
+					tuiCardLarge
+					[attr.aria-label]="group.finishedAt | date: dateFormat"
+				>
+					<p tuiTitle>{{ group.finishedAt | date: dateFormat }}</p>
+					@for (set of group.sets; track set.setNumber) {
+						<ng-container [ngTemplateOutlet]="setRow" [ngTemplateOutletContext]="{ $implicit: set }" />
+					}
+				</div>
+			}
+		</ng-template>
 	</app-resource-state>
 </section>
