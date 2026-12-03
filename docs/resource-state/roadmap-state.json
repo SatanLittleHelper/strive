@@ -1,7 +1,7 @@
 {
   "feature": "resource-state",
   "roadmapPath": "docs/resource-state/2026-11-18-resource-state-roadmap.md",
-  "updatedAt": "2026-11-18T00:00:00.000Z",
+  "updatedAt": "2026-12-03T14:55:38.958Z",
   "steps": [
     {
       "id": "S1",
@@ -9,14 +9,20 @@
       "ticket": "TBD",
       "dependsOn": ["workout-feedback:H1"],
       "estimate": {
-        "manual": { "min": 1, "max": 2 },
-        "agent": { "min": 0.5, "max": 1 },
+        "manual": {
+          "min": 1,
+          "max": 2
+        },
+        "agent": {
+          "min": 0.5,
+          "max": 1
+        },
         "basis": "initial",
         "actualDays": null
       },
-      "stepFolder": null,
-      "status": "not-started",
-      "specPath": null,
+      "stepFolder": "docs/resource-state/steps/lists/",
+      "status": "implemented",
+      "specPath": "docs/resource-state/steps/lists/2026-11-30-lists-design.md",
       "testPlanPath": null,
       "planPath": null
     },
@@ -26,14 +32,20 @@
       "ticket": "TBD",
       "dependsOn": ["workout-feedback:H1"],
       "estimate": {
-        "manual": { "min": 1, "max": 2.5 },
-        "agent": { "min": 0.5, "max": 1.2 },
+        "manual": {
+          "min": 1,
+          "max": 2.5
+        },
+        "agent": {
+          "min": 0.5,
+          "max": 1.2
+        },
         "basis": "initial",
         "actualDays": null
       },
-      "stepFolder": null,
-      "status": "not-started",
-      "specPath": null,
+      "stepFolder": "docs/resource-state/steps/details/",
+      "status": "spec-validated",
+      "specPath": "docs/resource-state/steps/details/2026-11-30-details-design.md",
       "testPlanPath": null,
       "planPath": null
     },
@@ -43,14 +55,20 @@
       "ticket": "TBD",
       "dependsOn": ["S2"],
       "estimate": {
-        "manual": { "min": 1, "max": 2 },
-        "agent": { "min": 0.5, "max": 1 },
+        "manual": {
+          "min": 1,
+          "max": 2
+        },
+        "agent": {
+          "min": 0.5,
+          "max": 1
+        },
         "basis": "initial",
         "actualDays": null
       },
-      "stepFolder": null,
-      "status": "not-started",
-      "specPath": null,
+      "stepFolder": "docs/resource-state/steps/active-session/",
+      "status": "spec-validated",
+      "specPath": "docs/resource-state/steps/active-session/2026-11-30-active-session-design.md",
       "testPlanPath": null,
       "planPath": null
     }
