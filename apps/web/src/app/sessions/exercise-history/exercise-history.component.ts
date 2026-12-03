@@ -15,8 +15,7 @@ import {
 import { TuiSwipe, type TuiSwipeEvent } from '@taiga-ui/cdk';
 import { TuiTitle } from '@taiga-ui/core';
 import { TuiCardLarge } from '@taiga-ui/layout';
-import { getResourceViewState } from '../../api/resource-view-state';
-import { ResourceStateComponent } from '../../shared/resource-state';
+import { ResourceStateComponent, type ResourceLike } from '../../shared/resource-state';
 import { HISTORY_DATE_FORMAT } from '../sessions.constants';
 
 const TIME_FORMAT = 'HH:mm';
@@ -46,12 +45,17 @@ export class ExerciseHistoryComponent {
   readonly editSet = output<number>();
   readonly retry = output<void>();
 
-  protected readonly viewState = computed(() =>
-    getResourceViewState({
-      status: this.status(),
-      isEmpty: this.groups().length === 0 && this.today() === null,
-    }),
-  );
+  // собственного ресурса у виджета нет: статус и данные приходят inputs'ами родителя,
+  // оборачиваем их в ResourceLike, чтобы состояние считал общий компонент
+  protected readonly resource = computed<ResourceLike<ExerciseHistoryEntry[]>>(() => ({
+    status: this.status,
+    hasValue: () => true,
+    value: () => this.groups(),
+    reload: () => this.retry.emit(),
+  }));
+
+  protected readonly isHistoryEmpty = (groups: ExerciseHistoryEntry[] | undefined): boolean =>
+    (groups?.length ?? 0) === 0 && this.today() === null;
 
   protected readonly dateFormat = HISTORY_DATE_FORMAT;
   protected readonly timeFormat = TIME_FORMAT;

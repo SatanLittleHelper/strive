@@ -1,5 +1,6 @@
 import { expect, test, type Page } from '@playwright/test';
 import { API_URL, LEGS_WORKOUT_LINK, MOBILE_VIEWPORT } from './e2e.constants';
+import { fulfillAfterDelay } from './support/history.fixtures';
 
 const HTTP_NOT_FOUND = 404;
 const HTTP_BAD_REQUEST = 400;
@@ -64,6 +65,17 @@ test.describe('каталог с мокнутым API', () => {
     await expect(page.getByRole('link', { name: /Тренировка A/ })).toContainText('Ноги и грудь');
     await expect(page.getByRole('link', { name: /Тренировка A/ })).toContainText('2 упражнения');
     await expect(page.getByRole('link', { name: /Тренировка B/ })).toContainText('1 упражнение');
+  });
+
+  test('при загрузке каталога виден статус «Загрузка тренировок» со скелетонами', async ({
+    page,
+  }) => {
+    await page.route('**/api/workouts', (route) => fulfillAfterDelay(route, SUMMARIES));
+    await page.goto('/workouts');
+
+    const status = page.getByRole('status', { name: 'Загрузка тренировок' });
+    await expect(status).toBeVisible();
+    await expect(status.locator('[aria-hidden="true"]')).toHaveCount(3);
   });
 
   test('пустой каталог показывает пустое состояние', async ({ page }) => {

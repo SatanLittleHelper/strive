@@ -1,4 +1,4 @@
-@switch (state()) {
+@switch (viewState()) {
 	@case ('loading') {
 		<div class="grid gap-3" role="status" [attr.aria-label]="loadingLabel()">
 			<span class="sr-only">{{ loadingLabel() }}</span>
@@ -8,7 +8,7 @@
 		</div>
 	}
 	@case ('error') {
-		<app-error-state [message]="errorMessage()" (retry)="retry.emit()" />
+		<app-error-state [message]="errorMessage()" (retry)="retry()" />
 	}
 	@case ('empty') {
 		@if (!hideEmpty()) {
@@ -16,6 +16,7 @@
 		}
 	}
 	@case ('ready') {
-		<ng-content />
+		<ng-container [ngTemplateOutlet]="content()" [ngTemplateOutletContext]="{ $implicit: data() }">
+		</ng-container>
 	}
 }

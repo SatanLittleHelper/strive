@@ -1,32 +1,27 @@
 <section class="grid gap-4">
 	<h1 tuiTitle="l">Тренировки</h1>
-	@switch (state()) {
-		@case ('loading') {
-			<div role="status" aria-label="Загрузка тренировок" class="grid gap-3">
-				@for (row of skeletonRows; track row) {
-					<div aria-hidden="true" appearance="neutral" tuiCardLarge [tuiSkeleton]="true">
-						<header tuiHeader>
-							<h2 tuiTitle>
-								Тренировка
-								<span tuiSubtitle>Описание тренировки</span>
-							</h2>
-						</header>
-					</div>
-				}
+	<app-resource-state
+		emptyMessage="Тренировок пока нет"
+		errorMessage="Не удалось загрузить тренировки"
+		loadingLabel="Загрузка тренировок"
+		[resource]="workouts"
+	>
+		@for (row of skeletonRows; track row) {
+			<div aria-hidden="true" appearance="neutral" loading tuiCardLarge [tuiSkeleton]="true">
+				<header tuiHeader>
+					<h2 tuiTitle>
+						Тренировка
+						<span tuiSubtitle>Описание тренировки</span>
+					</h2>
+				</header>
 			</div>
 		}
-		@case ('error') {
-			<app-error-state message="Не удалось загрузить тренировки" (retry)="workouts.reload()" />
-		}
-		@case ('empty') {
-			<app-empty-state message="Тренировок пока нет" />
-		}
-		@case ('ready') {
+		<ng-template #readyContent let-data>
 			<ul class="grid gap-3">
-				@for (workout of workouts.value(); track workout.id) {
+				@for (workout of data; track workout.id) {
 					<li><app-workout-card [workout]="workout" /></li>
 				}
 			</ul>
-		}
-	}
+		</ng-template>
+	</app-resource-state>
 </section>
