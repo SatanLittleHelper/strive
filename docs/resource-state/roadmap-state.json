@@ -1,7 +1,7 @@
 {
   "feature": "resource-state",
   "roadmapPath": "docs/resource-state/2026-11-18-resource-state-roadmap.md",
-  "updatedAt": "2026-12-03T14:55:38.958Z",
+  "updatedAt": "2026-12-03T16:13:32.497Z",
   "steps": [
     {
       "id": "S1",
@@ -18,10 +18,10 @@
           "max": 1
         },
         "basis": "initial",
-        "actualDays": null
+        "actualDays": 2
       },
       "stepFolder": "docs/resource-state/steps/lists/",
-      "status": "implemented",
+      "status": "closed",
       "specPath": "docs/resource-state/steps/lists/2026-11-30-lists-design.md",
       "testPlanPath": null,
       "planPath": null
