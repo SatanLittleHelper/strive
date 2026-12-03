@@ -16,10 +16,18 @@ These compact guardrails are always in context through `rules/RULES.md`. User in
 - Outside a task (an idea without a ticket, a roadmap draft, a Jira draft, a one-off document): read `rules/skills/document-approval.md` and the content rule of that document: a design — `rules/skills/brainstorming.md` and `superpowers:brainstorming`; a test plan (test-worthy layers only) — `rules/skills/writing-test-plans.md`, which owns that process (there is no skill for it); an implementation plan — `rules/skills/writing-plans.md` and `superpowers:writing-plans`. The order is design → test plan → implementation plan, each with its own approval, and the next document starts automatically after the previous one is saved. Documents are written in Russian — see `rules/base/workflow-and-misc.md` → "Documentation Language"; machine-parsed plan markup stays English (`rules/skills/writing-plans.md`).
 - Before test-worthy implementation: read `rules/base/testing.md` and `rules/base/test-execution-policy.md`, then invoke `superpowers:test-driven-development`. Follow the testing layer table; do not expand it from a generic TDD checklist.
 - Before committing or branching: read `rules/base/git-and-commits.md`. Never commit automatically.
-- Before reading a known file or choosing between Bash and a dedicated tool: apply `rules/base/mcp-tool-priority.md`.
 - Before claiming work complete, fixed, or passing: run the relevant checks and read/apply `rules/skills/verification-before-completion.md`.
 
 This contract only points to the detailed files: read the one that matches the action before you act. If a routed file, skill, mod, plugin, or CLI is unavailable, name it and offer installation or repair using `rules/base/workflow-dependencies.md`. Never skip it silently, reconstruct its content from memory, or report its dependent stage as completed.
+
+## Skill IDs across agents
+
+A kit skill is identified by its folder name (`simplify`, `roadmap`, `forgejo-pr-feedback`, …). How each agent addresses that same skill differs, and these rules and any `flow` work package may write it with or without a plugin prefix:
+
+- **Claude Code / Codex** expose kit skills with the `kit:` plugin prefix (`kit:simplify`) and Superpowers skills with `superpowers:` (`superpowers:brainstorming`).
+- **OpenCode** has no plugin namespaces: a skill's ID is the bare folder name (`simplify`, `brainstorming`) — `kit:` and `superpowers:` do not resolve there.
+
+When you invoke a skill by the name written in a rule or work package and your agent reports it not found, retry it with the plugin prefix added or stripped before concluding the skill is missing. A prefix mismatch is not a missing dependency — do not stop and report `rules/base/workflow-dependencies.md` over it.
 
 ## Always-on conventions
 
@@ -46,7 +54,6 @@ This file is always in context through `rules/RULES.md`. It routes work to detai
 | Test scope, assertions, or coverage                                           | Read `rules/base/testing.md`                                                                                                                                                                                                                          |
 | Test-worthy implementation or bug fix                                         | Read `rules/base/testing.md` and `rules/base/test-execution-policy.md`, then invoke `superpowers:test-driven-development`                                                                                                                             |
 | Commit or branch                                                              | Read `rules/base/git-and-commits.md`                                                                                                                                                                                                                  |
-| Known file path, Bash vs MCP, or dedicated-tool choice                        | Read `rules/base/mcp-tool-priority.md`                                                                                                                                                                                                                |
 | Claim work complete, fixed, or passing                                        | Read `rules/skills/verification-before-completion.md` and run its required checks                                                                                                                                                                     |
 | Test the current changes by hand ("протестируй изменения", "test my changes") | Invoke `testing-changes`                                                                                                                                                                                                                              |
 | Create a PR ("сделай ПР", "open a PR")                                        | In Codex, use the `pr-flow` skill from the `pr-flow` plugin. In Claude Code, follow instructions injected by the `pr-flow` mod. If unavailable, read `rules/base/workflow-dependencies.md`.                                                           |

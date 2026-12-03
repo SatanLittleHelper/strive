@@ -1,0 +1,19 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  "skills": [
+    "./.claude/ai-dev-kit/plugins/kit/skills"
+  ],
+  "commands": {
+    "pr-dashboard": {
+      "description": "Дашборд открытых PR (скилл kit:forgejo-pr-dashboard)",
+      "template": "Вызови скилл `forgejo-pr-dashboard` и покажи дашборд открытых PR текущего проекта. Если ID не найден — пробуй `kit:forgejo-pr-dashboard`.\n\n$ARGUMENTS"
+    },
+    "roadmap": {
+      "description": "Роадмап: status и следующий чекпоинт (скилл kit:roadmap)",
+      "template": "Вызови скилл `roadmap`: покажи `status` и предложи следующий готовый чекпоинт. Если ID не найден — пробуй `kit:roadmap`.\n\n$ARGUMENTS"
+    }
+  },
+  "plugins": [
+    "./.claude/ai-dev-kit/mods/quick-actions-opencode"
+  ]
+}

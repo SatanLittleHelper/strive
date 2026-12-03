@@ -3,15 +3,15 @@
     "profile": "codex",
     "profiles": {
       "codex": {
-        "model": "gpt-6.1-terra",
+        "model": "gpt-6.2-sol",
         "effort": "medium",
         "timeoutMin": 20
       },
       "local": {
-        "model": "YOUR-MODEL",
+        "model": "sgl/qwen3.8-flash-next",
         "provider": {
           "name": "Local",
-          "baseUrl": "https://YOUR-HOST/v1",
+          "baseUrl": "https://llm-api.hse.ru/v1/",
           "envKey": "LOCAL_LLM_API_KEY",
           "wireApi": "responses"
         }
