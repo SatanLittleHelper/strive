@@ -14,6 +14,8 @@
     }
   },
   "plugins": [
-    "./.claude/ai-dev-kit/mods/quick-actions-opencode"
+    "./.claude/ai-dev-kit/mods/quick-actions-opencode",
+    "./.claude/ai-dev-kit/mods/pr-flow-opencode",
+    "./.claude/ai-dev-kit/mods/jira-guard-opencode"
   ]
 }

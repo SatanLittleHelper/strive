@@ -43,6 +43,16 @@
             "timeout": 10
           }
         ]
+      },
+      {
+        "matcher": "mcp__.*__jira_.*",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "f=\"$(git rev-parse --show-toplevel)/.claude/ai-dev-kit/rules/hooks/jira-guard.js\"; if [ -f \"$f\" ]; then node \"$f\"; fi",
+            "timeout": 10
+          }
+        ]
       }
     ]
   }
