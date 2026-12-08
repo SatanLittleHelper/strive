@@ -41,4 +41,5 @@ fi
 # <<< ai-dev-kit flow-guard <<<
 set -e
 npm run format:check
-npx nx affected -t lint typecheck test e2e --base=origin/main --head=HEAD
+npx nx affected -t lint typecheck test --base=origin/main --head=HEAD
+node apps/web-e2e/pre-push-e2e.mjs
