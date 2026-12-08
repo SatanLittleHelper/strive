@@ -1,13 +1,31 @@
 {
-  "codex": {
-    "profile": "codex",
+  "documents": {
+    "skipPlannotator": {
+      "testPlan": true
+    }
+  },
+  "sidecar": {
+    "profile": "opencode",
+    "implement": {
+      "profile": "opencode"
+    },
+    "review": {
+      "profile": "opencode"
+    },
     "profiles": {
-      "codex": {
-        "model": "gpt-6.2-sol",
+      "opencode": {
+        "agent": "opencode",
+        "model": "local-chat/qwen3.8-flash-next-chat",
         "effort": "medium",
-        "timeoutMin": 20
+        "timeoutMin": 60
+      },
+      "codex": {
+        "agent": "codex",
+        "model": "gpt-6.2-sol",
+        "effort": "medium"
       },
       "local": {
+        "agent": "codex",
         "model": "sgl/qwen3.8-flash-next",
         "provider": {
           "name": "Local",
@@ -17,5 +35,12 @@
         }
       }
     }
+  },
+  "kit": {
+    "agents": [
+      "claude",
+      "codex",
+      "opencode"
+    ]
   }
 }

@@ -67,3 +67,4 @@ __screenshots__/
 # Installed skills (managed by npx skills, pinned via skills-lock.json)
 /.agents/skills/
 /.claude/skills/
+.claude/dev-conventions.local.json
