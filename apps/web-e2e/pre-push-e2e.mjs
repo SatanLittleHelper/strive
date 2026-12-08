@@ -1,26 +1,14 @@
 #!/usr/bin/env node
-// Экономный e2e на pre-push: только chromium и только спеки затронутых фич.
-// Полный прогон (все браузеры + fullstack-спеки) остаётся в CI (.github/workflows/ci.yml).
-// Без доступного Postgres API из webServer не поднимается, поэтому при недоступной БД e2e пропускаются.
+// Экономный e2e на pre-push: только chromium и только спекы затронутых фич.
+// Подбор — общий код с CI (e2e-affected.mjs); пул хука без fullstack-спек, их проверяет CI.
+// Полный прогон (все браузеры + fullstack) остаётся в CI. Без доступного Postgres API
+// из webServer не поднимается, поэтому при недоступной БД e2e пропускаются.
 import { spawnSync } from 'node:child_process';
-import { existsSync, readFileSync, readdirSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 import net from 'node:net';
-import path from 'node:path';
+import { hookPool, selectAffectedSpecs } from './e2e-affected.mjs';
 
-const E2E_SRC = 'apps/web-e2e/src';
 const DB_PROBE_TIMEOUT_MS = 1000;
-
-// Каталог фичи apps/web/src/app/<каталог> → префикс имён спек в apps/web-e2e/src.
-// Всё остальное в web/libs (общие компоненты, корневые файлы app.*, конфиг playwright,
-// изменённый support/) считается затрагивающим любые спеки.
-const FEATURE_PREFIXES = {
-  history: 'history',
-  home: 'home',
-  sessions: 'session',
-  'shared-session': 'shared',
-  workouts: 'workouts',
-  layout: 'layout',
-};
 
 function changedFiles() {
   const r = spawnSync('git', ['diff', '--name-only', 'origin/main...HEAD'], { encoding: 'utf8' });
@@ -28,46 +16,6 @@ function changedFiles() {
     throw new Error(`git diff не удался: ${r.stderr}`);
   }
   return r.stdout.split('\n').filter(Boolean);
-}
-
-function localSpecs() {
-  return readdirSync(E2E_SRC)
-    .filter((f) => f.endsWith('.spec.ts') && !f.includes('.fullstack.'))
-    .map((f) => `${E2E_SRC}/${f}`);
-}
-
-function selectSpecs(changed) {
-  const web = changed.filter(
-    (f) =>
-      f.startsWith('apps/web/') ||
-      f.startsWith(`${E2E_SRC}/`) ||
-      f === 'apps/web-e2e/playwright.config.mts' ||
-      f.startsWith('libs/'),
-  );
-  if (web.length === 0) {
-    return { skip: 'изменений в web/e2e/libs нет' };
-  }
-  const forced = new Set();
-  let global = false;
-  for (const f of web) {
-    if (f.startsWith(`${E2E_SRC}/`) && f.endsWith('.spec.ts') && !f.includes('.fullstack.')) {
-      forced.add(f);
-      continue;
-    }
-    const feature = /^apps\/web\/src\/app\/([^/]+)\//.exec(f)?.[1];
-    const prefix = feature === undefined ? undefined : FEATURE_PREFIXES[feature];
-    if (prefix === undefined) {
-      global = true;
-    } else {
-      for (const s of localSpecs()) {
-        if (path.basename(s).startsWith(`${prefix}.`)) {
-          forced.add(s);
-        }
-      }
-    }
-  }
-  const specs = global ? localSpecs() : [...forced].sort();
-  return specs.length === 0 ? { skip: 'затронутые спеки не найдены' } : { specs };
 }
 
 function dbPort() {
@@ -91,7 +39,7 @@ function dbReachable(port) {
   });
 }
 
-const selection = selectSpecs(changedFiles());
+const selection = selectAffectedSpecs({ changedFiles: changedFiles(), pool: hookPool() });
 if (selection.skip !== undefined) {
   console.log(`e2e: пропускаю — ${selection.skip}`);
   process.exit(0);

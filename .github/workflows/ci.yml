@@ -3,7 +3,7 @@ name: CI
 on:
   pull_request:
   push:
-    branches: [main]
+    branches: ['**']
   workflow_dispatch:
 
 permissions:
@@ -14,10 +14,19 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
+  # Push-ран — по дельте пуша/мерджа: его зелёный статус не заменяет полную проверку PR-рана и nightly
   test-and-lint:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Освежить origin/main для расчёта базы
+        run: git fetch --no-tags origin main:refs/remotes/origin/main
+      - uses: ./.github/actions/set-affected-base
+        with:
+          event_name: ${{ github.event_name }}
+          before_sha: ${{ github.event.before }}
       - uses: actions/setup-node@v4
         with:
           node-version-file: .nvmrc
@@ -26,11 +35,14 @@ jobs:
       - run: npm run format:check
       - run: npm run lint
       - run: npm run typecheck
-      - run: npm test
+      - name: Юнит-тесты затронутых проектов
+        run: npx nx affected -t test
+      - name: Спека селектора e2e-спек
+        run: node --test apps/web-e2e/e2e-affected.test.mjs
       - run: npm run build
 
   e2e:
-    # e2e уже прошли в PR, при мердже в main их не повторяем
+    # На PR — спекы затронутых фич; полный e2e прогоняет nightly.yml
     if: github.event_name != 'push'
     runs-on: ubuntu-latest
     # Версия образа должна совпадать с @playwright/test в package-lock.json (проверяется ниже)
@@ -54,6 +66,14 @@ jobs:
       DATABASE_URL: postgresql://strive:strive@postgres:5432/strive
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Освежить origin/main для расчёта базы
+        run: git fetch --no-tags origin main:refs/remotes/origin/main
+      - uses: ./.github/actions/set-affected-base
+        with:
+          event_name: ${{ github.event_name }}
+          before_sha: ${{ github.event.before }}
       - uses: actions/setup-node@v4
         with:
           node-version-file: .nvmrc
@@ -68,10 +88,22 @@ jobs:
         env:
           PLAYWRIGHT_IMAGE_TAG: v1.64.1-noble
       - run: npm run db:migrate
-      - run: npm run e2e
+      - name: 'Затронутые e2e-спекы (fail-closed: ненулевой выход селектора роняет джобу)'
+        run: |
+          set -euo pipefail
+          mkdir -p tmp
+          node apps/web-e2e/e2e-affected.mjs ci > tmp/e2e-specs.txt
+          if [ -s tmp/e2e-specs.txt ]; then
+            # единственный вызов: список спек без пробелов в именах; xargs резал бы его на несколько прогонов
+            npx playwright test \
+              --config apps/web-e2e/playwright.config.mts \
+              --project=chromium --project=chromium-touch $(tr '\n' ' ' < tmp/e2e-specs.txt)
+          else
+            echo 'Затронутых спек нет — e2e пропущен (см. сообщение e2e-affected в логе шага)' \
+              >> "$GITHUB_STEP_SUMMARY"
+          fi
       - uses: actions/upload-artifact@v4
         if: failure()
         with:
           name: playwright-results
-          path: |
-            tmp/playwright/
+          path: tmp/playwright/
