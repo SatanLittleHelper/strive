@@ -69,7 +69,10 @@ jobs:
         with:
           fetch-depth: 0
       - name: Освежить origin/main для расчёта базы
-        run: git fetch --no-tags origin main:refs/remotes/origin/main
+        run: |
+          # джоба идёт в playwright-контейнере: workspace смонтирован с хоста, git требует исключения ownership
+          git config --global --add safe.directory "$GITHUB_WORKSPACE"
+          git fetch --no-tags origin main:refs/remotes/origin/main
       - uses: ./.github/actions/set-affected-base
         with:
           event_name: ${{ github.event_name }}
