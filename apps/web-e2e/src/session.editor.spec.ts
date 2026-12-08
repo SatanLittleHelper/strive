@@ -158,15 +158,17 @@ test.describe('ввод подхода', () => {
     expect(server.saves).toEqual([]);
   });
 
-  test('повторы ниже минимума не отправляются', async ({ page }) => {
+  test('Taiga отсекает повторы вне диапазона, как в поле веса', async ({ page }) => {
     const server = await startSessionServer(page);
     await page.goto('/workouts/session');
     await fillSetForm(page, { reps: String(SET_RESULT_LIMITS.repsMin - 1) });
 
     await saveButton(page).click();
 
-    await expect(page.getByText(`Не меньше ${SET_RESULT_LIMITS.repsMin}`)).toBeVisible();
-    expect(server.saves).toEqual([]);
+    await expect(page.getByText(`Не меньше ${SET_RESULT_LIMITS.repsMin}`)).toBeHidden();
+    await expect
+      .poll(() => server.saves[0]?.body.reps)
+      .toBeGreaterThanOrEqual(SET_RESULT_LIMITS.repsMin);
   });
 
   test('ошибка сервера при сохранении показывается, введённое остаётся', async ({ page }) => {
