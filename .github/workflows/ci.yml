@@ -92,6 +92,7 @@ jobs:
           PLAYWRIGHT_IMAGE_TAG: v1.64.1-noble
       - run: npm run db:migrate
       - name: 'Затронутые e2e-спекы (fail-closed: ненулевой выход селектора роняет джобу)'
+        shell: bash # джоба в контейнере: дефолтный sh не понимает pipefail
         run: |
           set -euo pipefail
           mkdir -p tmp
