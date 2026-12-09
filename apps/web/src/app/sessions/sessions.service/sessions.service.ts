@@ -28,8 +28,9 @@ export class SessionsService {
     return httpResource<SessionListResponse>(() => SESSIONS_URL);
   }
 
-  getSummary(id: () => string): HttpResourceRef<SessionSummary | undefined> {
-    return httpResource<SessionSummary>(
+  // 400 (невалидный id) — ошибка (retry); отсутствие/чужая/незавершённая — 200 data:null → пустая ветка
+  getSummary(id: () => string): HttpResourceRef<SessionSummary | null | undefined> {
+    return httpResource<SessionSummary | null>(
       () => `${SESSIONS_URL}/${encodeURIComponent(id())}/summary`,
     );
   }

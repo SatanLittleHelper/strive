@@ -34,7 +34,8 @@ describe('unwrapResponse', () => {
     expect(() => unwrapResponse(response)).toThrow(EMPTY_MESSAGE);
   });
 
-  it('бросает ошибку по умолчанию, если в успешном ответе нет данных', () => {
-    expect(() => unwrapResponse(createResponse({ data: null }))).toThrow(EMPTY_MESSAGE);
+  // U1: пустое успешное чтение = null (не ошибка).
+  it('разрешает пустой успешный ответ в null', () => {
+    expect(unwrapResponse(createResponse({ data: null }))).toBeNull();
   });
 });

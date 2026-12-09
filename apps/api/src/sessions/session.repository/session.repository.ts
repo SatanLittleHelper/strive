@@ -9,6 +9,7 @@ import {
   SET_RESULT_LIMITS,
   type SaveSetResultRequest,
   type SessionHistoryResponse,
+  type SessionSummary,
   type ShareLink,
   type WorkoutSession,
 } from '@strive/api-interfaces';
@@ -16,13 +17,10 @@ import { Prisma } from '../../generated/prisma/client.js';
 import { PrismaService } from '../../prisma/index.js';
 import { toSession, toSetResult } from '../session.mapper.js';
 import { toFinishedSessionExercises } from '../session-exercises.helpers/index.js';
+import { toSessionSummary } from '../session-summary/index.js';
 import { generateShareToken, toShareLink } from '../session-share/index.js';
 import { isFinishedSession } from '../session.types.js';
-import type {
-  FinishedSessionExercises,
-  FinishedWorkoutSession,
-  SaveSetParams,
-} from '../session.types.js';
+import type { SaveSetParams } from '../session.types.js';
 import {
   SESSION_INCLUDE,
   SESSION_LIST_LIMIT,
@@ -79,19 +77,22 @@ export class SessionRepository {
     return toSession(row);
   }
 
-  async getFinished(deviceId: string, sessionId: number): Promise<FinishedWorkoutSession> {
-    const session = await this.getOwned(deviceId, sessionId);
+  async findOwnedForRead(deviceId: string, sessionId: number): Promise<WorkoutSession | null> {
+    const row = await this.prisma.workout_session.findFirst({
+      where: { id: sessionId, device_id: deviceId },
+      include: SESSION_INCLUDE,
+    });
 
-    if (!isFinishedSession(session)) throw new ConflictException('Тренировка ещё не завершена');
-
-    return session;
+    return row === null ? null : toSession(row);
   }
 
-  async getFinishedWithExercises(
-    deviceId: string,
-    sessionId: number,
-  ): Promise<FinishedSessionExercises> {
-    return toFinishedSessionExercises(await this.getFinished(deviceId, sessionId));
+  async findSummaryForRead(deviceId: string, sessionId: number): Promise<SessionSummary | null> {
+    const session = await this.findOwnedForRead(deviceId, sessionId);
+
+    // «нет сессии / чужая / не завершена» — всё это пустое чтение, а не ошибка
+    if (session === null || !isFinishedSession(session)) return null;
+
+    return toSessionSummary(toFinishedSessionExercises(session));
   }
 
   async findFinished(deviceId: string): Promise<WorkoutSession[]> {
@@ -225,7 +226,9 @@ export class SessionRepository {
   }
 
   async getHistory(deviceId: string, sessionId: number): Promise<SessionHistoryResponse> {
-    const session = await this.getOwned(deviceId, sessionId);
+    const session = await this.findOwnedForRead(deviceId, sessionId);
+    if (session === null) return { exercises: [] };
+
     const exerciseIds = [...new Set(session.workout.exercises.map((item) => item.exercise.id))];
     const ofPlanExercises = { workout_exercise: { exercise_id: { in: exerciseIds } } };
 

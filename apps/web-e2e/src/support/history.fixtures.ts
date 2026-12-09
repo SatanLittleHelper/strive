@@ -76,13 +76,15 @@ export async function mockSummary({
 }: {
   page: Page;
   id: number | string;
-  response: SessionSummary | { status: number };
+  // null = «мягкий» успех: 200 {success:true,data:null} (нет/чужая/незавершённая сводка)
+  response: SessionSummary | { status: number } | null;
 }) {
-  await page.route(`**/api/sessions/${id}/summary`, (route) =>
-    'status' in response
-      ? route.fulfill({ status: response.status, json: errorBody })
-      : route.fulfill({ json: ok(response) }),
-  );
+  await page.route(`**/api/sessions/${id}/summary`, (route) => {
+    if (response === null) return route.fulfill({ json: ok(null) });
+    if ('status' in response) return route.fulfill({ status: response.status, json: errorBody });
+
+    return route.fulfill({ json: ok(response) });
+  });
 }
 
 export async function fulfillAfterDelay(route: Route, data: unknown) {

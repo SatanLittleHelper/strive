@@ -18,7 +18,7 @@ export class WorkoutsController {
   getDetails(
     @Param(new ValidationPipe({ ...VALIDATION_PIPE_OPTIONS, expectedType: WorkoutIdDto }))
     params: WorkoutIdDto,
-  ): Promise<Workout> {
+  ): Promise<Workout | null> {
     return this.workouts.getById(params.id);
   }
 }

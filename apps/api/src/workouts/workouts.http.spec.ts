@@ -101,11 +101,11 @@ describe('HTTP каталога тренировок', () => {
     expect(exercise).not.toHaveProperty('repsMax');
   });
 
-  it('отвечает 404 для несуществующей тренировки', async () => {
+  it('отвечает 200 с data:null для несуществующей тренировки', async () => {
     expect(await get(`/api/workouts/${UNKNOWN_WORKOUT_ID}`)).toMatchObject({
-      status: HttpStatus.NOT_FOUND,
-      body: { success: false, data: null },
-    });
+      status: HttpStatus.OK,
+      body: { success: true, data: null },
+    }); // I1 (мягкий read-контракт; было NOT_FOUND/success:false)
   });
 
   it.each(INVALID_IDS)('отвечает 400 для некорректного id %s', async (id) => {

@@ -12,7 +12,9 @@
 	}
 	@case ('empty') {
 		@if (!hideEmpty()) {
-			<app-empty-state [message]="emptyMessage()" />
+			<ng-content select="[empty]">
+				<app-empty-state [message]="emptyMessage()" />
+			</ng-content>
 		}
 	}
 	@case ('ready') {

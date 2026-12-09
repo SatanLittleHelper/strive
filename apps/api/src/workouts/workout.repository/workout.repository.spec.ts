@@ -1,4 +1,3 @@
-import { NotFoundException } from '@nestjs/common';
 import type { ConfigService } from '@nestjs/config';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import { PrismaService } from '../../prisma/index.js';
@@ -111,11 +110,9 @@ describe('WorkoutRepository', () => {
     });
   });
 
-  it('бросает NotFoundException для неизвестной тренировки', async () => {
-    await expect(createRepository().getById(UNKNOWN_WORKOUT_ID)).rejects.toBeInstanceOf(
-      NotFoundException,
-    );
-  });
+  it('отдаёт null для неизвестной тренировки', async () => {
+    await expect(createRepository().getById(UNKNOWN_WORKOUT_ID)).resolves.toBeNull();
+  }); // I1 (мягкий read-контракт; было rejects.toBeInstanceOf(NotFoundException))
   it('[I1] возвращает группу суперсета упражнения', async () => {
     const workoutId = await insertWorkout(getClient(), LEGS_WORKOUT);
     const groupedIds = [await insertExercise(getClient()), await insertExercise(getClient())];
@@ -130,6 +127,7 @@ describe('WorkoutRepository', () => {
     }
 
     const workout = await createRepository().getById(Number(workoutId));
+    if (workout === null) throw new Error('нет тренировки');
 
     expect(workout.exercises.map((item) => item.supersetGroup)).toEqual([
       SUPERSET_GROUP,
@@ -160,6 +158,7 @@ describe('WorkoutRepository', () => {
     await insertWorkoutExercise({ client: getClient(), workoutId, exerciseId: pressId });
 
     const workout = await createRepository().getById(Number(workoutId));
+    if (workout === null) throw new Error('нет тренировки');
 
     expect(
       workout.exercises.map((item) => [

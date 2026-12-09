@@ -1,76 +1,72 @@
 <section class="grid gap-4">
 	<a routerLink="/workouts" tuiLink>← Тренировки</a>
-	@switch (state()) {
-		@case ('loading') {
-			<div role="status" aria-label="Загрузка тренировки" class="grid gap-3">
-				@for (row of skeletonRows; track row) {
-					<div aria-hidden="true" tuiCell="l" [tuiSkeleton]="true">
-						<span tuiTitle>Название упражнения</span>
-					</div>
-				}
+	<app-resource-state
+		[resource]="workout"
+		emptyMessage="Тренировка не найдена"
+		errorMessage="Не удалось загрузить тренировку"
+		loadingLabel="Загрузка тренировки"
+	>
+		@for (row of skeletonRows; track row) {
+			<div aria-hidden="true" loading tuiCell="l" [tuiSkeleton]="true">
+				<span tuiTitle>Название упражнения</span>
 			</div>
 		}
-		@case ('error') {
-			@if (notFound()) {
-				<app-empty-state message="Тренировка не найдена" />
-			} @else {
-				<app-error-state message="Не удалось загрузить тренировку" (retry)="workout.reload()" />
-			}
-		}
-		@case ('ready') {
-			@if (workout.value(); as details) {
-				<header tuiHeader>
-					<h1 tuiTitle="l">
-						{{ details.name }}
-						@if (details.description) {
-							<span tuiSubtitle>{{ details.description }}</span>
-						}
-					</h1>
-				</header>
-				<ol
-					appearance="neutral"
-					class="grid gap-0! [&_[tuiCell]]:m-0! [&_[tuiCell]]:box-border! [&_[tuiCell]]:min-h-14! [&_[tuiCell]]:w-full! [&_[tuiCell]]:px-3!"
-					tuiCardLarge
-				>
-					@for (row of rows(); track row.items[0].id) {
-						@if (row.superset) {
-							<li
-								class="my-3 rounded-xl bg-(--tui-background-neutral-1) shadow-[inset_4px_0_0_var(--tui-background-accent-1)]"
-								data-superset
-							>
-								<ul aria-label="Суперсет" class="grid">
-									@for (item of row.items; track item.id) {
-										<li tuiCell="l">
-											<span tuiTitle>{{ item.exercise.name }}</span>
-											<strong>{{ formatPlan(item) }}</strong>
-										</li>
-									}
-								</ul>
-							</li>
-						} @else {
-							<li tuiCell="l">
-								<span tuiTitle>{{ row.items[0].exercise.name }}</span>
-								<strong>{{ formatPlan(row.items[0]) }}</strong>
-							</li>
-						}
-					}
-				</ol>
-				<div class="sticky bottom-[calc(var(--spacing-nav)+0.75rem)] grid gap-2 md:static">
-					@if (startError()) {
-						<div tuiNotification appearance="negative" role="alert">{{ startError() }}</div>
-					}
-					<button
-						appearance="primary"
-						[disabled]="starting()"
-						(click)="start()"
-						size="l"
-						tuiButton
-						type="button"
+		<ng-template #readyContent let-data>
+			@if (data; as details) {
+				<div class="grid gap-4">
+					<header tuiHeader>
+						<h1 tuiTitle="l">
+							{{ details.name }}
+							@if (details.description) {
+								<span tuiSubtitle>{{ details.description }}</span>
+							}
+						</h1>
+					</header>
+					<ol
+						appearance="neutral"
+						class="grid gap-0! [&_[tuiCell]]:m-0! [&_[tuiCell]]:box-border! [&_[tuiCell]]:min-h-14! [&_[tuiCell]]:w-full! [&_[tuiCell]]:px-3!"
+						tuiCardLarge
 					>
-						{{ starting() ? 'Запуск…' : 'Начать' }}
-					</button>
+						@for (row of rows(); track row.items[0].id) {
+							@if (row.superset) {
+								<li
+									class="my-3 rounded-xl bg-(--tui-background-neutral-1) shadow-[inset_4px_0_0_var(--tui-background-accent-1)]"
+									data-superset
+								>
+									<ul aria-label="Суперсет" class="grid">
+										@for (item of row.items; track item.id) {
+											<li tuiCell="l">
+												<span tuiTitle>{{ item.exercise.name }}</span>
+												<strong>{{ formatPlan(item) }}</strong>
+											</li>
+										}
+									</ul>
+								</li>
+							} @else {
+								<li tuiCell="l">
+									<span tuiTitle>{{ row.items[0].exercise.name }}</span>
+									<strong>{{ formatPlan(row.items[0]) }}</strong>
+								</li>
+							}
+						}
+					</ol>
+					<div class="sticky bottom-[calc(var(--spacing-nav)+0.75rem)] grid gap-2 md:static">
+						@if (startError()) {
+							<div tuiNotification appearance="negative" role="alert">{{ startError() }}</div>
+						}
+						<button
+							appearance="primary"
+							[disabled]="starting()"
+							(click)="start()"
+							size="l"
+							tuiButton
+							type="button"
+						>
+							{{ starting() ? 'Запуск…' : 'Начать' }}
+						</button>
+					</div>
 				</div>
 			}
-		}
-	}
+		</ng-template>
+	</app-resource-state>
 </section>

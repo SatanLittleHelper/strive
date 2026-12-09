@@ -10,7 +10,8 @@ export class WorkoutsService {
     return httpResource<WorkoutSummary[]>(() => WORKOUTS_URL);
   }
 
-  getDetails(id: () => string): HttpResourceRef<Workout | undefined> {
-    return httpResource<Workout>(() => `${WORKOUTS_URL}/${encodeURIComponent(id())}`);
+  // 400 (невалидный id) остаётся ошибкой (retry), отсутствие — 200 data:null → пустая ветка
+  getDetails(id: () => string): HttpResourceRef<Workout | null | undefined> {
+    return httpResource<Workout | null>(() => `${WORKOUTS_URL}/${encodeURIComponent(id())}`);
   }
 }

@@ -1,7 +1,7 @@
 {
   "feature": "resource-state",
   "roadmapPath": "docs/resource-state/2026-11-18-resource-state-roadmap.md",
-  "updatedAt": "2026-12-03T16:13:32.497Z",
+  "updatedAt": "2026-12-09T15:05:00.000Z",
   "steps": [
     {
       "id": "S1",
@@ -28,26 +28,26 @@
     },
     {
       "id": "S2",
-      "title": "Проекция [empty]/[error] и страницы деталей workout-details и history-details",
+      "title": "Контракт «пусто = не ошибка» (мягкий read) + страницы деталей без статусной магии",
       "ticket": "TBD",
       "dependsOn": ["workout-feedback:H1"],
       "estimate": {
         "manual": {
-          "min": 1,
-          "max": 2.5
+          "min": 2,
+          "max": 4
         },
         "agent": {
-          "min": 0.5,
-          "max": 1.2
+          "min": 1,
+          "max": 2
         },
-        "basis": "initial",
+        "basis": "plan-drafted",
         "actualDays": null
       },
       "stepFolder": "docs/resource-state/steps/details/",
-      "status": "spec-validated",
-      "specPath": "docs/resource-state/steps/details/2026-11-30-details-design.md",
-      "testPlanPath": null,
-      "planPath": null
+      "status": "closed",
+      "specPath": "docs/superpowers/specs/2026-12-09-api-empty-state-design.md",
+      "testPlanPath": "docs/resource-state/steps/details/2026-12-09-S2-details-tests.md",
+      "planPath": "docs/resource-state/steps/details/2026-12-09-S2-details.md"
     },
     {
       "id": "S3",
