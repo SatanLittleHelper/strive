@@ -1,0 +1,39 @@
+name: set-affected-base
+description: >-
+  Вычисляет NX_BASE/NX_HEAD для nx affected и селектора e2e-спек
+  (спека docs/superpowers/specs/2026-12-08-ci-affected-tests-nightly-design.md §2).
+  push с известным event.before — база = состояние ветки до пуша; иначе merge-base
+  с origin/main (консервативно). Требует checkout с fetch-depth: 0 и наличия
+  refs/remotes/origin/main. Пустая база = ошибка шага, а не пропуск.
+inputs:
+  event_name:
+    description: 'github.event_name'
+    required: true
+  before_sha:
+    description: 'github.event.before (для не-push событий пусто)'
+    required: false
+    default: ''
+runs:
+  using: composite
+  steps:
+    - shell: bash
+      env:
+        EVENT_NAME: ${{ inputs.event_name }}
+        BEFORE_SHA: ${{ inputs.before_sha }}
+      run: |
+        set -euo pipefail
+        ZERO=0000000000000000000000000000000000000000
+        if [ "$EVENT_NAME" = push ] && [ -n "$BEFORE_SHA" ] && [ "$BEFORE_SHA" != "$ZERO" ] \
+          && git cat-file -e "${BEFORE_SHA}^{commit}" 2>/dev/null; then
+          base=$BEFORE_SHA
+        else
+          base=$(git merge-base origin/main HEAD)
+        fi
+        head=$(git rev-parse HEAD)
+        if [ -z "$base" ] || [ -z "$head" ]; then
+          echo "NX_BASE/NX_HEAD не вычислились: base=$base head=$head" >&2
+          exit 1
+        fi
+        echo "База affected: $base..$head"
+        echo "NX_BASE=$base" >> "$GITHUB_ENV"
+        echo "NX_HEAD=$head" >> "$GITHUB_ENV"
