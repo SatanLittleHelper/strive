@@ -1,0 +1,128 @@
+name: Nightly
+
+on:
+  schedule:
+    # раз в сутки; GitHub запускает schedule только на default-ветке
+    - cron: '30 4 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: nightly
+  cancel-in-progress: false
+
+jobs:
+  unit-full:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci --prefer-offline --no-audit --no-fund
+      - run: npm run test:ci
+
+  e2e-full:
+    runs-on: ubuntu-latest
+    # Версия образа должна совпадать с @playwright/test в package-lock.json (проверяется ниже)
+    container:
+      image: mcr.microsoft.com/playwright:v1.64.1-noble
+    services:
+      postgres:
+        image: postgres:17-alpine
+        env:
+          POSTGRES_USER: strive
+          POSTGRES_PASSWORD: strive
+          POSTGRES_DB: strive
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U strive -d strive"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
+    env:
+      DATABASE_URL: postgresql://strive:strive@postgres:5432/strive
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci --prefer-offline --no-audit --no-fund
+      - name: Проверить, что образ соответствует версии Playwright
+        run: |
+          installed="$(npx playwright --version | awk '{print $2}')"
+          image="${PLAYWRIGHT_IMAGE_TAG#v}"
+          image="${image%-*}"
+          test "$installed" = "$image" || { echo "Playwright $installed != образ $image"; exit 1; }
+        env:
+          PLAYWRIGHT_IMAGE_TAG: v1.64.1-noble
+      - run: npm run db:migrate
+      - name: Полный e2e с JSON-отчётом
+        run: |
+          mkdir -p tmp/playwright
+          PLAYWRIGHT_JSON_OUTPUT_NAME=tmp/playwright/results.json \
+            npx playwright test --config apps/web-e2e/playwright.config.mts --reporter=list,json
+      - uses: actions/upload-artifact@v4
+        if: failure()
+        with:
+          name: nightly-playwright-results
+          path: tmp/playwright/
+          if-no-files-found: ignore
+
+  report:
+    needs: [unit-full, e2e-full]
+    if: failure()
+    runs-on: ubuntu-latest
+    permissions:
+      issues: write
+      actions: read # download-artifact: скачивание артефактов этого рана
+    env:
+      GITHUB_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: nightly-playwright-results
+          path: results
+        continue-on-error: true
+      - name: Список упавших спек (playwright JSON v2)
+        run: |
+          set -euo pipefail
+          f=results/results.json
+          if [ -f "$f" ] && specs="$(jq -r '[.. | objects | select(has("specs")) | .specs[] | select(.ok == false)] | .[] | "- `\(.file): \(.title)`"' "$f" | sort -u)" && [ -n "$specs" ]; then
+            printf '%s\n' "$specs" > failed.md
+          elif [ -f "$f" ]; then
+            echo '- e2e упал без записей failed-спек в results.json (детали — в логе рана)' > failed.md
+          else
+            echo '- results.json нет: упасть мог unit-full или e2e до запуска тестов (детали — в логе рана)' > failed.md
+          fi
+      - name: Завести итоговую issue
+        run: |
+          set -euo pipefail
+          today="$(date +%F)"
+          # джоба без checkout: gh не видит git-remote, репозиторий передаётся явно (-R)
+          gh label create nightly-failure --color D4C5F9 --force -R "$GITHUB_REPOSITORY"
+          {
+            echo "## Nightly ${today}: полный прогон упал"
+            echo
+            echo '| джоба | результат |'
+            echo '|---|---|'
+            echo "| unit-full | ${{ needs.unit-full.result }} |"
+            echo "| e2e-full | ${{ needs.e2e-full.result }} |"
+            echo
+            echo '### Упавшие e2e-спекы'
+            cat failed.md
+            echo
+            echo "### Прогон"
+            echo "[${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}](${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }})"
+            echo
+            echo 'Артефакт `nightly-playwright-results`: JSON-отчёт, trace и скриншоты.'
+            echo 'Дубли этой issue закрывать со ссылкой на первую.'
+          } > body.md
+          gh issue create --label nightly-failure -R "$GITHUB_REPOSITORY" \
+            --title "🌙 Nightly ${today}: полный прогон упал" \
+            --body-file body.md
