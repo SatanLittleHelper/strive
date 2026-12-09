@@ -187,6 +187,7 @@ test.describe('история упражнения и правка подход�
     await page.goto('/workouts/session');
 
     await expect(page.getByText(EMPTY_MESSAGE)).toBeVisible();
+    await expect(page.getByRole('button', { name: 'Повторить' })).toHaveCount(0);
   });
 
   test('[E9] при сегодняшнем подходе и пустой прошлой истории сообщения нет', async ({ page }) => {

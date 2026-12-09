@@ -10,7 +10,7 @@ const workspaceRoot = fileURLToPath(new URL('../../', import.meta.url));
 export default defineConfig({
   testDir: './src',
   testIgnore: isCI ? visualSpecs : undefined,
-  snapshotPathTemplate: `${workspaceRoot}/docs/workout-feedback/reference/{arg}{ext}`,
+  snapshotPathTemplate: `${workspaceRoot}/apps/web-e2e/src/references/{arg}{ext}`,
   // Допуск 1% учитывает небольшие различия сглаживания шрифтов и скруглений.
   expect: { toHaveScreenshot: { animations: 'disabled', maxDiffPixelRatio: 0.01 } },
   fullyParallel: true,

@@ -326,20 +326,30 @@ describe('HTTP сессий тренировок', () => {
     },
   );
 
-  it('отвечает 404 на чужую сессию для всех операций', async () => {
+  it('чужая сессия: read — 200 data:null, мутации — 404', async () => {
     const { workoutId, workoutExerciseId } = await catalog();
     const sessionId = await insertSession({
       client: getClient(),
       deviceId: OTHER_DEVICE_ID,
       workoutId: String(workoutId),
     });
-    for (const options of [
-      { path: `/${sessionId}` },
-      { method: 'POST', path: `/${sessionId}/finish` },
-      { method: 'PUT', path: `/${sessionId}/sets/${workoutExerciseId}/1`, body: RESULT },
-    ]) {
-      expect(await request(options)).toMatchObject({ status: NOT_FOUND });
-    }
+
+    // GET-чтение (soft): чужая сессия = пустое значение
+    expect(await request({ path: `/${sessionId}` })).toMatchObject({
+      status: OK,
+      body: { success: true, data: null },
+    });
+    // мутации остаются строгими
+    expect(await request({ method: 'POST', path: `/${sessionId}/finish` })).toMatchObject({
+      status: NOT_FOUND,
+    });
+    expect(
+      await request({
+        method: 'PUT',
+        path: `/${sessionId}/sets/${workoutExerciseId}/1`,
+        body: RESULT,
+      }),
+    ).toMatchObject({ status: NOT_FOUND });
   });
   async function sessionWithHistory(): Promise<{
     currentId: string;
@@ -409,12 +419,15 @@ describe('HTTP сессий тренировок', () => {
     expect(response.status).toBe(BAD_REQUEST);
   });
 
-  it('отвечает 404 на историю сессии другого устройства', async () => {
+  it('история чужой сессии — 200 {exercises:[]}', async () => {
     const { currentId } = await sessionWithHistory();
 
-    const response = await request({ path: `/${currentId}/history`, deviceId: OTHER_DEVICE_ID });
-
-    expect(response.status).toBe(NOT_FOUND);
+    expect(
+      await request({ path: `/${currentId}/history`, deviceId: OTHER_DEVICE_ID }),
+    ).toMatchObject({
+      status: OK,
+      body: { success: true, data: { exercises: [] } },
+    });
   });
 
   it('отвечает 400 на историю с некорректным id сессии', async () => {
@@ -688,7 +701,7 @@ describe('HTTP сессий тренировок', () => {
       expect(summary.totalVolume).toBe(sets.reduce((sum, set) => sum + set.weight * set.reps, 0));
     });
 
-    it('[E6] отвечает 409 для ещё не завершённой сессии', async () => {
+    it('[E6] сводка незавершённой сессии — 200 data:null', async () => {
       const { workoutId } = await catalog();
       const sessionId = await insertSession({
         client: getClient(),
@@ -697,21 +710,24 @@ describe('HTTP сессий тренировок', () => {
       });
 
       expect(await request({ path: `/${sessionId}/summary` })).toMatchObject({
-        status: CONFLICT,
+        status: OK,
+        body: { success: true, data: null },
       });
     });
 
-    it('[E7] отвечает 404 на сводку чужой сессии', async () => {
+    it('[E7] сводка чужой сессии — 200 data:null', async () => {
       const { sessionId } = await finishedSession({ deviceId: OTHER_DEVICE_ID });
 
       expect(await request({ path: `/${sessionId}/summary` })).toMatchObject({
-        status: NOT_FOUND,
+        status: OK,
+        body: { success: true, data: null },
       });
     });
 
-    it('[E8] отвечает 404 на сводку несуществующей сессии', async () => {
+    it('[E8] сводка несуществующей сессии — 200 data:null', async () => {
       expect(await request({ path: `/${UNKNOWN_ID}/summary` })).toMatchObject({
-        status: NOT_FOUND,
+        status: OK,
+        body: { success: true, data: null },
       });
     });
 
@@ -736,10 +752,13 @@ describe('HTTP сессий тренировок', () => {
       });
     });
 
-    it('[E11] отвечает 404 на детали чужой завершённой тренировки', async () => {
+    it('[E11] детали чужой завершённой тренировки — 200 data:null', async () => {
       const { sessionId } = await finishedSession({ deviceId: OTHER_DEVICE_ID });
 
-      expect(await request({ path: `/${sessionId}` })).toMatchObject({ status: NOT_FOUND });
+      expect(await request({ path: `/${sessionId}` })).toMatchObject({
+        status: OK,
+        body: { success: true, data: null },
+      });
     });
   });
   async function supersetCatalog() {

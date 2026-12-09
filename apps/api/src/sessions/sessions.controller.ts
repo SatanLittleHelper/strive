@@ -23,7 +23,6 @@ import { VALIDATION_PIPE_OPTIONS } from '../common/validation-pipe.constants.js'
 import { DeviceId, DeviceIdGuard } from '../device-id/index.js';
 import { SaveSetResultDto } from './save-set-result.dto.js';
 import { SessionIdDto } from './session-id.dto.js';
-import { toSessionSummary } from './session-summary/index.js';
 import { SessionRepository } from './session.repository/index.js';
 import { SetResultParamsDto } from './set-result-params.dto.js';
 import { StartSessionDto } from './start-session.dto.js';
@@ -53,12 +52,12 @@ export class SessionsController {
   }
 
   @Get(':id')
-  get(
+  async get(
     @DeviceId() deviceId: string,
     @Param(new ValidationPipe({ ...VALIDATION_PIPE_OPTIONS, expectedType: SessionIdDto }))
     params: SessionIdDto,
-  ): Promise<WorkoutSession> {
-    return this.sessions.getOwned(deviceId, params.id);
+  ): Promise<WorkoutSession | null> {
+    return this.sessions.findOwnedForRead(deviceId, params.id);
   }
 
   @Get(':id/summary')
@@ -66,8 +65,8 @@ export class SessionsController {
     @DeviceId() deviceId: string,
     @Param(new ValidationPipe({ ...VALIDATION_PIPE_OPTIONS, expectedType: SessionIdDto }))
     params: SessionIdDto,
-  ): Promise<SessionSummary> {
-    return toSessionSummary(await this.sessions.getFinishedWithExercises(deviceId, params.id));
+  ): Promise<SessionSummary | null> {
+    return this.sessions.findSummaryForRead(deviceId, params.id);
   }
 
   @Get(':id/history')

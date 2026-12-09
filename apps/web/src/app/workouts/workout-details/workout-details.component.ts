@@ -14,20 +14,17 @@ import { TuiButton, TuiCell, TuiLink, TuiNotification, TuiTitle } from '@taiga-u
 import { TuiSkeleton } from '@taiga-ui/kit';
 import { TuiCardLarge, TuiHeader } from '@taiga-ui/layout';
 import { finalize } from 'rxjs';
-import { getResourceViewState } from '../../api/resource-view-state';
 import { SESSION_CONFLICT_STATUS, SessionsService } from '../../sessions';
-import { EmptyStateComponent } from '../../shared/empty-state';
-import { ErrorStateComponent } from '../../shared/error-state';
+import { ResourceStateComponent } from '../../shared/resource-state';
 import { formatPlan } from '../format-plan';
 import { groupSupersets } from '../superset-groups';
-import { MISSING_WORKOUT_STATUSES, SKELETON_ROWS } from '../workouts.constants';
+import { SKELETON_ROWS } from '../workouts.constants';
 import { WorkoutsService } from '../workouts.service';
 
 @Component({
   selector: 'app-workout-details',
   imports: [
-    EmptyStateComponent,
-    ErrorStateComponent,
+    ResourceStateComponent,
     RouterLink,
     TuiButton,
     TuiCardLarge,
@@ -52,21 +49,11 @@ export class WorkoutDetailsComponent {
   protected readonly starting = signal(false);
   protected readonly startError = signal('');
 
+  // отсутствие тренировки — 200 data:null → пустая ветка; 400 (невалидный id) — ошибка с повтором
   protected readonly workout = inject(WorkoutsService).getDetails(this.id);
   protected readonly skeletonRows = SKELETON_ROWS;
   protected readonly formatPlan = formatPlan;
   protected readonly rows = computed(() => groupSupersets(this.workout.value()?.exercises ?? []));
-
-  // у одной тренировки «пусто» невозможно: без значения страница либо грузится, либо в ошибке
-  protected readonly state = computed(() =>
-    getResourceViewState({ status: this.workout.status(), isEmpty: !this.workout.hasValue() }),
-  );
-
-  protected readonly notFound = computed(() => {
-    const error = this.workout.error();
-
-    return error instanceof HttpErrorResponse && MISSING_WORKOUT_STATUSES.includes(error.status);
-  });
 
   protected start(): void {
     const workout = this.workout.value();

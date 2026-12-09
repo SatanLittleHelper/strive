@@ -14,9 +14,7 @@ import {
 const OTHER_SESSION_ID = 8;
 const FIRST_EXERCISE_ID = 1;
 const SECOND_EXERCISE_ID = 2;
-const HTTP_NOT_FOUND = 404;
 const HTTP_BAD_REQUEST = 400;
-const HTTP_CONFLICT = 409;
 const UNKNOWN_SESSION_ID = 999;
 const NOT_FINISHED_SESSION_ID = 8;
 const NOTE = 'Контроль техники';
@@ -146,30 +144,35 @@ test.describe('детали истории с мокнутым API', () => {
     await expect(sets.nth(1)).not.toContainText(NOTE);
   });
 
-  test('[H2-E10] ответ 404 показывает «Тренировка не найдена» со ссылкой назад', async ({
+  test('[H2-E10] отсутствующая сводка (200 data:null) — «не найдена» со ссылкой назад', async ({
     page,
   }) => {
-    await mockSummary({ page, id: UNKNOWN_SESSION_ID, response: { status: HTTP_NOT_FOUND } });
+    await mockSummary({ page, id: UNKNOWN_SESSION_ID, response: null });
     await page.goto(`/history/${UNKNOWN_SESSION_ID}`);
 
     await expect(page.getByText('Тренировка не найдена')).toBeVisible();
+    await expect(page.getByRole('button', { name: 'Повторить' })).toHaveCount(0);
     await expect(page.getByRole('link', { name: '← История' })).toBeVisible();
   });
 
-  test('[H2-E11] ответ 400 показывает «Тренировка не найдена», а не повтор', async ({ page }) => {
+  test('[H2-E11] некорректный id (400) даёт ошибку с «Повторить»', async ({ page }) => {
     await mockSummary({ page, id: 'abc', response: { status: HTTP_BAD_REQUEST } });
     await page.goto('/history/abc');
 
-    await expect(page.getByText('Тренировка не найдена')).toBeVisible();
-    await expect(page.getByRole('button', { name: 'Повторить' })).toHaveCount(0);
+    await expect(page.getByRole('alert')).toContainText('Не удалось загрузить тренировку');
+    await expect(page.getByRole('button', { name: 'Повторить' })).toBeVisible();
+
+    await page.unroute('**/api/sessions/abc/summary');
+    await mockSummary({ page, id: 'abc', response: makeSummary() });
+    await page.getByRole('button', { name: 'Повторить' }).click();
+
+    await expect(page.getByRole('heading', { name: 'Тренировка A', level: 1 })).toBeVisible();
   });
 
-  test('[H2-E12] ответ 409 показывает «Тренировка не найдена», а не повтор', async ({ page }) => {
-    await mockSummary({
-      page,
-      id: NOT_FINISHED_SESSION_ID,
-      response: { status: HTTP_CONFLICT },
-    });
+  test('[H2-E12] незавершённая сводка (200 data:null) — «не найдена», а не повтор', async ({
+    page,
+  }) => {
+    await mockSummary({ page, id: NOT_FINISHED_SESSION_ID, response: null });
     await page.goto(`/history/${NOT_FINISHED_SESSION_ID}`);
 
     await expect(page.getByText('Тренировка не найдена')).toBeVisible();

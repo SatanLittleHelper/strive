@@ -2,7 +2,6 @@ import { expect, test, type Page } from '@playwright/test';
 import { API_URL, LEGS_WORKOUT_LINK, MOBILE_VIEWPORT } from './e2e.constants';
 import { fulfillAfterDelay } from './support/history.fixtures';
 
-const HTTP_NOT_FOUND = 404;
 const HTTP_BAD_REQUEST = 400;
 const MIN_SEEDED_WORKOUTS = 6;
 
@@ -125,19 +124,15 @@ test.describe('каталог с мокнутым API', () => {
     expect((startBox?.y ?? 0) + (startBox?.height ?? 0)).toBeLessThanOrEqual(navigationBox?.y ?? 0);
   });
 
-  test('несуществующая тренировка показывает сообщение', async ({ page }) => {
-    await page.route('**/api/workouts/999', (route) =>
-      route.fulfill({
-        status: HTTP_NOT_FOUND,
-        json: { success: false, message: 'Не найдено', data: null, details: null },
-      }),
-    );
+  test('отсутствующая тренировка (200 data:null) показывает «не найдена»', async ({ page }) => {
+    await page.route('**/api/workouts/999', (route) => route.fulfill({ json: ok(null) }));
     await page.goto('/workouts/999');
 
     await expect(page.getByText('Тренировка не найдена')).toBeVisible();
+    await expect(page.getByRole('button', { name: 'Повторить' })).toHaveCount(0);
   });
 
-  test('некорректный id в адресе показывает «не найдено», а не повтор', async ({ page }) => {
+  test('некорректный id в адресе (400) даёт ошибку с «Повторить»', async ({ page }) => {
     await page.route('**/api/workouts/abc', (route) =>
       route.fulfill({
         status: HTTP_BAD_REQUEST,
@@ -146,8 +141,14 @@ test.describe('каталог с мокнутым API', () => {
     );
     await page.goto('/workouts/abc');
 
-    await expect(page.getByText('Тренировка не найдена')).toBeVisible();
-    await expect(page.getByRole('button', { name: 'Повторить' })).toHaveCount(0);
+    await expect(page.getByRole('alert')).toContainText('Не удалось загрузить тренировку');
+    await expect(page.getByRole('button', { name: 'Повторить' })).toBeVisible();
+
+    await page.unroute('**/api/workouts/abc');
+    await page.route('**/api/workouts/abc', (route) => route.fulfill({ json: ok(DETAILS) }));
+    await page.getByRole('button', { name: 'Повторить' }).click();
+
+    await expect(page.getByRole('heading', { name: 'Тренировка A' })).toBeVisible();
   });
 
   test('ошибка загрузки деталей даёт повторить запрос', async ({ page }) => {

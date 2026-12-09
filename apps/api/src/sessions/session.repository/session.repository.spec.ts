@@ -715,20 +715,18 @@ describe('Репозиторий сессий', () => {
       ]);
     });
 
-    it('не отдаёт историю чужой сессии', async () => {
+    it('I12: для чужой сессии (read-soft)', async () => {
       const { workoutId } = await catalog();
       const foreign = await currentSession(workoutId, OTHER_DEVICE_ID);
 
-      await expect(repository().getHistory(DEVICE_ID, foreign)).rejects.toBeInstanceOf(
-        NotFoundException,
-      );
-    });
+      await expect(repository().getHistory(DEVICE_ID, foreign)).resolves.toEqual({ exercises: [] });
+    }); // I12 (было rejects.toBeInstanceOf(NotFoundException))
 
-    it('не отдаёт историю несуществующей сессии', async () => {
-      await expect(repository().getHistory(DEVICE_ID, UNKNOWN_ID)).rejects.toBeInstanceOf(
-        NotFoundException,
-      );
-    });
+    it('I12: для несуществующей сессии (read-soft)', async () => {
+      await expect(repository().getHistory(DEVICE_ID, UNKNOWN_ID)).resolves.toEqual({
+        exercises: [],
+      });
+    }); // I12
   });
 
   describe('Завершённая сессия с упражнениями', () => {
@@ -782,9 +780,10 @@ describe('Репозиторий сессий', () => {
     }
 
     async function readExercises(sessionId: number) {
-      const { exercises } = await repository().getFinishedWithExercises(DEVICE_ID, sessionId);
+      const summary = await repository().findSummaryForRead(DEVICE_ID, sessionId);
+      if (summary === null) throw new Error('нет сводки');
 
-      return exercises;
+      return summary.exercises;
     }
 
     it('[H2-I1] отдаёт упражнения в порядке плана с именем и подходами', async () => {
@@ -908,24 +907,18 @@ describe('Репозиторий сессий', () => {
       const { workoutId } = await createPlan();
       const foreignId = await createSession({ workoutId, deviceId: OTHER_DEVICE_ID });
 
-      await expect(
-        repository().getFinishedWithExercises(DEVICE_ID, foreignId),
-      ).rejects.toBeInstanceOf(NotFoundException);
+      await expect(repository().findSummaryForRead(DEVICE_ID, foreignId)).resolves.toBeNull();
     });
 
     it('[H2-I8] не читает несуществующую сессию', async () => {
-      await expect(
-        repository().getFinishedWithExercises(DEVICE_ID, UNKNOWN_ID),
-      ).rejects.toBeInstanceOf(NotFoundException);
+      await expect(repository().findSummaryForRead(DEVICE_ID, UNKNOWN_ID)).resolves.toBeNull();
     });
 
-    it('[H2-I9] не читает незавершённую сессию как завершённую', async () => {
+    it('[H2-I9] незавершённая сессия — пустая сводка (null)', async () => {
       const { workoutId } = await createPlan();
       const activeId = await createSession({ workoutId, finished: false });
 
-      await expect(
-        repository().getFinishedWithExercises(DEVICE_ID, activeId),
-      ).rejects.toBeInstanceOf(ConflictException);
+      await expect(repository().findSummaryForRead(DEVICE_ID, activeId)).resolves.toBeNull();
     });
   });
   async function lateralWorkout() {
