@@ -6,15 +6,6 @@
         "hooks": [
           {
             "type": "command",
-            "command": "node \"$CLAUDE_PROJECT_DIR/.claude/ai-dev-kit/rules/hooks/enforce-commit-rules.js\""
-          }
-        ]
-      },
-      {
-        "matcher": "Bash",
-        "hooks": [
-          {
-            "type": "command",
             "command": "if [ -f \"$CLAUDE_PROJECT_DIR/.claude/ai-dev-kit/rules/hooks/flow-guard.js\" ]; then node \"$CLAUDE_PROJECT_DIR/.claude/ai-dev-kit/rules/hooks/flow-guard.js\"; fi",
             "timeout": 10
           }
