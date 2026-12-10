@@ -153,6 +153,22 @@ describe('HTTP сессий тренировок', () => {
     expect(await request({ ...options, deviceId: null })).toMatchObject({ status: BAD_REQUEST });
   });
 
+  it.each([
+    { path: '' },
+    { path: '/active' },
+    { path: '/1' },
+    { path: '/1/summary' },
+    { path: '/1/history' },
+  ])(
+    'запрещает кэшировать устройствозависимый GET %j: различие только в X-Device-Id, кэш по URL отдаст чужое',
+    async ({ path }) => {
+      const response = await fetch(`${state.url}/api/sessions${path}`, {
+        headers: { [DEVICE_ID_HEADER]: DEVICE_ID },
+      });
+      expect(response.headers.get('Cache-Control')).toBe('no-store');
+    },
+  );
+
   it('выполняет старт → active → запись и правка подхода → finish → active null', async () => {
     const { workoutId, workoutExerciseId } = await catalog();
     expect(await request({ path: '/active' })).toMatchObject({

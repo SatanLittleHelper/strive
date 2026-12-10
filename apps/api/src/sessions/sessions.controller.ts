@@ -3,6 +3,7 @@ import {
   Controller,
   Delete,
   Get,
+  Header,
   HttpCode,
   Inject,
   Param,
@@ -33,11 +34,13 @@ export class SessionsController {
   constructor(@Inject(SessionRepository) private readonly sessions: SessionRepository) {}
 
   @Get('active')
+  @Header('Cache-Control', 'no-store')
   async active(@DeviceId() deviceId: string): Promise<ActiveSessionResponse> {
     return { session: await this.sessions.findActive(deviceId) };
   }
 
   @Get()
+  @Header('Cache-Control', 'no-store')
   async list(@DeviceId() deviceId: string): Promise<SessionListResponse> {
     return { sessions: await this.sessions.findFinished(deviceId) };
   }
@@ -52,6 +55,7 @@ export class SessionsController {
   }
 
   @Get(':id')
+  @Header('Cache-Control', 'no-store')
   async get(
     @DeviceId() deviceId: string,
     @Param(new ValidationPipe({ ...VALIDATION_PIPE_OPTIONS, expectedType: SessionIdDto }))
@@ -61,6 +65,7 @@ export class SessionsController {
   }
 
   @Get(':id/summary')
+  @Header('Cache-Control', 'no-store')
   async summary(
     @DeviceId() deviceId: string,
     @Param(new ValidationPipe({ ...VALIDATION_PIPE_OPTIONS, expectedType: SessionIdDto }))
@@ -70,6 +75,7 @@ export class SessionsController {
   }
 
   @Get(':id/history')
+  @Header('Cache-Control', 'no-store')
   history(
     @DeviceId() deviceId: string,
     @Param(new ValidationPipe({ ...VALIDATION_PIPE_OPTIONS, expectedType: SessionIdDto }))
