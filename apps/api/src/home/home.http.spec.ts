@@ -107,4 +107,11 @@ describe('HTTP главной', () => {
       },
     });
   });
+
+  it('[E11] запрещает кэшировать главную: ответ per-device, кэш по URL отдаст чужое состояние', async () => {
+    const response = await fetch(`${state.url}/api/home`, {
+      headers: { [DEVICE_ID_HEADER]: deviceId },
+    });
+    expect(response.headers.get('Cache-Control')).toBe('no-store');
+  });
 });
