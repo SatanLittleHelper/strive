@@ -64,21 +64,17 @@ describe('Сервис сессий', () => {
   async function service(): Promise<SessionsService> {
     const sessions = TestBed.inject(SessionsService);
     TestBed.tick();
-    TestBed.inject(HttpTestingController)
-      .expectOne('/api/sessions/active')
-      .flush({ session: null });
+    TestBed.inject(HttpTestingController).expectOne('/api/sessions/active').flush(null);
     await TestBed.inject(ApplicationRef).whenStable();
     return sessions;
   }
 
   it('загружает активную сессию и допускает её отсутствие', async () => {
     const sessions = await service();
-    expect(sessions.active.value()).toEqual({ session: null });
+    expect(sessions.active.value()).toEqual(null);
     sessions.active.reload();
     TestBed.tick();
-    TestBed.inject(HttpTestingController)
-      .expectOne('/api/sessions/active')
-      .flush({ session: SESSION });
+    TestBed.inject(HttpTestingController).expectOne('/api/sessions/active').flush(SESSION);
     await vi.waitFor(() => {
       TestBed.tick();
       TestBed.inject(HttpTestingController)
@@ -86,7 +82,7 @@ describe('Сервис сессий', () => {
         .flush({ exercises: [] });
     });
     await TestBed.inject(ApplicationRef).whenStable();
-    expect(sessions.active.value()).toEqual({ session: SESSION });
+    expect(sessions.active.value()).toEqual(SESSION);
   });
 
   it('начинает тренировку через POST и обновляет активную сессию', async () => {
@@ -98,7 +94,7 @@ describe('Сервис сессий', () => {
     expect(request.request.body).toEqual({ workoutId: WORKOUT_ID });
     request.flush(SESSION);
     expect(received).toEqual([SESSION]);
-    expect(sessions.active.value()).toEqual({ session: SESSION });
+    expect(sessions.active.value()).toEqual(SESSION);
   });
 
   it('сохраняет подход через PUT с полным телом и обновляет активную сессию', async () => {
@@ -117,12 +113,12 @@ describe('Сервис сессий', () => {
     expect(request.request.method).toBe('PUT');
     expect(request.request.body).toEqual(RESULT);
     request.flush(SESSION);
-    expect(sessions.active.value()).toEqual({ session: SESSION });
+    expect(sessions.active.value()).toEqual(SESSION);
   });
 
   it('завершает тренировку и убирает её из активной', async () => {
     const sessions = await service();
-    sessions.active.set({ session: SESSION });
+    sessions.active.set(SESSION);
     sessions.finish(SESSION_ID).subscribe();
     const request = TestBed.inject(HttpTestingController).expectOne(
       `/api/sessions/${SESSION_ID}/finish`,
@@ -130,12 +126,12 @@ describe('Сервис сессий', () => {
     expect(request.request.method).toBe('POST');
     expect(request.request.body).toEqual({});
     request.flush({ ...SESSION, finishedAt: SESSION.startedAt });
-    expect(sessions.active.value()).toEqual({ session: null });
+    expect(sessions.active.value()).toEqual(null);
   });
 
   it('оставляет активную сессию при ошибке сохранения и передаёт ошибку подписчику', async () => {
     const sessions = await service();
-    sessions.active.set({ session: SESSION });
+    sessions.active.set(SESSION);
     const statuses: number[] = [];
     sessions
       .saveSet({
@@ -150,11 +146,11 @@ describe('Сервис сессий', () => {
       .expectOne(`/api/sessions/${SESSION_ID}/sets/${EXERCISE_ID}/${SET_NUMBER}`)
       .flush({}, { status: conflict, statusText: 'Conflict' });
     expect(statuses).toEqual([conflict]);
-    expect(sessions.active.value()).toEqual({ session: SESSION });
+    expect(sessions.active.value()).toEqual(SESSION);
   });
   it('[ss-U9] выпуск ссылки кладёт share в активную сессию', async () => {
     const sessions = await service();
-    sessions.active.set({ session: SESSION });
+    sessions.active.set(SESSION);
 
     sessions.share(SESSION_ID).subscribe();
     const request = TestBed.inject(HttpTestingController).expectOne(
@@ -163,12 +159,12 @@ describe('Сервис сессий', () => {
     expect(request.request.method).toBe('POST');
     request.flush(SHARE);
 
-    expect(sessions.active.value()).toEqual({ session: { ...SESSION, share: SHARE } });
+    expect(sessions.active.value()).toEqual({ ...SESSION, share: SHARE });
   });
 
   it('[ss-U10] отзыв обнуляет share у активной сессии', async () => {
     const sessions = await service();
-    sessions.active.set({ session: { ...SESSION, share: SHARE } });
+    sessions.active.set({ ...SESSION, share: SHARE });
 
     sessions.revokeShare(SESSION_ID).subscribe();
     const request = TestBed.inject(HttpTestingController).expectOne(
@@ -177,7 +173,7 @@ describe('Сервис сессий', () => {
     expect(request.request.method).toBe('DELETE');
     request.flush(null);
 
-    expect(sessions.active.value()).toEqual({ session: { ...SESSION, share: null } });
+    expect(sessions.active.value()).toEqual({ ...SESSION, share: null });
   });
 
   it('не запрашивает историю, пока нет активной сессии', async () => {
@@ -191,9 +187,7 @@ describe('Сервис сессий', () => {
     const sessions = TestBed.inject(SessionsService);
     TestBed.tick();
     const http = TestBed.inject(HttpTestingController);
-    http
-      .expectOne('/api/sessions/active')
-      .flush({ session: { ...SESSION, id: HISTORY_SESSION_ID } });
+    http.expectOne('/api/sessions/active').flush({ ...SESSION, id: HISTORY_SESSION_ID });
     await vi.waitFor(() => {
       TestBed.tick();
       http.expectOne(`/api/sessions/${HISTORY_SESSION_ID}/history`).flush(HISTORY);

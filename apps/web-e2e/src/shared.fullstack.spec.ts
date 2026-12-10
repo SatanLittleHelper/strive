@@ -68,7 +68,7 @@ test.describe('общая ссылка на реальном API', () => {
     await expect(friend.getByText(SEED_SET_TEXT)).toHaveCount(2, { timeout: FRIEND_TIMEOUT_MS });
 
     const active = await (await request.get(`${API_URL}/api/sessions/active`, { headers })).json();
-    const sessionId: number = active.data.session.id;
+    const sessionId: number = active.data.id;
     await page.getByRole('button', { name: 'Завершить', exact: true }).click();
     await page.getByRole('dialog').getByRole('button', { name: 'Завершить', exact: true }).click();
     await expect(page).toHaveURL(/\/history\/\d+$/);

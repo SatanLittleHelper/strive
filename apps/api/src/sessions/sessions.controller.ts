@@ -12,7 +12,6 @@ import {
   ValidationPipe,
 } from '@nestjs/common';
 import type {
-  ActiveSessionResponse,
   SessionHistoryResponse,
   SessionListResponse,
   SessionSummary,
@@ -33,8 +32,8 @@ export class SessionsController {
   constructor(@Inject(SessionRepository) private readonly sessions: SessionRepository) {}
 
   @Get('active')
-  async active(@DeviceId() deviceId: string): Promise<ActiveSessionResponse> {
-    return { session: await this.sessions.findActive(deviceId) };
+  async active(@DeviceId() deviceId: string): Promise<WorkoutSession | null> {
+    return this.sessions.findActive(deviceId);
   }
 
   @Get()

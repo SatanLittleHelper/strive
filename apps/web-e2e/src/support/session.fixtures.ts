@@ -87,7 +87,7 @@ export function fullExercise(index: number): SetResult[] {
 }
 
 export async function mockActive(page: Page, session: WorkoutSession | null = makeSession()) {
-  await page.route('**/api/sessions/active', (route) => route.fulfill({ json: ok({ session }) }));
+  await page.route('**/api/sessions/active', (route) => route.fulfill({ json: ok(session) }));
 }
 
 export async function mockHistory(

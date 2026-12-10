@@ -36,8 +36,8 @@ test.afterEach(async ({ page, request }) => {
   const active = await request.get(`${API_URL}/api/sessions/active`, { headers });
   expect(active.ok()).toBeTruthy();
   const body = await active.json();
-  if (body.data.session) {
-    const finish = await request.post(`${API_URL}/api/sessions/${body.data.session.id}/finish`, {
+  if (body.data) {
+    const finish = await request.post(`${API_URL}/api/sessions/${body.data.id}/finish`, {
       headers,
     });
     expect(finish.ok()).toBeTruthy();

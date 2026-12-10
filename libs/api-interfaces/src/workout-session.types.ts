@@ -48,10 +48,6 @@ export interface SessionListResponse {
   sessions: WorkoutSession[];
 }
 
-export interface ActiveSessionResponse {
-  session: WorkoutSession | null;
-}
-
 export interface StartSessionRequest {
   workoutId: number;
 }
