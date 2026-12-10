@@ -24,9 +24,8 @@ import {
 import { TUI_CONFIRM, TuiSkeleton } from '@taiga-ui/kit';
 import { TuiCardLarge, TuiHeader } from '@taiga-ui/layout';
 import { finalize, interval, Subject, take, takeUntil, type Observable } from 'rxjs';
-import { getResourceViewState } from '../../api/resource-view-state';
 import { EmptyStateComponent } from '../../shared/empty-state';
-import { ErrorStateComponent } from '../../shared/error-state';
+import { ResourceStateComponent } from '../../shared/resource-state';
 import {
   shareLink,
   getEditorSet,
@@ -66,8 +65,8 @@ const TICK_MS = 1000;
     TuiCardLarge,
     TuiSkeleton,
     EmptyStateComponent,
-    ErrorStateComponent,
     ExerciseStepComponent,
+    ResourceStateComponent,
   ],
   templateUrl: './active-session.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -84,11 +83,10 @@ export class ActiveSessionComponent {
 
   protected readonly formId = SET_FORM_ID;
   protected readonly active = this.sessions.active;
+  // TODO: guard hasValue() ? value() : null повторяется в 4 местах (sessions.service, здесь, histories) —
+  // подбор идиомы чтения значения httpResource без guard'а — шаг S5 роадмапа resource-state.
   protected readonly session = computed(() =>
-    this.active.hasValue() ? this.active.value().session : null,
-  );
-  protected readonly state = computed(() =>
-    getResourceViewState({ status: this.active.status(), isEmpty: this.session() === null }),
+    this.active.hasValue() ? this.active.value() : null,
   );
   protected readonly exercises = computed(() => this.session()?.workout.exercises ?? []);
   protected readonly currentIndex = linkedSignal<number | null, number>({

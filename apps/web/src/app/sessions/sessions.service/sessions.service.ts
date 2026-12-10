@@ -1,7 +1,6 @@
 import { HttpClient, httpResource, type HttpResourceRef } from '@angular/common/http';
 import { inject, Service } from '@angular/core';
 import type {
-  ActiveSessionResponse,
   SaveSetResultRequest,
   SessionHistoryResponse,
   SessionListResponse,
@@ -16,10 +15,10 @@ import { SESSIONS_URL } from '../sessions.constants';
 export class SessionsService {
   private readonly http = inject(HttpClient);
 
-  readonly active = httpResource<ActiveSessionResponse>(() => `${SESSIONS_URL}/active`);
+  readonly active = httpResource<WorkoutSession | null>(() => `${SESSIONS_URL}/active`);
 
   readonly history = httpResource<SessionHistoryResponse>(() => {
-    const session = this.active.hasValue() ? this.active.value().session : null;
+    const session = this.active.hasValue() ? this.active.value() : null;
 
     return session ? `${SESSIONS_URL}/${session.id}/history` : undefined;
   });
@@ -38,7 +37,7 @@ export class SessionsService {
   start(workoutId: number): Observable<WorkoutSession> {
     return this.http
       .post<WorkoutSession>(SESSIONS_URL, { workoutId })
-      .pipe(tap((session) => this.active.set({ session })));
+      .pipe(tap((session) => this.active.set(session)));
   }
 
   saveSet({
@@ -57,13 +56,13 @@ export class SessionsService {
         `${SESSIONS_URL}/${sessionId}/sets/${workoutExerciseId}/${setNumber}`,
         payload,
       )
-      .pipe(tap((session) => this.active.set({ session })));
+      .pipe(tap((session) => this.active.set(session)));
   }
 
   finish(sessionId: number): Observable<WorkoutSession> {
     return this.http
       .post<WorkoutSession>(`${SESSIONS_URL}/${sessionId}/finish`, {})
-      .pipe(tap(() => this.active.set({ session: null })));
+      .pipe(tap(() => this.active.set(null)));
   }
 
   share(sessionId: number): Observable<ShareLink> {
@@ -79,9 +78,7 @@ export class SessionsService {
   }
 
   private setShare(share: ShareLink | null): void {
-    if (!this.active.hasValue()) return;
-
-    const { session } = this.active.value();
-    if (session) this.active.set({ session: { ...session, share } });
+    const session = this.active.hasValue() ? this.active.value() : null;
+    if (session) this.active.set({ ...session, share });
   }
 }

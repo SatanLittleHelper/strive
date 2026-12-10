@@ -88,9 +88,7 @@ export async function startSessionServer(
     releaseHistory: historyGate.release,
   };
 
-  await page.route('**/api/sessions/active', (route) =>
-    route.fulfill({ json: ok({ session: state.session }) }),
-  );
+  await page.route('**/api/sessions/active', (route) => route.fulfill({ json: ok(state.session) }));
   await page.route('**/api/sessions/1/history', async (route) => {
     await historyGate.wait();
 

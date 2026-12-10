@@ -1,169 +1,168 @@
 <section class="grid gap-4">
-	@switch (state()) {
-		@case ('loading') {
-			<div role="status" aria-label="Загрузка тренировки" class="grid gap-3">
-				<div aria-hidden="true" appearance="neutral" tuiCardLarge [tuiSkeleton]="true">
-					<header tuiHeader>
-						<h2 tuiTitle>
-							Тренировка
-							<span tuiSubtitle>Название упражнения</span>
-						</h2>
-					</header>
-				</div>
-			</div>
-		}
-		@case ('error') {
-			<app-error-state message="Не удалось загрузить активную тренировку" (retry)="active.reload()" />
-		}
-		@case ('empty') {
+	<app-resource-state
+		errorMessage="Не удалось загрузить активную тренировку"
+		loadingLabel="Загрузка тренировки"
+		[resource]="active"
+	>
+		<div aria-hidden="true" appearance="neutral" loading tuiCardLarge [tuiSkeleton]="true">
+			<header tuiHeader>
+				<h2 tuiTitle>
+					Тренировка
+					<span tuiSubtitle>Название упражнения</span>
+				</h2>
+			</header>
+		</div>
+		<div class="grid gap-4" empty>
 			<app-empty-state message="Нет активной тренировки" />
 			<a routerLink="/workouts" tuiLink>Выбрать тренировку</a>
-		}
-		@case ('ready') {
-			@if (session(); as current) {
-				<header class="flex min-w-0 items-center justify-between gap-2">
-					<div class="flex min-w-0 items-center gap-1">
-						<button
-							appearance="flat"
-							aria-label="К тренировкам"
-							iconStart="@tui.arrow-left"
-							size="l"
-							tuiIconButton
-							type="button"
-							(click)="goBack()"
-						></button>
-						<h1 class="min-w-0 cursor-pointer truncate" tuiTitle="s" (click)="goBack()">
-							{{ current.workout.name }}
-						</h1>
-					</div>
-					<div class="flex shrink-0 items-center gap-1">
-						<button
-							aria-label="Поделиться"
-							iconStart="@tui.share"
-							size="s"
-							tuiDropdown
-							tuiDropdownAlign="end"
-							tuiIconButton
-							type="button"
-							[appearance]="hasShare() ? 'secondary' : 'flat'"
-							[disabled]="sharing()"
-							[tuiDropdownEnabled]="hasShare()"
-							[(tuiDropdownOpen)]="menuOpen"
-							(click)="onShareClick()"
-						>
-							<tui-data-list *tuiDropdown size="s">
-								<button iconStart="@tui.share" tuiOption type="button" (click)="shareIssued()">
-									Поделиться
-								</button>
-								<button iconStart="@tui.link-2-off" tuiOption type="button" (click)="revokeShare()">
-									Отозвать ссылку
-								</button>
-							</tui-data-list>
-						</button>
-						<button
-							appearance="flat"
-							size="s"
-							tuiButton
-							type="button"
-							[disabled]="busy()"
-							(click)="requestFinish()"
-						>
-							Завершить
-						</button>
-					</div>
-					<span class="sr-only">{{ currentIndex() + 1 }} из {{ exercises().length }}</span>
-					@if (shareNotice()) {
-						<div tuiNotification appearance="positive" role="status">{{ shareNotice() }}</div>
-					}
-					@if (shareError()) {
-						<div tuiNotification appearance="negative" role="alert">{{ shareError() }}</div>
-					}
-				</header>
-				@if (currentExercise(); as item) {
-					<div class="grid gap-2">
-						<h2 tuiTitle="m">
-							<span class="line-clamp-2 min-w-0">{{ item.exercise.name }}</span>
-						</h2>
-						<app-session-progress [currentId]="item.id" [session]="current" />
-					</div>
-					@if (pendingAdvance(); as pending) {
-						<div
-							appearance="info"
-							class="flex items-center justify-between gap-3"
-							role="status"
-							tuiNotification
-						>
-							<span class="sr-only"
-								>Переход к «{{ pendingAdvanceName() }}» через {{ advanceSeconds }} с</span
+		</div>
+		<ng-template #readyContent let-data>
+			@if (data; as current) {
+				<div class="grid gap-4">
+					<header class="flex min-w-0 items-center justify-between gap-2">
+						<div class="flex min-w-0 items-center gap-1">
+							<button
+								appearance="flat"
+								aria-label="К тренировкам"
+								iconStart="@tui.arrow-left"
+								size="l"
+								tuiIconButton
+								type="button"
+								(click)="goBack()"
+							></button>
+							<h1 class="min-w-0 cursor-pointer truncate" tuiTitle="s" (click)="goBack()">
+								{{ current.workout.name }}
+							</h1>
+						</div>
+						<div class="flex shrink-0 items-center gap-1">
+							<button
+								aria-label="Поделиться"
+								iconStart="@tui.share"
+								size="s"
+								tuiDropdown
+								tuiDropdownAlign="end"
+								tuiIconButton
+								type="button"
+								[appearance]="hasShare() ? 'secondary' : 'flat'"
+								[disabled]="sharing()"
+								[tuiDropdownEnabled]="hasShare()"
+								[(tuiDropdownOpen)]="menuOpen"
+								(click)="onShareClick()"
 							>
-							<span aria-hidden="true"
-								>Переход к «{{ pendingAdvanceName() }}» через {{ pending.secondsLeft }} с</span
+								<tui-data-list *tuiDropdown size="s">
+									<button iconStart="@tui.share" tuiOption type="button" (click)="shareIssued()">
+										Поделиться
+									</button>
+									<button iconStart="@tui.link-2-off" tuiOption type="button" (click)="revokeShare()">
+										Отозвать ссылку
+									</button>
+								</tui-data-list>
+							</button>
+							<button
+								appearance="flat"
+								size="s"
+								tuiButton
+								type="button"
+								[disabled]="busy()"
+								(click)="requestFinish()"
 							>
-							<button appearance="flat" size="s" tuiButton type="button" (click)="cancelAdvance()">
-								Отменить
+								Завершить
 							</button>
 						</div>
-					}
-
-					<div (tuiSwipe)="onSwipe($event)">
-						<!-- Однокомпонентный @for пересоздаёт шаг при смене упражнения: сбрасывается запрос подстановки -->
-						@for (step of [item]; track step.id) {
-							<app-exercise-step
-								[disabled]="busy()"
-								[editorSet]="editorSet()"
-								[history]="histories().get(step.exercise.id)"
-								[historyStatus]="historyStatus()"
-								[item]="step"
-								[session]="current"
-								(cancelEdit)="selectedSet.set(null)"
-								(pendingChange)="pendingChange($event)"
-								(retryHistory)="reloadHistory()"
-								(saved)="onSaved($event)"
-								(selectSet)="selectSet($event)"
-							/>
+						<span class="sr-only">{{ currentIndex() + 1 }} из {{ exercises().length }}</span>
+						@if (shareNotice()) {
+							<div tuiNotification appearance="positive" role="status">{{ shareNotice() }}</div>
 						}
-					</div>
-				}
-				@if (error()) {
-					<div tuiNotification appearance="negative" role="alert">{{ error() }}</div>
-				}
-				<div
-					data-testid="session-actions"
-					class="sticky bottom-[calc(var(--spacing-nav)+0.75rem)] grid gap-2 bg-bg py-2 md:static"
-				>
-					@if (primaryAction() === 'save') {
-						<button size="l" tuiButton type="submit" [attr.form]="formId" [disabled]="busy()">
-							{{ primaryLabel() }}
-						</button>
-					} @else {
-						<button size="l" tuiButton type="button" [disabled]="busy()" (click)="runPrimary()">
-							{{ primaryLabel() }}
-						</button>
+						@if (shareError()) {
+							<div tuiNotification appearance="negative" role="alert">{{ shareError() }}</div>
+						}
+					</header>
+					@if (currentExercise(); as item) {
+						<div class="grid gap-2">
+							<h2 tuiTitle="m">
+								<span class="line-clamp-2 min-w-0">{{ item.exercise.name }}</span>
+							</h2>
+							<app-session-progress [currentId]="item.id" [session]="current" />
+						</div>
+						@if (pendingAdvance(); as pending) {
+							<div
+								appearance="info"
+								class="flex items-center justify-between gap-3"
+								role="status"
+								tuiNotification
+							>
+								<span class="sr-only"
+									>Переход к «{{ pendingAdvanceName() }}» через {{ advanceSeconds }} с</span
+								>
+								<span aria-hidden="true"
+									>Переход к «{{ pendingAdvanceName() }}» через {{ pending.secondsLeft }} с</span
+								>
+								<button appearance="flat" size="s" tuiButton type="button" (click)="cancelAdvance()">
+									Отменить
+								</button>
+							</div>
+						}
+
+						<div (tuiSwipe)="onSwipe($event)">
+							<!-- Однокомпонентный @for пересоздаёт шаг при смене упражнения: сбрасывается запрос подстановки -->
+							@for (step of [item]; track step.id) {
+								<app-exercise-step
+									[disabled]="busy()"
+									[editorSet]="editorSet()"
+									[history]="histories().get(step.exercise.id)"
+									[historyStatus]="historyStatus()"
+									[item]="step"
+									[session]="current"
+									(cancelEdit)="selectedSet.set(null)"
+									(pendingChange)="pendingChange($event)"
+									(retryHistory)="reloadHistory()"
+									(saved)="onSaved($event)"
+									(selectSet)="selectSet($event)"
+								/>
+							}
+						</div>
 					}
-					<div class="grid grid-cols-2 gap-2">
-						<button
-							appearance="secondary"
-							size="m"
-							tuiButton
-							type="button"
-							[disabled]="currentIndex() === 0 || busy()"
-							(click)="go('right')"
-						>
-							Назад
-						</button>
-						<button
-							appearance="secondary"
-							size="m"
-							tuiButton
-							type="button"
-							[disabled]="isLastExercise() || busy()"
-							(click)="go('left')"
-						>
-							Далее
-						</button>
+					@if (error()) {
+						<div tuiNotification appearance="negative" role="alert">{{ error() }}</div>
+					}
+					<div
+						data-testid="session-actions"
+						class="sticky bottom-[calc(var(--spacing-nav)+0.75rem)] grid gap-2 bg-bg py-2 md:static"
+					>
+						@if (primaryAction() === 'save') {
+							<button size="l" tuiButton type="submit" [attr.form]="formId" [disabled]="busy()">
+								{{ primaryLabel() }}
+							</button>
+						} @else {
+							<button size="l" tuiButton type="button" [disabled]="busy()" (click)="runPrimary()">
+								{{ primaryLabel() }}
+							</button>
+						}
+						<div class="grid grid-cols-2 gap-2">
+							<button
+								appearance="secondary"
+								size="m"
+								tuiButton
+								type="button"
+								[disabled]="currentIndex() === 0 || busy()"
+								(click)="go('right')"
+							>
+								Назад
+							</button>
+							<button
+								appearance="secondary"
+								size="m"
+								tuiButton
+								type="button"
+								[disabled]="isLastExercise() || busy()"
+								(click)="go('left')"
+							>
+								Далее
+							</button>
+						</div>
 					</div>
 				</div>
 			}
-		}
-	}
+		</ng-template>
+	</app-resource-state>
 </section>

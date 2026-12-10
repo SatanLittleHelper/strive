@@ -13,7 +13,6 @@ import {
   ValidationPipe,
 } from '@nestjs/common';
 import type {
-  ActiveSessionResponse,
   SessionHistoryResponse,
   SessionListResponse,
   SessionSummary,
@@ -35,8 +34,8 @@ export class SessionsController {
 
   @Get('active')
   @Header('Cache-Control', 'no-store')
-  async active(@DeviceId() deviceId: string): Promise<ActiveSessionResponse> {
-    return { session: await this.sessions.findActive(deviceId) };
+  async active(@DeviceId() deviceId: string): Promise<WorkoutSession | null> {
+    return this.sessions.findActive(deviceId);
   }
 
   @Get()

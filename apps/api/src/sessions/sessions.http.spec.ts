@@ -173,7 +173,7 @@ describe('HTTP сессий тренировок', () => {
     const { workoutId, workoutExerciseId } = await catalog();
     expect(await request({ path: '/active' })).toMatchObject({
       status: OK,
-      body: { data: { session: null } },
+      body: { data: null },
     });
     const start = await request({ method: 'POST', body: { workoutId } });
     expect(start).toMatchObject({
@@ -185,7 +185,7 @@ describe('HTTP сессий тренировок', () => {
     const sessionId = started.data.id;
     expect(await request({ path: '/active' })).toMatchObject({
       status: OK,
-      body: { data: { session: { id: sessionId } } },
+      body: { data: { id: sessionId } },
     });
     expect(await request({ path: `/${sessionId}` })).toMatchObject({
       status: OK,
@@ -217,7 +217,7 @@ describe('HTTP сессий тренировок', () => {
     });
     expect(await request({ path: '/active' })).toMatchObject({
       status: OK,
-      body: { data: { session: null } },
+      body: { data: null },
     });
     expect(await request({ method: 'POST', path: `/${sessionId}/finish` })).toMatchObject({
       status: CONFLICT,

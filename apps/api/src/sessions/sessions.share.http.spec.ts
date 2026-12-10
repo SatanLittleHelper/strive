@@ -148,7 +148,7 @@ describe('HTTP общей ссылки на сессию', () => {
 
     const { body } = await call({ path: '/sessions/active' });
 
-    expect(body.data.session.share.token).toBe(token);
+    expect(body.data.share.token).toBe(token);
   });
 
   it('[ss-E6] страница читается без идентификатора устройства', async () => {

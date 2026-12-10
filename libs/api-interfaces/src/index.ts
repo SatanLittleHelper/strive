@@ -16,7 +16,6 @@ export type {
 } from './workout.types.js';
 export { DEFAULT_RPE, SET_RESULT_LIMITS } from './set-result.constants.js';
 export type {
-  ActiveSessionResponse,
   ActiveSharedSession,
   ExerciseHistory,
   ExerciseHistoryEntry,
