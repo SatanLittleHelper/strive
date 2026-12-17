@@ -69,3 +69,4 @@ __screenshots__/
 /.claude/skills/
 .claude/dev-conventions.local.json
 .sidecar-implement/
+.sidecar/

@@ -196,4 +196,34 @@ describe('Сервис сессий', () => {
 
     expect(sessions.history.value()).toEqual(HISTORY);
   });
+
+  it('[U10] выдача session повторяет активную сессию и пустоту', async () => {
+    const sessions = await service();
+    expect(sessions.session()).toBeNull();
+
+    sessions.active.set(SESSION);
+    expect(sessions.session()).toEqual(SESSION);
+
+    sessions.finish(SESSION_ID).subscribe();
+    TestBed.inject(HttpTestingController)
+      .expectOne(`/api/sessions/${SESSION_ID}/finish`)
+      .flush({ ...SESSION, finishedAt: SESSION.startedAt });
+    expect(sessions.session()).toBeNull();
+  });
+
+  it('[U11] цепочка history строится по проверенной выдаче session', async () => {
+    const sessions = await service();
+    expect(sessions.history.status()).toBe('idle');
+
+    sessions.active.set({ ...SESSION, id: HISTORY_SESSION_ID });
+    await vi.waitFor(() => {
+      TestBed.tick();
+      TestBed.inject(HttpTestingController)
+        .expectOne(`/api/sessions/${HISTORY_SESSION_ID}/history`)
+        .flush(HISTORY);
+    });
+    await TestBed.inject(ApplicationRef).whenStable();
+
+    expect(sessions.history.value()).toEqual(HISTORY);
+  });
 });

@@ -30,7 +30,7 @@
 - [x] S2 — [web+api] Контракт «пусто = не ошибка»: мягкий read (`200 {data:null}` / `{exercises:[]}` для workouts/sessions details, summary, history) + переход страниц деталей `workout-details` и `history-details` на штатную empty‑ветку без статусной магии; слот `[error]` не введён (Jira: TBD) (est: 2–4д / agent: 1–2д) (depends: workout-feedback:H1)
 - [x] S3 — [web+api] `active-session` на `app-resource-state` + мягкий контракт `GET /api/sessions/active` (`data: null`, обёртка `ActiveSessionResponse` удалена): пустое состояние со ссылкой «Выбрать тренировку» (Jira: TBD) (est: 2–3д / agent: 1–1.5д) (depends: S2)
 - [ ] S4 — [web] Рефакторинг `active-session`: разбить большой компонент (класс 417 строк, шаблон 169), заменить хак пересоздания шага через однокомпонентный `@for` и убрать его объясняющий комментарий (Jira: TBD) (est: 2–3д / agent: 1–2д) (depends: S3)
-- [ ] S5 — [web] Продумать чтение значения ресурса без guard'а `hasValue() ? value() : null` (4 повторения в `sessions.service` и `active-session`; кандидатов посмотреть: `snapshot`, `toSignal`, тонкая обёртка над `HttpResourceRef`) и применить выбранный вариант на всех страницах `app-resource-state` (Jira: TBD) (est: 0.5–1д / agent: 0.3–0.5д) (depends: S3)
+- [x] S5 — [web] Продумать чтение значения ресурса без guard'а `hasValue() ? value() : null` (4 повторения в `sessions.service` и `active-session`; кандидатов посмотреть: `snapshot`, `toSignal`, тонкая обёртка над `HttpResourceRef`) и применить выбранный вариант на всех страницах `app-resource-state` (Jira: TBD) (est: 0.5–1д / agent: 0.3–0.5д) (depends: S3)
 
 ## Оценка
 

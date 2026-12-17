@@ -1,7 +1,6 @@
 {
   "feature": "resource-state",
   "roadmapPath": "docs/resource-state/2026-11-18-resource-state-roadmap.md",
-  "updatedAt": "2026-12-10T09:29:24.675Z",
   "steps": [
     {
       "id": "S1",
@@ -109,12 +108,12 @@
           "min": 0.3,
           "max": 0.5
         },
-        "basis": "initial",
-        "actualDays": null
+        "basis": "plan-drafted",
+        "actualDays": 0.3
       },
       "stepFolder": "docs/resource-state/steps/resource-read-guard/",
-      "status": "not-started",
-      "specPath": null,
+      "status": "closed",
+      "specPath": "docs/resource-state/steps/resource-read-guard/2026-12-17-resource-read-guard-design.md",
       "testPlanPath": null,
       "planPath": null
     }
