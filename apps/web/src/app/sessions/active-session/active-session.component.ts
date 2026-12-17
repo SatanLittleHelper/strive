@@ -25,7 +25,7 @@ import { TUI_CONFIRM, TuiSkeleton } from '@taiga-ui/kit';
 import { TuiCardLarge, TuiHeader } from '@taiga-ui/layout';
 import { finalize, interval, Subject, take, takeUntil, type Observable } from 'rxjs';
 import { EmptyStateComponent } from '../../shared/empty-state';
-import { ResourceStateComponent } from '../../shared/resource-state';
+import { ResourceStateComponent, resourceValue } from '../../shared/resource-state';
 import {
   shareLink,
   getEditorSet,
@@ -83,11 +83,7 @@ export class ActiveSessionComponent {
 
   protected readonly formId = SET_FORM_ID;
   protected readonly active = this.sessions.active;
-  // TODO: guard hasValue() ? value() : null повторяется в 4 местах (sessions.service, здесь, histories) —
-  // подбор идиомы чтения значения httpResource без guard'а — шаг S5 роадмапа resource-state.
-  protected readonly session = computed(() =>
-    this.active.hasValue() ? this.active.value() : null,
-  );
+  protected readonly session = this.sessions.session;
   protected readonly exercises = computed(() => this.session()?.workout.exercises ?? []);
   protected readonly currentIndex = linkedSignal<number | null, number>({
     source: () => this.session()?.id ?? null,
@@ -144,13 +140,15 @@ export class ActiveSessionComponent {
   protected readonly busy = computed(
     () => this.finishing() || this.confirming() || this.pendingSaves() > 0,
   );
-  protected readonly histories = computed(() => {
-    const history = this.sessions.history;
-
-    return new Map(
-      (history.hasValue() ? history.value().exercises : []).map((item) => [item.exerciseId, item]),
-    );
-  });
+  protected readonly histories = computed(
+    () =>
+      new Map(
+        (resourceValue(this.sessions.history)?.exercises ?? []).map((item) => [
+          item.exerciseId,
+          item,
+        ]),
+      ),
+  );
   protected readonly historyStatus = computed(() => this.sessions.history.status());
   protected readonly finishing = signal(false);
   protected readonly confirming = signal(false);

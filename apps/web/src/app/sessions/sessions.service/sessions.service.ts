@@ -1,5 +1,5 @@
 import { HttpClient, httpResource, type HttpResourceRef } from '@angular/common/http';
-import { inject, Service } from '@angular/core';
+import { computed, inject, Service } from '@angular/core';
 import type {
   SaveSetResultRequest,
   SessionHistoryResponse,
@@ -9,6 +9,7 @@ import type {
   WorkoutSession,
 } from '@strive/api-interfaces';
 import { tap, type Observable } from 'rxjs';
+import { resourceValue } from '../../shared/resource-state';
 import { SESSIONS_URL } from '../sessions.constants';
 
 @Service()
@@ -17,8 +18,10 @@ export class SessionsService {
 
   readonly active = httpResource<WorkoutSession | null>(() => `${SESSIONS_URL}/active`);
 
+  readonly session = computed(() => resourceValue(this.active));
+
   readonly history = httpResource<SessionHistoryResponse>(() => {
-    const session = this.active.hasValue() ? this.active.value() : null;
+    const session = this.session();
 
     return session ? `${SESSIONS_URL}/${session.id}/history` : undefined;
   });
@@ -78,7 +81,7 @@ export class SessionsService {
   }
 
   private setShare(share: ShareLink | null): void {
-    const session = this.active.hasValue() ? this.active.value() : null;
+    const session = this.session();
     if (session) this.active.set({ ...session, share });
   }
 }

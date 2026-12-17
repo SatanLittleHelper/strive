@@ -15,7 +15,7 @@ import { TuiSkeleton } from '@taiga-ui/kit';
 import { TuiCardLarge, TuiHeader } from '@taiga-ui/layout';
 import { finalize } from 'rxjs';
 import { SESSION_CONFLICT_STATUS, SessionsService } from '../../sessions';
-import { ResourceStateComponent } from '../../shared/resource-state';
+import { ResourceStateComponent, resourceValue } from '../../shared/resource-state';
 import { formatPlan } from '../format-plan';
 import { groupSupersets } from '../superset-groups';
 import { SKELETON_ROWS } from '../workouts.constants';
@@ -53,10 +53,11 @@ export class WorkoutDetailsComponent {
   protected readonly workout = inject(WorkoutsService).getDetails(this.id);
   protected readonly skeletonRows = SKELETON_ROWS;
   protected readonly formatPlan = formatPlan;
-  protected readonly rows = computed(() => groupSupersets(this.workout.value()?.exercises ?? []));
+  private readonly workoutValue = computed(() => resourceValue(this.workout));
+  protected readonly rows = computed(() => groupSupersets(this.workoutValue()?.exercises ?? []));
 
   protected start(): void {
-    const workout = this.workout.value();
+    const workout = this.workoutValue();
     if (!workout || this.starting()) return;
 
     this.starting.set(true);

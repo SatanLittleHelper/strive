@@ -56,7 +56,6 @@
   },
   "enabledPlugins": {
     "polish@ai-dev-kit": true,
-    "pr-flow@ai-dev-kit": true,
     "modern-web-guidance@googlechrome": true,
     "kit@ai-dev-kit": true,
     "angular-best-practices@ai-dev-kit": true,
