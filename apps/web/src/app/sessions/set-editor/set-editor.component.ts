@@ -13,7 +13,7 @@ import {
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { NonNullableFormBuilder, ReactiveFormsModule } from '@angular/forms';
 import { SET_RESULT_LIMITS, type SetResult } from '@strive/api-interfaces';
-import { TuiError, TuiLink, TuiNotification } from '@taiga-ui/core';
+import { tuiValidationErrorsProvider, TuiError, TuiLink, TuiNotification } from '@taiga-ui/core';
 import { TuiInputNumber, TuiSegmented, TuiTextarea } from '@taiga-ui/kit';
 import { finalize } from 'rxjs';
 import {
@@ -25,14 +25,25 @@ import {
 } from '..';
 import type { FillRequest } from '../session-form.types';
 import type { ActiveEditorSet, SavedSetEvent } from '../session-view.types';
-import { RPE_VALUES, WEIGHT_MIN } from '../sessions.constants';
+import { RPE_VALUES } from '../sessions.helpers';
+import { WEIGHT_MIN } from '../sessions.constants';
 import {
   NOTE_VALIDATORS,
   REPS_VALIDATORS,
   RPE_VALIDATORS,
   WEIGHT_VALIDATORS,
 } from '../set-form.validators';
-import { SET_ERRORS_PROVIDER, SET_FORM_ID } from './set-editor.constants';
+import { SET_FORM_ID } from './set-editor.constants';
+
+const SET_ERRORS_PROVIDER = tuiValidationErrorsProvider({
+  required: 'Обязательное поле',
+  min: ({ min }: { min: number }) => `Не меньше ${min}`,
+  max: ({ max }: { max: number }) => `Не больше ${max}`,
+  integer: 'Только целое число',
+  maxDecimalPlaces: ({ places }: { places: number }) => `Не более ${places} знаков после запятой`,
+  maxlength: ({ requiredLength }: { requiredLength: number }) =>
+    `Не больше ${requiredLength} символов`,
+});
 
 @Component({
   selector: 'app-set-editor',
