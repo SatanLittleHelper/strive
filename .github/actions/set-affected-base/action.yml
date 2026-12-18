@@ -1,7 +1,6 @@
 name: set-affected-base
 description: >-
-  Вычисляет NX_BASE/NX_HEAD для nx affected и селектора e2e-спек
-  (спека docs/superpowers/specs/2026-12-08-ci-affected-tests-nightly-design.md §2).
+  Вычисляет NX_BASE/NX_HEAD для nx affected и селектора e2e-спек.
   push с известным event.before — база = состояние ветки до пуша; иначе merge-base
   с origin/main (консервативно). Требует checkout с fetch-depth: 0 и наличия
   refs/remotes/origin/main. Пустая база = ошибка шага, а не пропуск.

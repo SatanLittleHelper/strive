@@ -3,7 +3,7 @@ name: CI
 on:
   pull_request:
   push:
-    branches: ['**']
+    branches: ['main']
   workflow_dispatch:
 
 permissions:
@@ -14,7 +14,7 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
-  # Push-ран — по дельте пуша/мерджа: его зелёный статус не заменяет полную проверку PR-рана и nightly
+  # Push-ран теперь только на main: база = прошлый кончик main (дельта влитого). Не заменяет PR-проверку и полный прогон nightly
   test-and-lint:
     runs-on: ubuntu-latest
     steps:
@@ -42,8 +42,8 @@ jobs:
       - run: npm run build
 
   e2e:
-    # На PR — спекы затронутых фич; полный e2e прогоняет nightly.yml
-    if: github.event_name != 'push'
+    # На PR и push в main — спекы затронутых фич; полный e2e прогоняет nightly.yml
+    if: github.event_name == 'pull_request' || github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     # Версия образа должна совпадать с @playwright/test в package-lock.json (проверяется ниже)
     container:
