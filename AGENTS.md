@@ -107,19 +107,19 @@ Keys: `ticketPrefix` (commit and branch prefix, `rules/base/git-and-commits.md`)
 # Class Structure
 
 - Separate guard clauses, data preparation, calls, and result handling inside methods with blank lines.
-- A function, method, or constructor with 3+ parameters takes one named object parameter, destructured; define its type inline or in a nearby `*.types.ts` file.
+- A function, method, or constructor with 4+ parameters takes one named object parameter, destructured; define its type inline or in a nearby `*.types.ts` file.
 
 # Splitting a Growing Module
 
-| Content                                                                 | File                                                                                                                                     |
-| ----------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------- |
-| Any type/interface, even a single one                                   | `*.types.ts`                                                                                                                             |
-| Constants used by 2+ files of the module                                | `*.constants.ts` (one per folder, not one per class). A constant with a single consumer stays a local `const` in that file               |
-| Custom error classes (2+ in the module)                                 | `*.errors.ts`, the message lives inside the class. One error class stays in its consumer's file. No file that holds only message strings |
-| Pure builders/formatters without side effects or DI                     | `*.helpers.ts`                                                                                                                           |
-| Pure row/payload → domain mappers with no branching beyond `?? default` | `*.mapper.ts`                                                                                                                            |
-| Type guards                                                             | Beside the narrowed type in `*.types.ts`                                                                                                 |
-| Class/handler                                                           | Only the class and imports                                                                                                               |
+| Content                                                                 | File                                                                                                                                                                                                        |
+| ----------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Any type/interface, even a single one                                   | `*.types.ts`                                                                                                                                                                                                |
+| Constants used by 2+ files of the module                                | `*.constants.ts` (one per folder, not one per class). A constant with a single consumer stays a local `const` in that file. Pure data only — computed values (calls, tagged templates) go to `*.helpers.ts` |
+| Custom error classes (2+ in the module)                                 | `*.errors.ts`, the message lives inside the class. One error class stays in its consumer's file. No file that holds only message strings                                                                    |
+| Pure builders/formatters without side effects or DI                     | `*.helpers.ts`                                                                                                                                                                                              |
+| Pure row/payload → domain mappers with no branching beyond `?? default` | `*.mapper.ts`                                                                                                                                                                                               |
+| Type guards                                                             | Beside the narrowed type in `*.types.ts`                                                                                                                                                                    |
+| Class/handler                                                           | Only the class and imports                                                                                                                                                                                  |
 
 Exception — Storybook stories: a story module and its support files (`*.stories.ts`, story-opening helpers such as `stories.ts` in an e2e `support/` folder) are not split by this table. Types, pure formatters, and the side-effecting function may stay together in one file; do not split them into `*.types.ts`/`*.helpers.ts`.
 
@@ -165,7 +165,7 @@ Production code only: test code may use magic numbers and short literals freely.
 
 - **No name needed:** self-evident literals (`slice(0, 3)`, `?? 0`, `i + 1`, `'utf-8'`, `100`) and a short string used once whose meaning is clear in place (a short error text in a one-off `throw`, a CSS class, an object key).
 - **Name needed:** a numeric literal whose meaning is not obvious (durations, TTLs, intervals, retry counts, limits). Arithmetic from obvious units (`60 * 60 * 1000`) is fine, but give it a name too: `const TTL_MS = 60 * 60 * 1000`.
-- **Raw SQL is always a named constant.** Used by one repository — a local `const` at the top of that repository file. Used by several files, or so many queries that the repository stops being readable — `*.constants.ts`.
+- **Raw SQL is always a named constant.** Used by one repository — a local `const` at the top of that repository file. Used by several files, or so many queries that the repository stops being readable — `*.constants.ts` if the query is a plain string literal. SQL built through a tagged template (e.g. Prisma's `sql\`\``) or any other computed expression does not belong in `_.constants.ts`(the lint rule`kit/constants-only`allows only pure data there): export it as a named constant from`_.helpers.ts` instead.
 - **The name is local until there is a second consumer.** A constant lives as a `const` at the top of the file that uses it. Move it to `*.constants.ts` only when a second file needs it (`rules/base/file-structure.md`). Do not create a constants file for a single use.
 - **Error texts:** with custom error classes, the message lives inside the class or its factory (`*.errors.ts`, see `rules/base/file-structure.md`). Do not create a file that holds only message strings.
 
