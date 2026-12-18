@@ -1,4 +1,4 @@
-import { expect, test, type Locator, type Page } from '@playwright/test';
+import { expect, test } from '@playwright/test';
 import { MOBILE_VIEWPORT } from './e2e.constants';
 import {
   fillSetForm,

@@ -34,7 +34,8 @@ export type {
 
 export { getEditorSet } from './editor-set.helpers';
 export { getPrimaryAction } from './primary-action.helpers';
-export { FIRST_NAVIGATION_ID, NO_EDITOR_SET, RPE_VALUES } from './sessions.constants';
+export { FIRST_NAVIGATION_ID, NO_EDITOR_SET } from './sessions.constants';
+export { RPE_VALUES } from './sessions.helpers';
 
 export { getHistoryGroups, getTodayGroup } from './history-groups.helpers';
 
