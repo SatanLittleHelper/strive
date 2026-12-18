@@ -1,13 +1,7 @@
 import { expect, test } from '@playwright/test';
 import { MOBILE_VIEWPORT } from './e2e.constants';
 import { historyOf, makeSession, savedSet, setsOf } from './support/session.fixtures';
-import {
-  exerciseHeading,
-  position,
-  saveButton,
-  todayGroup,
-  todayRow,
-} from './support/session.page';
+import { exerciseHeading, position, saveButton, todayRow } from './support/session.page';
 import { startSessionServer } from './support/session.server';
 import { swipeRow } from './support/swipe';
 

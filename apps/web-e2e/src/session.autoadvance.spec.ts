@@ -15,7 +15,6 @@ import { startSessionServer } from './support/session.server';
 import { swipe, swipeRow } from './support/swipe';
 
 const SECOND = 'Жим лёжа';
-const COUNTDOWN_MS = 3000;
 const AFTER_COUNTDOWN_MS = 5000;
 const TICK_MS = 1000;
 const FIRST_TWO_SETS = setsOf({ index: 0, setNumbers: [1, 2] });
