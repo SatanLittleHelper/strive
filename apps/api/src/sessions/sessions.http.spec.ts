@@ -38,6 +38,7 @@ const BAD_REQUEST = 400;
 const NOT_FOUND = 404;
 const CONFLICT = 409;
 const UNKNOWN_ID = 999;
+const OUT_OF_INT_ID = 2_147_483_648;
 const TARGET_SETS = 3;
 const RESULT = { weight: 60.25, reps: 8, rpe: 3, note: 'Хороший подход' };
 const MAX_SET_NUMBER = 20;
@@ -324,6 +325,16 @@ describe('HTTP сессий тренировок', () => {
       });
     },
   );
+
+  it('[I11] отвечает 400 на идентификатор сессии за пределами Int', async () => {
+    expect(await request({ path: `/${OUT_OF_INT_ID}` })).toMatchObject({ status: BAD_REQUEST });
+  });
+
+  it('[I12] отвечает 400 на идентификатор тренировки за пределами Int в теле', async () => {
+    expect(await request({ method: 'POST', body: { workoutId: OUT_OF_INT_ID } })).toMatchObject({
+      status: BAD_REQUEST,
+    });
+  });
 
   it('чужая сессия: read — 200 data:null, мутации — 404', async () => {
     const { workoutId, workoutExerciseId } = await catalog();

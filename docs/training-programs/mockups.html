@@ -1,0 +1,1718 @@
+<!doctype html>
+<html lang="ru">
+  <meta charset="utf-8" /><title>Макеты: тренировки и библиотека</title
+  ><style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+    }
+    body {
+      background: #07080a;
+      color: #f2f4f8;
+      font:
+        14px/1.4 system-ui,
+        sans-serif;
+      padding: 24px;
+    }
+    h2 {
+      margin: 36px 0 4px;
+      font-size: 19px;
+    }
+    p {
+      color: #9aa3b2;
+      max-width: 760px;
+    }
+    .row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 24px;
+      margin-top: 16px;
+    }
+    figcaption {
+      margin-bottom: 8px;
+      color: #c6ff3d;
+      font-weight: 600;
+      max-width: 360px;
+    }
+    .phone {
+      position: relative;
+      width: 360px;
+      height: 700px;
+      background: #0f1115;
+      border: 1px solid #3a4150;
+      border-radius: 28px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+    header {
+      padding: 14px 16px;
+      border-bottom: 1px solid #232833;
+    }
+    main {
+      flex: 1;
+      overflow: auto;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    nav {
+      display: flex;
+      background: #1a1e26;
+      border-top: 1px solid #232833;
+      height: 56px;
+    }
+    nav span {
+      flex: 1;
+      display: grid;
+      place-items: center;
+      color: #9aa3b2;
+    }
+    nav .on {
+      color: #f2f4f8;
+      box-shadow: inset 0 2px #c6ff3d;
+    }
+    h1 {
+      font-size: 24px;
+    }
+    a {
+      color: #9aa3b2;
+    }
+    small {
+      display: block;
+      color: #9aa3b2;
+      font-weight: 400;
+    }
+    .title {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .link {
+      color: #c6ff3d;
+    }
+    .card {
+      background: #1a1e26;
+      border-radius: 12px;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+    .card.col {
+      padding: 10px;
+    }
+    .badge {
+      align-self: flex-start;
+      background: #2a303b;
+      border-radius: 10px;
+      padding: 2px 8px;
+      font-size: 12px;
+    }
+    .cell {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 4px;
+      border-radius: 10px;
+    }
+    .cell .t {
+      flex: 1;
+      min-width: 0;
+    }
+    .cell.sel {
+      background: #2a303b;
+    }
+    .pic {
+      width: 44px;
+      height: 44px;
+      object-fit: contain;
+      filter: invert(1) brightness(0.9);
+      mix-blend-mode: screen;
+      flex-shrink: 0;
+    }
+    .pic.none {
+      filter: none;
+      mix-blend-mode: normal;
+      background: #2a303b;
+      border-radius: 8px;
+      display: grid;
+      place-items: center;
+      color: #9aa3b2;
+      font-size: 11px;
+    }
+    .grip,
+    .dots {
+      color: #9aa3b2;
+      font-style: normal;
+      font-size: 18px;
+      padding: 0 4px;
+    }
+    .ss {
+      background: #2a303b;
+      border-radius: 12px;
+      padding: 6px;
+      box-shadow: inset 4px 0 #c6ff3d;
+    }
+    .ss em {
+      font-style: normal;
+      font-size: 12px;
+      color: #c6ff3d;
+      padding-left: 8px;
+    }
+    .btn {
+      border-radius: 10px;
+      padding: 13px;
+      text-align: center;
+      background: #2a303b;
+      font-weight: 600;
+      flex-shrink: 0;
+    }
+    .btn.primary {
+      background: #c6ff3d;
+      color: #0f1115;
+    }
+    .btn.dashed {
+      background: none;
+      border: 1px dashed #4a5262;
+    }
+    .btn.bottom {
+      margin-top: auto;
+    }
+    .btn.dangerbtn {
+      background: #fb7185;
+      color: #0f1115;
+    }
+    .btn.dangertext {
+      background: none;
+      color: #fb7185;
+    }
+    .save {
+      padding: 10px 16px;
+      border-top: 1px solid #232833;
+    }
+    .field {
+      display: block;
+      background: #1a1e26;
+      border: 1px solid #232833;
+      border-radius: 10px;
+      padding: 10px 12px;
+      flex-shrink: 0;
+    }
+    .field.ph {
+      color: #6b7485;
+    }
+    .empty {
+      margin: auto 0;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .empty.sm {
+      margin: 24px 0;
+    }
+    .params {
+      display: flex;
+      gap: 8px;
+      padding: 4px;
+    }
+    .step {
+      flex: 1;
+      text-align: center;
+    }
+    .step div {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: #0f1115;
+      border-radius: 10px;
+      padding: 8px;
+    }
+    .step u {
+      text-decoration: none;
+      color: #c6ff3d;
+      font-size: 18px;
+    }
+    .shade {
+      position: absolute;
+      inset: 0;
+      background: #000a;
+    }
+    .sheet {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: #1a1e26;
+      border-radius: 20px 20px 0 0;
+      padding: 20px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .item {
+      padding: 8px 0;
+      border-bottom: 1px solid #232833;
+    }
+    .item.danger {
+      color: #fb7185;
+      border: 0;
+    }
+    .chips {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .chips span {
+      background: #2a303b;
+      border-radius: 16px;
+      padding: 4px 10px;
+      font-size: 13px;
+    }
+    .chips .on {
+      background: #c6ff3d;
+      color: #0f1115;
+    }
+    .chk {
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      background: #2a303b;
+      display: grid;
+      place-items: center;
+      font-style: normal;
+      flex-shrink: 0;
+    }
+    .chk.on {
+      background: #c6ff3d;
+      color: #0f1115;
+    }
+    .hero {
+      display: flex;
+      justify-content: center;
+      gap: 16px;
+    }
+    .hero .pic {
+      width: 140px;
+      height: 160px;
+    }
+    .how {
+      padding-left: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .attr {
+      font-size: 11px;
+    }
+    .rail {
+      gap: 0 !important;
+    }
+    .rail .cell {
+      position: relative;
+      padding-left: 22px;
+    }
+    .seg {
+      position: absolute;
+      left: 4px;
+      top: 6px;
+      bottom: 6px;
+      width: 6px;
+      border-radius: 3px;
+      background: #3a4150;
+      text-decoration: none;
+    }
+    .seg.up,
+    .seg.down {
+      background: #c6ff3d;
+    }
+    .seg.up {
+      top: -1px;
+      border-top-left-radius: 0;
+      border-top-right-radius: 0;
+    }
+    .seg.down {
+      bottom: -1px;
+      border-bottom-left-radius: 0;
+      border-bottom-right-radius: 0;
+    }
+    .joint {
+      position: relative;
+      height: 16px;
+      flex-shrink: 0;
+    }
+    .joint s {
+      position: absolute;
+      left: 0;
+      top: 1px;
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      border: 1px solid #4a5262;
+      color: #9aa3b2;
+      font: 11px/12px system-ui;
+      text-align: center;
+      text-decoration: none;
+    }
+    .joint.on s {
+      left: 4px;
+      top: 0;
+      width: 6px;
+      height: 16px;
+      border: 0;
+      border-radius: 0;
+      background: #c6ff3d;
+    }
+    .folder {
+      padding: 9px 4px;
+    }
+    .tabs {
+      display: flex;
+      background: #1a1e26;
+      border-radius: 10px;
+      padding: 4px;
+      flex-shrink: 0;
+    }
+    .tabs span {
+      flex: 1;
+      text-align: center;
+      padding: 7px;
+      border-radius: 8px;
+      color: #9aa3b2;
+    }
+    .tabs .on {
+      background: #2a303b;
+      color: #f2f4f8;
+    }
+    .badge.act {
+      background: #c6ff3d;
+      color: #0f1115;
+      align-self: flex-start;
+    }
+    .num {
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      background: #2a303b;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+    .next {
+      color: #c6ff3d;
+      font-size: 12px;
+    }
+    h3 {
+      font-size: 13px;
+      color: #9aa3b2;
+      margin-top: 4px;
+    }
+    .phead {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 4px;
+    }
+    .phead .t {
+      flex: 1;
+    }
+    .phead .badge {
+      align-self: center;
+    }
+    .prog.on {
+      box-shadow: inset 0 0 0 1px #c6ff3d;
+    }
+    .two {
+      display: flex;
+      gap: 8px;
+      margin-top: auto;
+    }
+    .two .btn {
+      flex: 1;
+    }
+    .tb {
+      height: 62px;
+    }
+    .tb span {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      font-size: 11px;
+      gap: 2px;
+    }
+    .tb i {
+      font-style: normal;
+      font-size: 18px;
+    }
+    .tb .fab i {
+      width: 40px;
+      height: 40px;
+      margin-top: -24px;
+      border-radius: 50%;
+      background: #c6ff3d;
+      color: #0f1115;
+      display: grid;
+      place-items: center;
+    }
+    .tb .fab {
+      color: #f2f4f8;
+    }
+  </style>
+  <body>
+    <h1>Программы, тренировки и библиотека — макеты, v6</h1>
+    <p>
+      Это эскизы компоновки: в приложении всё будет собрано на компонентах Taiga UI. Названия, цифры и тексты примерные,
+      рисунки подобраны вручную. Выделите любой элемент и оставьте замечание.
+    </p>
+    <h2>Программы и тренировки — переделано</h2>
+    <p>
+      Один список: тренировки лежат внутри программ. Тренировка из двух программ показана в обеих, это одна и та же
+      тренировка. Ниже — те, что не входят ни в одну. Нажатие на название программы открывает её, на стрелку —
+      разворачивает.
+    </p>
+    <div class="row">
+      <figure>
+        <figcaption>Первый вход</figcaption>
+        <div class="phone">
+          <header>Strive</header>
+          <main>
+            <h1>Тренировки</h1>
+            <div class="empty">
+              Тренировок пока нет<small>Создайте тренировку, а потом при желании соберите из них программу</small>
+              <div class="btn primary">Создать тренировку</div>
+              <div class="btn">Создать программу</div>
+            </div>
+          </main>
+          <nav class="tb">
+            <span class=""><i>⌂</i>Главная</span><span class="on"><i>▤</i>Тренировки</span
+            ><span class=""><i>◎</i>Упражнения</span><span class=""><i>↺</i>История</span>
+          </nav>
+        </div>
+      </figure>
+      <figure>
+        <figcaption>Активная развёрнута</figcaption>
+        <div class="phone">
+          <header>Strive</header>
+          <main>
+            <h1>Тренировки</h1>
+            <div class="card col prog on">
+              <div class="phead">
+                <div class="t"><b>Сплит</b><small>3 тренировки</small></div>
+                <span class="badge act">Активная</span><i class="dots">⌃</i>
+              </div>
+              <div class="cell">
+                <span class="num">1</span>
+                <div class="t"><b>Ноги</b><small>6 упражнений</small></div>
+                <span class="next">следующая</span>
+              </div>
+              <div class="cell">
+                <span class="num">2</span>
+                <div class="t"><b>Спина</b><small>5 упражнений</small></div>
+              </div>
+              <div class="cell">
+                <span class="num">3</span>
+                <div class="t"><b>Грудь</b><small>6 упражнений</small></div>
+              </div>
+            </div>
+            <div class="card col prog">
+              <div class="phead">
+                <div class="t"><b>Фулбади</b><small>2 тренировки</small></div>
+                <i class="dots">⌄</i>
+              </div>
+            </div>
+            <h3>Без программы</h3>
+            <div class="card"><b>Пресс</b><small>4 упражнения</small></div>
+            <div class="two">
+              <div class="btn">+ Программа</div>
+              <div class="btn">+ Тренировка</div>
+            </div>
+          </main>
+          <nav class="tb">
+            <span class=""><i>⌂</i>Главная</span><span class="on"><i>▤</i>Тренировки</span
+            ><span class=""><i>◎</i>Упражнения</span><span class=""><i>↺</i>История</span>
+          </nav>
+        </div>
+      </figure>
+      <figure>
+        <figcaption>Две развёрнуты: «Ноги» общие</figcaption>
+        <div class="phone">
+          <header>Strive</header>
+          <main>
+            <h1>Тренировки</h1>
+            <div class="card col prog on">
+              <div class="phead">
+                <div class="t"><b>Сплит</b><small>3 тренировки</small></div>
+                <span class="badge act">Активная</span><i class="dots">⌃</i>
+              </div>
+              <div class="cell">
+                <span class="num">1</span>
+                <div class="t"><b>Ноги</b><small>6 упражнений</small></div>
+                <span class="next">следующая</span>
+              </div>
+              <div class="cell">
+                <span class="num">2</span>
+                <div class="t"><b>Спина</b><small>5 упражнений</small></div>
+              </div>
+              <div class="cell">
+                <span class="num">3</span>
+                <div class="t"><b>Грудь</b><small>6 упражнений</small></div>
+              </div>
+            </div>
+            <div class="card col prog">
+              <div class="phead">
+                <div class="t"><b>Фулбади</b><small>2 тренировки</small></div>
+                <i class="dots">⌃</i>
+              </div>
+              <div class="cell">
+                <span class="num">1</span>
+                <div class="t"><b>Ноги</b><small>6 упражнений</small></div>
+              </div>
+              <div class="cell">
+                <span class="num">2</span>
+                <div class="t"><b>Всё тело</b><small>7 упражнений</small></div>
+              </div>
+            </div>
+            <h3>Без программы</h3>
+            <div class="card"><b>Пресс</b><small>4 упражнения</small></div>
+            <div class="two">
+              <div class="btn">+ Программа</div>
+              <div class="btn">+ Тренировка</div>
+            </div>
+          </main>
+          <nav class="tb">
+            <span class=""><i>⌂</i>Главная</span><span class="on"><i>▤</i>Тренировки</span
+            ><span class=""><i>◎</i>Упражнения</span><span class=""><i>↺</i>История</span>
+          </nav>
+        </div>
+      </figure>
+    </div>
+    <h2>Внутри программы</h2>
+    <p>
+      Порядок меняется перетаскиванием. Одну тренировку можно поставить в программу дважды. Убрать из программы — не
+      значит удалить тренировку. Неактивную программу на этом же экране можно сделать активной.
+    </p>
+    <div class="row">
+      <figure>
+        <figcaption>Программа</figcaption>
+        <div class="phone">
+          <header>Strive</header>
+          <main>
+            <a>← Тренировки</a>
+            <div class="title">
+              <h1>Сплит</h1>
+              <span class="link">Изменить</span>
+            </div>
+            <span class="badge act">Активная</span>
+            <div class="card col">
+              <div class="cell sel">
+                <span class="num">1</span>
+                <div class="t"><b>Ноги</b><small>6 упражнений</small></div>
+                <span class="next">следующая</span>
+              </div>
+              <div class="cell">
+                <span class="num">2</span>
+                <div class="t"><b>Спина</b><small>5 упражнений</small></div>
+              </div>
+              <div class="cell">
+                <span class="num">3</span>
+                <div class="t"><b>Грудь</b><small>6 упражнений</small></div>
+              </div>
+            </div>
+          </main>
+          <nav class="tb">
+            <span class=""><i>⌂</i>Главная</span><span class="on"><i>▤</i>Тренировки</span
+            ><span class=""><i>◎</i>Упражнения</span><span class=""><i>↺</i>История</span>
+          </nav>
+        </div>
+      </figure>
+      <figure>
+        <figcaption>Редактор программы</figcaption>
+        <div class="phone">
+          <header>Strive</header>
+          <main>
+            <a>← Отмена</a>
+            <h1>Изменить программу</h1>
+            <label class="field"><small>Название</small>Сплит</label>
+            <div class="card col">
+              <div class="cell">
+                <span class="num">1</span>
+                <div class="t"><b>Ноги</b><small>6 упражнений</small></div>
+                <i class="grip">⠿</i><i class="dots">⋮</i>
+              </div>
+              <div class="cell">
+                <span class="num">2</span>
+                <div class="t"><b>Спина</b><small>5 упражнений</small></div>
+                <i class="grip">⠿</i><i class="dots">⋮</i>
+              </div>
+              <div class="cell">
+                <span class="num">3</span>
+                <div class="t"><b>Грудь</b><small>6 упражнений</small></div>
+                <i class="grip">⠿</i><i class="dots">⋮</i>
+              </div>
+              <div class="cell">
+                <span class="num">4</span>
+                <div class="t"><b>Ноги</b><small>повтор: та же тренировка</small></div>
+                <i class="grip">⠿</i><i class="dots">⋮</i>
+              </div>
+            </div>
+            <div class="btn dashed">+ Добавить тренировку</div>
+            <div class="btn dangertext">Удалить программу</div>
+          </main>
+          <div class="save"><div class="btn primary">Сохранить</div></div>
+        </div>
+      </figure>
+      <figure>
+        <figcaption>Выбор тренировок</figcaption>
+        <div class="phone">
+          <header>Strive</header>
+          <main>
+            <a>← Назад</a>
+            <h1>Добавить тренировку</h1>
+            <label class="field ph">Поиск по тренировкам</label>
+            <div class="card col">
+              <div class="cell">
+                <div class="t"><b>Ноги</b><small>6 упражнений</small></div>
+                <i class="chk on">✓</i>
+              </div>
+              <div class="cell">
+                <div class="t"><b>Спина</b><small>5 упражнений</small></div>
+                <i class="chk">+</i>
+              </div>
+              <div class="cell">
+                <div class="t"><b>Грудь</b><small>6 упражнений</small></div>
+                <i class="chk">+</i>
+              </div>
+              <div class="cell">
+                <div class="t"><b>Пресс</b><small>4 упражнения</small></div>
+                <i class="chk">+</i>
+              </div>
+            </div>
+            <div class="btn dashed">+ Создать новую</div>
+          </main>
+          <div class="save"><div class="btn primary">Добавить (1)</div></div>
+        </div>
+      </figure>
+    </div>
+    <h2>Главная</h2>
+    <p>Сверху активная программа и сколько тренировок по ней выполнено, ниже следующая тренировка.</p>
+    <div class="row">
+      <figure>
+        <figcaption>Главная</figcaption>
+        <div class="phone">
+          <header>Strive</header>
+          <main>
+            <h1>Главная</h1>
+            <div class="card"><small>Активная программа</small><b>Сплит</b><small>Выполнено 14 тренировок</small></div>
+            <div class="card">
+              <small>Следующая тренировка · 2 из 3</small><b>Спина</b><small>5 упражнений</small>
+              <div class="btn primary">Начать</div>
+            </div>
+          </main>
+          <nav class="tb">
+            <span class="on"><i>⌂</i>Главная</span><span class=""><i>▤</i>Тренировки</span
+            ><span class=""><i>◎</i>Упражнения</span><span class=""><i>↺</i>История</span>
+          </nav>
+        </div>
+      </figure>
+      <figure>
+        <figcaption>Главная без программы</figcaption>
+        <div class="phone">
+          <header>Strive</header>
+          <main>
+            <h1>Главная</h1>
+            <div class="empty">
+              Нет активной программы<small>Выберите программу или начните любую тренировку из списка</small>
+              <div class="btn primary">К программам</div>
+            </div>
+          </main>
+          <nav class="tb">
+            <span class="on"><i>⌂</i>Главная</span><span class=""><i>▤</i>Тренировки</span
+            ><span class=""><i>◎</i>Упражнения</span><span class=""><i>↺</i>История</span>
+          </nav>
+        </div>
+      </figure>
+    </div>
+    <h2>Библиотека как вкладка меню</h2>
+    <p>Здесь упражнения просто смотрят. Добавление в тренировку — из редактора.</p>
+    <div class="row">
+      <figure>
+        <figcaption>Вкладка «Упражнения»</figcaption>
+        <div class="phone">
+          <header>Strive</header>
+          <main>
+            <h1>Упражнения</h1>
+            <label class="field ph">Поиск по всем упражнениям</label>
+            <div class="card col">
+              <div class="cell folder">
+                <div class="t"><b>Квадрицепсы</b></div>
+                <small>128</small><i class="dots">›</i>
+              </div>
+              <div class="cell folder">
+                <div class="t"><b>Задняя поверхность бедра</b></div>
+                <small>84</small><i class="dots">›</i>
+              </div>
+              <div class="cell folder">
+                <div class="t"><b>Ягодицы</b></div>
+                <small>41</small><i class="dots">›</i>
+              </div>
+              <div class="cell folder">
+                <div class="t"><b>Икры</b></div>
+                <small>29</small><i class="dots">›</i>
+              </div>
+              <div class="cell folder">
+                <div class="t"><b>Грудь</b></div>
+                <small>96</small><i class="dots">›</i>
+              </div>
+              <div class="cell folder">
+                <div class="t"><b>Спина</b></div>
+                <small>110</small><i class="dots">›</i>
+              </div>
+              <div class="cell folder">
+                <div class="t"><b>Плечи</b></div>
+                <small>134</small><i class="dots">›</i>
+              </div>
+              <div class="cell folder">
+                <div class="t"><b>Бицепс</b></div>
+                <small>61</small><i class="dots">›</i>
+              </div>
+              <div class="cell folder">
+                <div class="t"><b>Трицепс</b></div>
+                <small>73</small><i class="dots">›</i>
+              </div>
+              <div class="cell folder">
+                <div class="t"><b>Пресс</b></div>
+                <small>92</small><i class="dots">›</i>
+              </div>
+            </div>
+          </main>
+          <nav class="tb">
+            <span class=""><i>⌂</i>Главная</span><span class=""><i>▤</i>Тренировки</span
+            ><span class="on"><i>◎</i>Упражнения</span><span class=""><i>↺</i>История</span>
+          </nav>
+        </div>
+      </figure>
+    </div>
+    <h2>Убрать и удалить</h2>
+    <p>
+      Из программы тренировку только убирают. Удаление программы тренировки не трогает. Совсем тренировка удаляется из
+      своего редактора и тогда пропадает везде.
+    </p>
+    <div class="row">
+      <figure>
+        <figcaption>Меню ⋮ в программе</figcaption>
+        <div class="phone">
+          <header>Strive</header>
+          <main>
+            <a>← Отмена</a>
+            <h1>Изменить программу</h1>
+            <label class="field"><small>Название</small>Сплит</label>
+            <div class="card col">
+              <div class="cell">
+                <span class="num">1</span>
+                <div class="t"><b>Ноги</b><small>6 упражнений</small></div>
+                <i class="grip">⠿</i><i class="dots">⋮</i>
+              </div>
+              <div class="cell">
+                <span class="num">2</span>
+                <div class="t"><b>Спина</b><small>5 упражнений</small></div>
+                <i class="grip">⠿</i><i class="dots">⋮</i>
+              </div>
+              <div class="cell">
+                <span class="num">3</span>
+                <div class="t"><b>Грудь</b><small>6 упражнений</small></div>
+                <i class="grip">⠿</i><i class="dots">⋮</i>
+              </div>
+            </div>
+            <div class="btn dashed">+ Добавить тренировку</div>
+            <div class="btn dangertext">Удалить программу</div>
+          </main>
+          <div class="shade"></div>
+          <div class="sheet">
+            <b>Ноги</b>
+            <div class="item">Открыть тренировку</div>
+            <div class="item">
+              Убрать из этой программы<small>Тренировка останется, в том числе в других программах</small>
+            </div>
+          </div>
+          <div class="save"><div class="btn primary">Сохранить</div></div>
+        </div>
+      </figure>
+      <figure>
+        <figcaption>Удаление программы</figcaption>
+        <div class="phone">
+          <header>Strive</header>
+          <main>
+            <a>← Отмена</a>
+            <h1>Изменить программу</h1>
+            <label class="field"><small>Название</small>Сплит</label>
+            <div class="card col">
+              <div class="cell">
+                <span class="num">1</span>
+                <div class="t"><b>Ноги</b><small>6 упражнений</small></div>
+                <i class="grip">⠿</i><i class="dots">⋮</i>
+              </div>
+              <div class="cell">
+                <span class="num">2</span>
+                <div class="t"><b>Спина</b><small>5 упражнений</small></div>
+                <i class="grip">⠿</i><i class="dots">⋮</i>
+              </div>
+              <div class="cell">
+                <span class="num">3</span>
+                <div class="t"><b>Грудь</b><small>6 упражнений</small></div>
+                <i class="grip">⠿</i><i class="dots">⋮</i>
+              </div>
+            </div>
+            <div class="btn dashed">+ Добавить тренировку</div>
+            <div class="btn dangertext">Удалить программу</div>
+          </main>
+          <div class="shade"></div>
+          <div class="sheet">
+            <b>Удалить программу «Сплит»?</b><small>Тренировки «Ноги», «Спина» и «Грудь» не удалятся.</small>
+            <div class="btn dangerbtn">Удалить программу</div>
+            <div class="btn">Отмена</div>
+          </div>
+          <div class="save"><div class="btn primary">Сохранить</div></div>
+        </div>
+      </figure>
+      <figure>
+        <figcaption>Удаление тренировки (из её редактора)</figcaption>
+        <div class="phone">
+          <header>Strive</header>
+          <main>
+            <h1>Тренировки</h1>
+            <div class="card col prog on">
+              <div class="phead">
+                <div class="t"><b>Сплит</b><small>3 тренировки</small></div>
+                <span class="badge act">Активная</span><i class="dots">⌃</i>
+              </div>
+              <div class="cell">
+                <span class="num">1</span>
+                <div class="t"><b>Ноги</b><small>6 упражнений</small></div>
+                <span class="next">следующая</span>
+              </div>
+              <div class="cell">
+                <span class="num">2</span>
+                <div class="t"><b>Спина</b><small>5 упражнений</small></div>
+              </div>
+              <div class="cell">
+                <span class="num">3</span>
+                <div class="t"><b>Грудь</b><small>6 упражнений</small></div>
+              </div>
+            </div>
+            <div class="card col prog">
+              <div class="phead">
+                <div class="t"><b>Фулбади</b><small>2 тренировки</small></div>
+                <i class="dots">⌄</i>
+              </div>
+            </div>
+            <h3>Без программы</h3>
+            <div class="card"><b>Пресс</b><small>4 упражнения</small></div>
+            <div class="two">
+              <div class="btn">+ Программа</div>
+              <div class="btn">+ Тренировка</div>
+            </div>
+          </main>
+          <div class="shade"></div>
+          <div class="sheet">
+            <b>Удалить тренировку «Ноги»?</b
+            ><small
+              >Она удалится совсем и пропадёт из всех программ: «Сплит», «Фулбади». Проведённые тренировки останутся в
+              истории.</small
+            >
+            <div class="btn dangerbtn">Удалить тренировку</div>
+            <div class="btn">Отмена</div>
+          </div>
+          <nav class="tb">
+            <span class=""><i>⌂</i>Главная</span><span class="on"><i>▤</i>Тренировки</span
+            ><span class=""><i>◎</i>Упражнения</span><span class=""><i>↺</i>История</span>
+          </nav>
+        </div>
+      </figure>
+    </div>
+    <h2>1. Просмотр тренировки</h2>
+    <p>«Изменить» открывает редактор.</p>
+    <div class="row">
+      <figure>
+        <figcaption>Тренировка</figcaption>
+        <div class="phone">
+          <header>Strive</header>
+          <main>
+            <a>← Тренировки</a>
+            <div class="title">
+              <h1>Ноги</h1>
+              <span class="link">Изменить</span>
+            </div>
+            <div class="card col">
+              <div class="cell">
+                <img
+                  class="pic"
+                  alt=""
+                  src="https://raw.githubusercontent.com/everkinetic/data/HEAD/dist/png/0142-relaxation.png"
+                />
+                <div class="t"><b>Разгибания ног</b><small>тренажёр</small></div>
+                <strong>3 × 12</strong>
+              </div>
+              <div class="cell">
+                <img
+                  class="pic"
+                  alt=""
+                  src="https://raw.githubusercontent.com/everkinetic/data/HEAD/dist/png/0127-relaxation.png"
+                />
+                <div class="t"><b>Жим ногами</b><small>тренажёр</small></div>
+                <strong>4 × 10</strong>
+              </div>
+              <div class="cell">
+                <img
+                  class="pic"
+                  alt=""
+                  src="https://raw.githubusercontent.com/everkinetic/data/HEAD/dist/png/0117-relaxation.png"
+                />
+                <div class="t"><b>Сгибания ног лёжа</b><small>тренажёр</small></div>
+                <strong>3 × 12</strong>
+              </div>
+            </div>
+            <div class="btn primary bottom">Начать</div>
+          </main>
+          <nav class="tb">
+            <span class=""><i>⌂</i>Главная</span><span class="on"><i>▤</i>Тренировки</span
+            ><span class=""><i>◎</i>Упражнения</span><span class=""><i>↺</i>История</span>
+          </nav>
+        </div>
+      </figure>
+    </div>
+    <h2>2. Правка подходов, повторов и веса</h2>
+    <p>Выбран вариант А.</p>
+    <div class="row">
+      <figure>
+        <figcaption>Поля раскрываются прямо в списке</figcaption>
+        <div class="phone">
+          <header>Strive</header>
+          <main>
+            <a>← Отмена</a>
+            <h1>Изменить тренировку</h1>
+            <label class="field"><small>Название</small>Ноги</label>
+            <div class="card col rail">
+              <div class="cell">
+                <u class="seg"></u
+                ><img
+                  class="pic"
+                  alt=""
+                  src="https://raw.githubusercontent.com/everkinetic/data/HEAD/dist/png/0142-relaxation.png"
+                />
+                <div class="t"><b>Разгибания ног</b><small>3 × 12 · 40 кг</small></div>
+                <i class="grip">⠿</i><i class="dots">⋮</i>
+              </div>
+              <div class="joint"><s>+</s></div>
+              <div class="cell sel">
+                <u class="seg"></u
+                ><img
+                  class="pic"
+                  alt=""
+                  src="https://raw.githubusercontent.com/everkinetic/data/HEAD/dist/png/0127-relaxation.png"
+                />
+                <div class="t"><b>Жим ногами</b><small>4 × 10 · 120 кг</small></div>
+                <i class="grip">⠿</i><i class="dots">⋮</i>
+              </div>
+              <div class="params">
+                <div class="step">
+                  <small>Подходы</small>
+                  <div><u>−</u><b>4</b><u>+</u></div>
+                </div>
+                <div class="step">
+                  <small>Повторы</small>
+                  <div><u>−</u><b>10</b><u>+</u></div>
+                </div>
+                <div class="step">
+                  <small>Вес, кг</small>
+                  <div><u>−</u><b>120</b><u>+</u></div>
+                </div>
+              </div>
+              <div class="joint"><s>+</s></div>
+              <div class="cell">
+                <u class="seg"></u
+                ><img
+                  class="pic"
+                  alt=""
+                  src="https://raw.githubusercontent.com/everkinetic/data/HEAD/dist/png/0122-relaxation.png"
+                />
+                <div class="t"><b>Приседания со штангой</b><small>4 × 8 · 80 кг</small></div>
+                <i class="grip">⠿</i><i class="dots">⋮</i>
+              </div>
+              <div class="joint"><s>+</s></div>
+              <div class="cell">
+                <u class="seg down"></u
+                ><img
+                  class="pic"
+                  alt=""
+                  src="https://raw.githubusercontent.com/everkinetic/data/HEAD/dist/png/0117-relaxation.png"
+                />
+                <div class="t"><b>Сгибания ног лёжа</b><small>3 × 12 · 35 кг</small></div>
+                <i class="grip">⠿</i><i class="dots">⋮</i>
+              </div>
+              <div class="joint on"><s></s></div>
+              <div class="cell">
+                <u class="seg up"></u
+                ><img
+                  class="pic"
+                  alt=""
+                  src="https://raw.githubusercontent.com/everkinetic/data/HEAD/dist/png/0156-relaxation.png"
+                />
+                <div class="t"><b>Разведения ног</b><small>3 × 15 · 45 кг</small></div>
+                <i class="grip">⠿</i><i class="dots">⋮</i>
+              </div>
+            </div>
+            <div class="btn dashed">+ Добавить упражнение</div>
+          </main>
+          <div class="save"><div class="btn primary">Сохранить</div></div>
+        </div>
+      </figure>
+    </div>
+    <h2>Суперсеты: полоса слева</h2>
+    <p>
+      Нажатие на полосу между двумя соседними упражнениями объединяет их, повторное разъединяет. Объединяются только
+      идущие подряд; разрыв полосы означает отдельные суперсеты.
+    </p>
+    <div class="row">
+      <figure>
+        <figcaption>Ничего не объединено</figcaption>
+        <div class="phone">
+          <header>Strive</header>
+          <main>
+            <a>← Отмена</a>
+            <h1>Изменить тренировку</h1>
+            <div class="card col rail">
+              <div class="cell">
+                <u class="seg"></u
+                ><img
+                  class="pic"
+                  alt=""
+                  src="https://raw.githubusercontent.com/everkinetic/data/HEAD/dist/png/0142-relaxation.png"
+                />
+                <div class="t"><b>Разгибания ног</b><small>3 × 12 · 40 кг</small></div>
+                <i class="grip">⠿</i><i class="dots">⋮</i>
+              </div>
+              <div class="joint"><s>+</s></div>
+              <div class="cell">
+                <u class="seg"></u
+                ><img
+                  class="pic"
+                  alt=""
+                  src="https://raw.githubusercontent.com/everkinetic/data/HEAD/dist/png/0127-relaxation.png"
+                />
+                <div class="t"><b>Жим ногами</b><small>4 × 10 · 120 кг</small></div>
+                <i class="grip">⠿</i><i class="dots">⋮</i>
+              </div>
+              <div class="joint"><s>+</s></div>
+              <div class="cell">
+                <u class="seg"></u
+                ><img
+                  class="pic"
+                  alt=""
+                  src="https://raw.githubusercontent.com/everkinetic/data/HEAD/dist/png/0122-relaxation.png"
+                />
+                <div class="t"><b>Приседания со штангой</b><small>4 × 8 · 80 кг</small></div>
+                <i class="grip">⠿</i><i class="dots">⋮</i>
+              </div>
+              <div class="joint"><s>+</s></div>
+              <div class="cell">
+                <u class="seg"></u
+                ><img
+                  class="pic"
+                  alt=""
+                  src="https://raw.githubusercontent.com/everkinetic/data/HEAD/dist/png/0117-relaxation.png"
+                />
+                <div class="t"><b>Сгибания ног лёжа</b><small>3 × 12 · 35 кг</small></div>
+                <i class="grip">⠿</i><i class="dots">⋮</i>
+              </div>
+              <div class="joint"><s>+</s></div>
+              <div class="cell">
+                <u class="seg"></u
+                ><img
+                  class="pic"
+                  alt=""
+                  src="https://raw.githubusercontent.com/everkinetic/data/HEAD/dist/png/0156-relaxation.png"
+                />
+                <div class="t"><b>Разведения ног</b><small>3 × 15 · 45 кг</small></div>
+                <i class="grip">⠿</i><i class="dots">⋮</i>
+              </div>
+            </div>
+          </main>
+          <div class="save"><div class="btn primary">Сохранить</div></div>
+        </div>
+      </figure>
+      <figure>
+        <figcaption>Один суперсет из трёх</figcaption>
+        <div class="phone">
+          <header>Strive</header>
+          <main>
+            <a>← Отмена</a>
+            <h1>Изменить тренировку</h1>
+            <div class="card col rail">
+              <div class="cell">
+                <u class="seg down"></u
+                ><img
+                  class="pic"
+                  alt=""
+                  src="https://raw.githubusercontent.com/everkinetic/data/HEAD/dist/png/0142-relaxation.png"
+                />
+                <div class="t"><b>Разгибания ног</b><small>3 × 12 · 40 кг</small></div>
+                <i class="grip">⠿</i><i class="dots">⋮</i>
+              </div>
+              <div class="joint on"><s></s></div>
+              <div class="cell">
+                <u class="seg up down"></u
+                ><img
+                  class="pic"
+                  alt=""
+                  src="https://raw.githubusercontent.com/everkinetic/data/HEAD/dist/png/0127-relaxation.png"
+                />
+                <div class="t"><b>Жим ногами</b><small>4 × 10 · 120 кг</small></div>
+                <i class="grip">⠿</i><i class="dots">⋮</i>
+              </div>
+              <div class="joint on"><s></s></div>
+              <div class="cell">
+                <u class="seg up"></u
+                ><img
+                  class="pic"
+                  alt=""
+                  src="https://raw.githubusercontent.com/everkinetic/data/HEAD/dist/png/0122-relaxation.png"
+                />
+                <div class="t"><b>Приседания со штангой</b><small>4 × 8 · 80 кг</small></div>
+                <i class="grip">⠿</i><i class="dots">⋮</i>
+              </div>
+              <div class="joint"><s>+</s></div>
+              <div class="cell">
+                <u class="seg"></u
+                ><img
+                  class="pic"
+                  alt=""
+                  src="https://raw.githubusercontent.com/everkinetic/data/HEAD/dist/png/0117-relaxation.png"
+                />
+                <div class="t"><b>Сгибания ног лёжа</b><small>3 × 12 · 35 кг</small></div>
+                <i class="grip">⠿</i><i class="dots">⋮</i>
+              </div>
+              <div class="joint"><s>+</s></div>
+              <div class="cell">
+                <u class="seg"></u
+                ><img
+                  class="pic"
+                  alt=""
+                  src="https://raw.githubusercontent.com/everkinetic/data/HEAD/dist/png/0156-relaxation.png"
+                />
+                <div class="t"><b>Разведения ног</b><small>3 × 15 · 45 кг</small></div>
+                <i class="grip">⠿</i><i class="dots">⋮</i>
+              </div>
+            </div>
+          </main>
+          <div class="save"><div class="btn primary">Сохранить</div></div>
+        </div>
+      </figure>
+      <figure>
+        <figcaption>Два суперсета</figcaption>
+        <div class="phone">
+          <header>Strive</header>
+          <main>
+            <a>← Отмена</a>
+            <h1>Изменить тренировку</h1>
+            <div class="card col rail">
+              <div class="cell">
+                <u class="seg down"></u
+                ><img
+                  class="pic"
+                  alt=""
+                  src="https://raw.githubusercontent.com/everkinetic/data/HEAD/dist/png/0142-relaxation.png"
+                />
+                <div class="t"><b>Разгибания ног</b><small>3 × 12 · 40 кг</small></div>
+                <i class="grip">⠿</i><i class="dots">⋮</i>
+              </div>
+              <div class="joint on"><s></s></div>
+              <div class="cell">
+                <u class="seg up"></u
+                ><img
+                  class="pic"
+                  alt=""
+                  src="https://raw.githubusercontent.com/everkinetic/data/HEAD/dist/png/0127-relaxation.png"
+                />
+                <div class="t"><b>Жим ногами</b><small>4 × 10 · 120 кг</small></div>
+                <i class="grip">⠿</i><i class="dots">⋮</i>
+              </div>
+              <div class="joint"><s>+</s></div>
+              <div class="cell">
+                <u class="seg"></u
+                ><img
+                  class="pic"
+                  alt=""
+                  src="https://raw.githubusercontent.com/everkinetic/data/HEAD/dist/png/0122-relaxation.png"
+                />
+                <div class="t"><b>Приседания со штангой</b><small>4 × 8 · 80 кг</small></div>
+                <i class="grip">⠿</i><i class="dots">⋮</i>
+              </div>
+              <div class="joint"><s>+</s></div>
+              <div class="cell">
+                <u class="seg down"></u
+                ><img
+                  class="pic"
+                  alt=""
+                  src="https://raw.githubusercontent.com/everkinetic/data/HEAD/dist/png/0117-relaxation.png"
+                />
+                <div class="t"><b>Сгибания ног лёжа</b><small>3 × 12 · 35 кг</small></div>
+                <i class="grip">⠿</i><i class="dots">⋮</i>
+              </div>
+              <div class="joint on"><s></s></div>
+              <div class="cell">
+                <u class="seg up"></u
+                ><img
+                  class="pic"
+                  alt=""
+                  src="https://raw.githubusercontent.com/everkinetic/data/HEAD/dist/png/0156-relaxation.png"
+                />
+                <div class="t"><b>Разведения ног</b><small>3 × 15 · 45 кг</small></div>
+                <i class="grip">⠿</i><i class="dots">⋮</i>
+              </div>
+            </div>
+          </main>
+          <div class="save"><div class="btn primary">Сохранить</div></div>
+        </div>
+      </figure>
+    </div>
+    <h2>3. Действия с упражнением</h2>
+    <p>
+      Порядок меняется перетаскиванием за ⠿, суперсеты — полосой слева. Остальное — в меню ⋮. Изменения применяются
+      после «Сохранить»; уже начатую тренировку они не затрагивают.
+    </p>
+    <div class="row">
+      <figure>
+        <figcaption>Меню упражнения</figcaption>
+        <div class="phone">
+          <header>Strive</header>
+          <main>
+            <a>← Отмена</a>
+            <h1>Изменить тренировку</h1>
+            <label class="field"><small>Название</small>Ноги</label>
+            <div class="card col rail">
+              <div class="cell">
+                <u class="seg"></u
+                ><img
+                  class="pic"
+                  alt=""
+                  src="https://raw.githubusercontent.com/everkinetic/data/HEAD/dist/png/0142-relaxation.png"
+                />
+                <div class="t"><b>Разгибания ног</b><small>3 × 12 · 40 кг</small></div>
+                <i class="grip">⠿</i><i class="dots">⋮</i>
+              </div>
+              <div class="joint"><s>+</s></div>
+              <div class="cell">
+                <u class="seg"></u
+                ><img
+                  class="pic"
+                  alt=""
+                  src="https://raw.githubusercontent.com/everkinetic/data/HEAD/dist/png/0127-relaxation.png"
+                />
+                <div class="t"><b>Жим ногами</b><small>4 × 10 · 120 кг</small></div>
+                <i class="grip">⠿</i><i class="dots">⋮</i>
+              </div>
+              <div class="joint"><s>+</s></div>
+              <div class="cell">
+                <u class="seg"></u
+                ><img
+                  class="pic"
+                  alt=""
+                  src="https://raw.githubusercontent.com/everkinetic/data/HEAD/dist/png/0122-relaxation.png"
+                />
+                <div class="t"><b>Приседания со штангой</b><small>4 × 8 · 80 кг</small></div>
+                <i class="grip">⠿</i><i class="dots">⋮</i>
+              </div>
+              <div class="joint"><s>+</s></div>
+              <div class="cell">
+                <u class="seg down"></u
+                ><img
+                  class="pic"
+                  alt=""
+                  src="https://raw.githubusercontent.com/everkinetic/data/HEAD/dist/png/0117-relaxation.png"
+                />
+                <div class="t"><b>Сгибания ног лёжа</b><small>3 × 12 · 35 кг</small></div>
+                <i class="grip">⠿</i><i class="dots">⋮</i>
+              </div>
+              <div class="joint on"><s></s></div>
+              <div class="cell">
+                <u class="seg up"></u
+                ><img
+                  class="pic"
+                  alt=""
+                  src="https://raw.githubusercontent.com/everkinetic/data/HEAD/dist/png/0156-relaxation.png"
+                />
+                <div class="t"><b>Разведения ног</b><small>3 × 15 · 45 кг</small></div>
+                <i class="grip">⠿</i><i class="dots">⋮</i>
+              </div>
+            </div>
+            <div class="btn dashed">+ Добавить упражнение</div>
+          </main>
+          <div class="shade"></div>
+          <div class="sheet">
+            <b>Сгибания ног лёжа</b>
+            <div class="item">Что это за упражнение</div>
+            <div class="item">Заменить другим</div>
+            <div class="item danger">Убрать из тренировки</div>
+          </div>
+          <div class="save"><div class="btn primary">Сохранить</div></div>
+        </div>
+      </figure>
+      <figure>
+        <figcaption>Низ редактора: удаление</figcaption>
+        <div class="phone">
+          <header>Strive</header>
+          <main>
+            <a>← Отмена</a>
+            <h1>Изменить тренировку</h1>
+            <label class="field"><small>Название</small>Ноги</label>
+            <div class="card col rail">
+              <div class="cell">
+                <u class="seg"></u
+                ><img
+                  class="pic"
+                  alt=""
+                  src="https://raw.githubusercontent.com/everkinetic/data/HEAD/dist/png/0142-relaxation.png"
+                />
+                <div class="t"><b>Разгибания ног</b><small>3 × 12 · 40 кг</small></div>
+                <i class="grip">⠿</i><i class="dots">⋮</i>
+              </div>
+              <div class="joint"><s>+</s></div>
+              <div class="cell">
+                <u class="seg"></u
+                ><img
+                  class="pic"
+                  alt=""
+                  src="https://raw.githubusercontent.com/everkinetic/data/HEAD/dist/png/0127-relaxation.png"
+                />
+                <div class="t"><b>Жим ногами</b><small>4 × 10 · 120 кг</small></div>
+                <i class="grip">⠿</i><i class="dots">⋮</i>
+              </div>
+              <div class="joint"><s>+</s></div>
+              <div class="cell">
+                <u class="seg"></u
+                ><img
+                  class="pic"
+                  alt=""
+                  src="https://raw.githubusercontent.com/everkinetic/data/HEAD/dist/png/0122-relaxation.png"
+                />
+                <div class="t"><b>Приседания со штангой</b><small>4 × 8 · 80 кг</small></div>
+                <i class="grip">⠿</i><i class="dots">⋮</i>
+              </div>
+              <div class="joint"><s>+</s></div>
+              <div class="cell">
+                <u class="seg down"></u
+                ><img
+                  class="pic"
+                  alt=""
+                  src="https://raw.githubusercontent.com/everkinetic/data/HEAD/dist/png/0117-relaxation.png"
+                />
+                <div class="t"><b>Сгибания ног лёжа</b><small>3 × 12 · 35 кг</small></div>
+                <i class="grip">⠿</i><i class="dots">⋮</i>
+              </div>
+              <div class="joint on"><s></s></div>
+              <div class="cell">
+                <u class="seg up"></u
+                ><img
+                  class="pic"
+                  alt=""
+                  src="https://raw.githubusercontent.com/everkinetic/data/HEAD/dist/png/0156-relaxation.png"
+                />
+                <div class="t"><b>Разведения ног</b><small>3 × 15 · 45 кг</small></div>
+                <i class="grip">⠿</i><i class="dots">⋮</i>
+              </div>
+            </div>
+            <div class="btn dashed">+ Добавить упражнение</div>
+            <div class="btn dangertext">Удалить тренировку</div>
+          </main>
+          <div class="save"><div class="btn primary">Сохранить</div></div>
+        </div>
+      </figure>
+      <figure>
+        <figcaption>Подтверждение удаления</figcaption>
+        <div class="phone">
+          <header>Strive</header>
+          <main>
+            <a>← Отмена</a>
+            <h1>Изменить тренировку</h1>
+            <label class="field"><small>Название</small>Ноги</label>
+            <div class="card col rail">
+              <div class="cell">
+                <u class="seg"></u
+                ><img
+                  class="pic"
+                  alt=""
+                  src="https://raw.githubusercontent.com/everkinetic/data/HEAD/dist/png/0142-relaxation.png"
+                />
+                <div class="t"><b>Разгибания ног</b><small>3 × 12 · 40 кг</small></div>
+                <i class="grip">⠿</i><i class="dots">⋮</i>
+              </div>
+              <div class="joint"><s>+</s></div>
+              <div class="cell">
+                <u class="seg"></u
+                ><img
+                  class="pic"
+                  alt=""
+                  src="https://raw.githubusercontent.com/everkinetic/data/HEAD/dist/png/0127-relaxation.png"
+                />
+                <div class="t"><b>Жим ногами</b><small>4 × 10 · 120 кг</small></div>
+                <i class="grip">⠿</i><i class="dots">⋮</i>
+              </div>
+              <div class="joint"><s>+</s></div>
+              <div class="cell">
+                <u class="seg"></u
+                ><img
+                  class="pic"
+                  alt=""
+                  src="https://raw.githubusercontent.com/everkinetic/data/HEAD/dist/png/0122-relaxation.png"
+                />
+                <div class="t"><b>Приседания со штангой</b><small>4 × 8 · 80 кг</small></div>
+                <i class="grip">⠿</i><i class="dots">⋮</i>
+              </div>
+              <div class="joint"><s>+</s></div>
+              <div class="cell">
+                <u class="seg down"></u
+                ><img
+                  class="pic"
+                  alt=""
+                  src="https://raw.githubusercontent.com/everkinetic/data/HEAD/dist/png/0117-relaxation.png"
+                />
+                <div class="t"><b>Сгибания ног лёжа</b><small>3 × 12 · 35 кг</small></div>
+                <i class="grip">⠿</i><i class="dots">⋮</i>
+              </div>
+              <div class="joint on"><s></s></div>
+              <div class="cell">
+                <u class="seg up"></u
+                ><img
+                  class="pic"
+                  alt=""
+                  src="https://raw.githubusercontent.com/everkinetic/data/HEAD/dist/png/0156-relaxation.png"
+                />
+                <div class="t"><b>Разведения ног</b><small>3 × 15 · 45 кг</small></div>
+                <i class="grip">⠿</i><i class="dots">⋮</i>
+              </div>
+            </div>
+            <div class="btn dashed">+ Добавить упражнение</div>
+          </main>
+          <div class="shade"></div>
+          <div class="sheet">
+            <b>Удалить «Ноги»?</b><small>Проведённые тренировки останутся в истории.</small>
+            <div class="btn dangerbtn">Удалить</div>
+            <div class="btn">Отмена</div>
+          </div>
+          <div class="save"><div class="btn primary">Сохранить</div></div>
+        </div>
+      </figure>
+    </div>
+    <h2>4. Создание и библиотека</h2>
+    <p>
+      Библиотека открывается из редактора. Упражнения разложены по группам мышц; отмеченные сохраняются при переходе
+      между группами. Можно отметить несколько упражнений и добавить разом. Нажатие на строку открывает карточку.
+    </p>
+    <div class="row">
+      <figure>
+        <figcaption>Новая тренировка</figcaption>
+        <div class="phone">
+          <header>Strive</header>
+          <main>
+            <a>← Отмена</a>
+            <h1>Новая тренировка</h1>
+            <label class="field ph"><small>Название</small>Например, «Ноги»</label>
+            <div class="empty sm">Пока ни одного упражнения</div>
+            <div class="btn dashed">+ Добавить упражнение</div>
+          </main>
+          <div class="save"><div class="btn primary">Сохранить</div></div>
+        </div>
+      </figure>
+      <figure>
+        <figcaption>Общий каталог</figcaption>
+        <div class="phone">
+          <header>Strive</header>
+          <main>
+            <a>← Назад</a>
+            <h1>Упражнения</h1>
+            <label class="field ph">Поиск по всем упражнениям</label>
+            <div class="card col">
+              <div class="cell folder">
+                <div class="t"><b>Квадрицепсы</b></div>
+                <small>128</small><i class="dots">›</i>
+              </div>
+              <div class="cell folder">
+                <div class="t"><b>Задняя поверхность бедра</b></div>
+                <small>84</small><i class="dots">›</i>
+              </div>
+              <div class="cell folder">
+                <div class="t"><b>Ягодицы</b></div>
+                <small>41</small><i class="dots">›</i>
+              </div>
+              <div class="cell folder">
+                <div class="t"><b>Икры</b></div>
+                <small>29</small><i class="dots">›</i>
+              </div>
+              <div class="cell folder">
+                <div class="t"><b>Грудь</b></div>
+                <small>96</small><i class="dots">›</i>
+              </div>
+              <div class="cell folder">
+                <div class="t"><b>Спина</b></div>
+                <small>110</small><i class="dots">›</i>
+              </div>
+              <div class="cell folder">
+                <div class="t"><b>Плечи</b></div>
+                <small>134</small><i class="dots">›</i>
+              </div>
+              <div class="cell folder">
+                <div class="t"><b>Бицепс</b></div>
+                <small>61</small><i class="dots">›</i>
+              </div>
+              <div class="cell folder">
+                <div class="t"><b>Трицепс</b></div>
+                <small>73</small><i class="dots">›</i>
+              </div>
+              <div class="cell folder">
+                <div class="t"><b>Пресс</b></div>
+                <small>92</small><i class="dots">›</i>
+              </div>
+            </div>
+          </main>
+          <div class="save"><div class="btn primary">Добавить (2)</div></div>
+        </div>
+      </figure>
+      <figure>
+        <figcaption>Поиск по всему</figcaption>
+        <div class="phone">
+          <header>Strive</header>
+          <main>
+            <a>← Назад</a>
+            <h1>Упражнения</h1>
+            <label class="field">жим</label>
+            <div class="card col">
+              <div class="cell">
+                <img
+                  class="pic"
+                  alt=""
+                  src="https://raw.githubusercontent.com/everkinetic/data/HEAD/dist/png/0127-relaxation.png"
+                />
+                <div class="t"><b>Жим ногами</b><small>квадрицепсы · тренажёр</small></div>
+                <i class="chk on">✓</i>
+              </div>
+              <div class="cell">
+                <img
+                  class="pic"
+                  alt=""
+                  src="https://raw.githubusercontent.com/everkinetic/data/HEAD/dist/png/0056-relaxation.png"
+                />
+                <div class="t"><b>Разведение гантелей и жим лёжа</b><small>грудь · гантели</small></div>
+                <i class="chk">+</i>
+              </div>
+              <div class="cell">
+                <img
+                  class="pic"
+                  alt=""
+                  src="https://raw.githubusercontent.com/everkinetic/data/HEAD/dist/png/0143-relaxation.png"
+                />
+                <div class="t"><b>Жим ногами, узкая постановка</b><small>квадрицепсы · тренажёр</small></div>
+                <i class="chk">+</i>
+              </div>
+            </div>
+          </main>
+          <div class="save"><div class="btn primary">Добавить (2)</div></div>
+        </div>
+      </figure>
+      <figure>
+        <figcaption>Подкаталог: поиск только по группе</figcaption>
+        <div class="phone">
+          <header>Strive</header>
+          <main>
+            <a>← Все группы</a>
+            <h1>Квадрицепсы</h1>
+            <label class="field ph">Поиск в «Квадрицепсах»</label>
+            <div class="chips"><span>Всё оборудование ▾</span></div>
+            <div class="card col">
+              <div class="cell">
+                <img
+                  class="pic"
+                  alt=""
+                  src="https://raw.githubusercontent.com/everkinetic/data/HEAD/dist/png/0127-relaxation.png"
+                />
+                <div class="t"><b>Жим ногами</b><small>тренажёр</small></div>
+                <i class="chk on">✓</i>
+              </div>
+              <div class="cell">
+                <img
+                  class="pic"
+                  alt=""
+                  src="https://raw.githubusercontent.com/everkinetic/data/HEAD/dist/png/0142-relaxation.png"
+                />
+                <div class="t"><b>Разгибания ног в тренажёре</b><small>тренажёр</small></div>
+                <i class="chk">+</i>
+              </div>
+              <div class="cell">
+                <img
+                  class="pic"
+                  alt=""
+                  src="https://raw.githubusercontent.com/everkinetic/data/HEAD/dist/png/0122-relaxation.png"
+                />
+                <div class="t"><b>Приседания со штангой</b><small>штанга</small></div>
+                <i class="chk on">✓</i>
+              </div>
+              <div class="cell">
+                <img
+                  class="pic"
+                  alt=""
+                  src="https://raw.githubusercontent.com/everkinetic/data/HEAD/dist/png/0123-relaxation.png"
+                />
+                <div class="t"><b>Гакк-приседания в тренажёре</b><small>тренажёр</small></div>
+                <i class="chk">+</i>
+              </div>
+              <div class="cell">
+                <span class="pic none">нет</span>
+                <div class="t"><b>Зашагивания на платформу</b><small>гантели</small></div>
+                <i class="chk">+</i>
+              </div>
+            </div>
+          </main>
+          <div class="save"><div class="btn primary">Добавить (2)</div></div>
+        </div>
+      </figure>
+      <figure>
+        <figcaption>Карточка упражнения</figcaption>
+        <div class="phone">
+          <header>Strive</header>
+          <main>
+            <a>← Упражнения</a>
+            <h1>Жим ногами</h1>
+            <div class="hero">
+              <img
+                class="pic"
+                alt=""
+                src="https://raw.githubusercontent.com/everkinetic/data/HEAD/dist/png/0127-relaxation.png"
+              /><img
+                class="pic"
+                alt=""
+                src="https://raw.githubusercontent.com/everkinetic/data/HEAD/dist/png/0127-tension.png"
+              />
+            </div>
+            <div class="chips">
+              <span class="on">квадрицепсы</span><span>ягодицы</span><span>икры</span><span>тренажёр</span>
+            </div>
+            <ol class="how">
+              <li>Сядьте в тренажёр, поставьте стопы на платформу на ширине плеч.</li>
+              <li>Снимите платформу с упоров.</li>
+              <li>На вдохе опустите платформу до прямого угла в коленях.</li>
+              <li>На выдохе выжмите, не выпрямляя колени до конца.</li>
+            </ol>
+            <small class="attr">Рисунок: Everkinetic, CC BY-SA 4.0</small>
+          </main>
+          <nav class="tb">
+            <span class=""><i>⌂</i>Главная</span><span class="on"><i>▤</i>Тренировки</span
+            ><span class=""><i>◎</i>Упражнения</span><span class=""><i>↺</i>История</span>
+          </nav>
+        </div>
+      </figure>
+    </div>
+  </body>
+</html>

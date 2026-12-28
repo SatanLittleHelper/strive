@@ -1,7 +1,7 @@
 model workout_exercise {
-  id             BigInt       @id @default(autoincrement())
-  workout_id     BigInt
-  exercise_id    BigInt
+  id             Int          @id @default(autoincrement())
+  workout_id     Int
+  exercise_id    Int
   occurrence     Int          @default(1)
   target_sets    Int
   target_reps    Int

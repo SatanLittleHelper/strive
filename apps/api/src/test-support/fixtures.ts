@@ -26,7 +26,7 @@ async function insertReturningId({
   sql: string;
   values: unknown[];
 }): Promise<string> {
-  const result = await client.query<{ id: string }>(sql, values);
+  const result = await client.query<{ id: number }>(sql, values);
 
   return String(result.rows[0]?.id);
 }
@@ -71,9 +71,10 @@ export function insertWorkoutExercise({
 }
 
 async function insertPlanRowForSession(client: pg.Client, sessionId: string): Promise<string> {
-  const session = await client.query<{ workout_id: string }>('SELECT workout_id FROM workout_session WHERE id = $1', [
-    sessionId,
-  ]);
+  const session = await client.query<{ workout_id: string }>(
+    'SELECT workout_id::text FROM workout_session WHERE id = $1',
+    [sessionId],
+  );
   const exerciseId = await insertExercise(client);
 
   return insertWorkoutExercise({

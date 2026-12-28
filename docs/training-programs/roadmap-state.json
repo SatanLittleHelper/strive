@@ -1,0 +1,106 @@
+{
+  "feature": "training-programs",
+  "roadmapPath": "docs/training-programs/2026-12-28-training-programs-roadmap.md",
+  "updatedAt": "2026-12-28T00:00:00.000Z",
+  "steps": [
+    {
+      "id": "L1",
+      "title": "Импорт библиотеки в `exercise`",
+      "ticket": "TBD",
+      "dependsOn": [],
+      "stepFolder": "docs/training-programs/steps/library-import/",
+      "status": "closed",
+      "specPath": "docs/training-programs/steps/library-import/2026-12-28-library-import-design.md",
+      "testPlanPath": null,
+      "planPath": null
+    },
+    {
+      "id": "L2",
+      "title": "Вкладка «Упражнения» и новое меню из четырёх вкладок",
+      "ticket": "TBD",
+      "dependsOn": ["L1"],
+      "stepFolder": null,
+      "status": "not-started",
+      "specPath": null,
+      "testPlanPath": null,
+      "planPath": null
+    },
+    {
+      "id": "W1",
+      "title": "Снимок плана в сессии",
+      "ticket": "TBD",
+      "dependsOn": [],
+      "stepFolder": null,
+      "status": "not-started",
+      "specPath": null,
+      "testPlanPath": null,
+      "planPath": null
+    },
+    {
+      "id": "W2",
+      "title": "Владелец у тренировки и редактор",
+      "ticket": "TBD",
+      "dependsOn": ["L2", "W1"],
+      "stepFolder": null,
+      "status": "not-started",
+      "specPath": null,
+      "testPlanPath": null,
+      "planPath": null
+    },
+    {
+      "id": "W3",
+      "title": "Порядок упражнений перетаскиванием и суперсеты полосой слева",
+      "ticket": "TBD",
+      "dependsOn": ["W2"],
+      "stepFolder": null,
+      "status": "not-started",
+      "specPath": null,
+      "testPlanPath": null,
+      "planPath": null
+    },
+    {
+      "id": "P1",
+      "title": "Программы",
+      "ticket": "TBD",
+      "dependsOn": ["W2"],
+      "stepFolder": null,
+      "status": "not-started",
+      "specPath": null,
+      "testPlanPath": null,
+      "planPath": null
+    },
+    {
+      "id": "P2",
+      "title": "Активная программа",
+      "ticket": "TBD",
+      "dependsOn": ["P1"],
+      "stepFolder": null,
+      "status": "not-started",
+      "specPath": null,
+      "testPlanPath": null,
+      "planPath": null
+    },
+    {
+      "id": "T1",
+      "title": "Перевод описаний упражнений",
+      "ticket": "TBD",
+      "dependsOn": ["L1"],
+      "stepFolder": null,
+      "status": "not-started",
+      "specPath": null,
+      "testPlanPath": null,
+      "planPath": null
+    },
+    {
+      "id": "T2",
+      "title": "Генерация картинок и анимаций упражнений",
+      "ticket": "TBD",
+      "dependsOn": ["L1"],
+      "stepFolder": null,
+      "status": "not-started",
+      "specPath": null,
+      "testPlanPath": null,
+      "planPath": null
+    }
+  ]
+}

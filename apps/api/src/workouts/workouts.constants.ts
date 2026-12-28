@@ -5,7 +5,8 @@ export const WORKOUT_SUMMARY_INCLUDE = {
 } satisfies Prisma.workoutInclude;
 
 export const WORKOUT_INCLUDE = {
-  workout_exercises: { orderBy: { id: 'asc' }, include: { exercise: true } },
+  workout_exercises: { orderBy: { id: 'asc' }, include: { exercise: { select: { id: true, name: true } } } },
 } satisfies Prisma.workoutInclude;
 
 export const MIN_WORKOUT_ID = 1;
+export const MAX_DB_ID = 2_147_483_647;

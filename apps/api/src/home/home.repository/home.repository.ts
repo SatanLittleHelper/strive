@@ -24,7 +24,7 @@ export class HomeRepository {
       select: { workout_id: true },
     });
 
-    return row === null ? null : Number(row.workout_id);
+    return row === null ? null : row.workout_id;
   }
 
   async findNextWorkout(workoutId: number): Promise<HomeWorkout | null> {
@@ -35,7 +35,7 @@ export class HomeRepository {
       select: HOME_WORKOUT_SELECT,
     });
 
-    return previous && Number(previous.id) === workoutId && next ? toHomeWorkout(next) : null;
+    return previous && previous.id === workoutId && next ? toHomeWorkout(next) : null;
   }
 
   async findFirstWorkout(): Promise<HomeWorkout | null> {
