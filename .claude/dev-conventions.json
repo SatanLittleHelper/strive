@@ -78,5 +78,8 @@
         "**/__snapshots__/**"
       ]
     }
+  },
+  "jira": {
+    "enabled": false
   }
 }

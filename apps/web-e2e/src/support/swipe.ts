@@ -1,9 +1,8 @@
 import type { Locator, Page } from '@playwright/test';
+import type { Direction } from './swipe.types';
 
 const SWIPE_DISTANCE = 160;
 const SWIPE_STEPS = 4;
-
-type Direction = 'left' | 'right' | 'up' | 'down';
 
 const VECTORS: Record<Direction, { x: number; y: number }> = {
   left: { x: -1, y: 0 },
@@ -12,10 +11,7 @@ const VECTORS: Record<Direction, { x: number; y: number }> = {
   down: { x: 0, y: 1 },
 };
 
-export async function swipe(
-  page: Page,
-  { from, direction }: { from: Locator; direction: Direction },
-): Promise<void> {
+export async function swipe(page: Page, { from, direction }: { from: Locator; direction: Direction }): Promise<void> {
   const box = await from.boundingBox();
   if (!box) throw new Error('Элемент для жеста не найден на странице');
 

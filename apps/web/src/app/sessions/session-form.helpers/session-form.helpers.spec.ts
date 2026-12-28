@@ -74,15 +74,9 @@ describe('Результаты тренировки', () => {
   });
 
   it('находит результат по упражнению и номеру подхода', () => {
-    expect(
-      findResult({ session: SESSION, workoutExerciseId: EXERCISE_ID, setNumber: SET_NUMBER }),
-    ).toEqual(RESULT);
-    expect(
-      findResult({ session: SESSION, workoutExerciseId: EXERCISE_ID, setNumber: SET_NUMBER + 1 }),
-    ).toBeUndefined();
-    expect(
-      findResult({ session: SESSION, workoutExerciseId: EXERCISE_ID + 1, setNumber: SET_NUMBER }),
-    ).toBeUndefined();
+    expect(findResult({ session: SESSION, workoutExerciseId: EXERCISE_ID, setNumber: SET_NUMBER })).toEqual(RESULT);
+    expect(findResult({ session: SESSION, workoutExerciseId: EXERCISE_ID, setNumber: SET_NUMBER + 1 })).toBeUndefined();
+    expect(findResult({ session: SESSION, workoutExerciseId: EXERCISE_ID + 1, setNumber: SET_NUMBER })).toBeUndefined();
   });
 });
 
@@ -311,12 +305,9 @@ describe('Шаг свайпа', () => {
     { index: 1, direction: 'right', expected: 0 },
     { index: 0, direction: 'right', expected: 0 },
     { index: 2, direction: 'left', expected: 2 },
-  ] as const)(
-    'свайп $direction с упражнения $index ведёт на $expected',
-    ({ index, direction, expected }) => {
-      expect(getSwipeStep({ index, count: COUNT, direction })).toBe(expected);
-    },
-  );
+  ] as const)('свайп $direction с упражнения $index ведёт на $expected', ({ index, direction, expected }) => {
+    expect(getSwipeStep({ index, count: COUNT, direction })).toBe(expected);
+  });
 
   it.each(['top', 'bottom'] as const)('вертикальный жест %s не меняет упражнение', (direction) => {
     expect(getSwipeStep({ index: 1, count: COUNT, direction })).toBe(1);
@@ -356,25 +347,19 @@ describe('Повтор упражнения: значения и вход в с�
       occurrence: 2,
       weight: SECOND_ROW_PLAN_WEIGHT,
     });
-    const results = [
-      savedSet({ workoutExerciseId: FIRST_ROW_ID, setNumber: 1, weight: FIRST_ROW_WEIGHT }),
-    ];
+    const results = [savedSet({ workoutExerciseId: FIRST_ROW_ID, setNumber: 1, weight: FIRST_ROW_WEIGHT })];
 
     const values = getSetDefaults({ exercise: second, setNumber: 2, results, history: undefined });
 
     expect(values.weight).toBe(SECOND_ROW_PLAN_WEIGHT);
     const first = planExercise({ id: FIRST_ROW_ID, exercise: SHARED_EXERCISE });
-    expect(getSetDefaults({ exercise: first, setNumber: 2, results }).weight).toBe(
-      FIRST_ROW_WEIGHT,
-    );
+    expect(getSetDefaults({ exercise: first, setNumber: 2, results }).weight).toBe(FIRST_ROW_WEIGHT);
   });
 
   it('[U5] вход в сессию открывает нужное вхождение', () => {
     const first = planExercise({ id: FIRST_ROW_ID, exercise: SHARED_EXERCISE, occurrence: 1 });
     const second = planExercise({ id: SECOND_ROW_ID, exercise: SHARED_EXERCISE, occurrence: 2 });
-    const results = [1, 2, 3].map((setNumber) =>
-      savedSet({ workoutExerciseId: FIRST_ROW_ID, setNumber }),
-    );
+    const results = [1, 2, 3].map((setNumber) => savedSet({ workoutExerciseId: FIRST_ROW_ID, setNumber }));
     const session = {
       ...SESSION,
       workout: { ...SESSION.workout, exercises: [first, second] },

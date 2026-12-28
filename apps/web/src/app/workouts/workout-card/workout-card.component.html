@@ -1,18 +1,22 @@
 <a
-	appearance="neutral"
-	class="hover:scale-[1.02]!"
-	tuiCardLarge
-	[routerLink]="['/workouts', workout().id]"
+  appearance="neutral"
+  class="hover:scale-[1.02]!"
+  tuiCardLarge
+  [routerLink]="['/workouts', workout().id]"
 >
-	<header tuiHeader>
-		<h2 tuiTitle>
-			{{ workout().name }}
-			@if (workout().description) {
-				<span tuiSubtitle>{{ workout().description }}</span>
-			}
-		</h2>
-	</header>
-	<footer>
-		<span appearance="neutral" tuiBadge>{{ exerciseCount() }}</span>
-	</footer>
+  <header tuiHeader>
+    <h2 tuiTitle>
+      {{ workout().name }}
+      @if (workout().description) {
+        <span tuiSubtitle>{{ workout().description }}</span>
+      }
+    </h2>
+  </header>
+  <footer>
+    <span
+      appearance="neutral"
+      tuiBadge
+      >{{ exerciseCount() }}</span
+    >
+  </footer>
 </a>

@@ -1,9 +1,4 @@
-import type {
-  SetResult,
-  SharedSessionResponse,
-  SharedSetResult,
-  WorkoutSession,
-} from '@strive/api-interfaces';
+import type { SetResult, SharedSessionResponse, SharedSetResult, WorkoutSession } from '@strive/api-interfaces';
 import { toFinishedSessionExercises } from '../session-exercises.helpers/index.js';
 import { toSessionSummary } from '../session-summary/index.js';
 import { isFinishedSession } from '../session.types.js';
@@ -28,9 +23,7 @@ export function toSharedSession(session: WorkoutSession): SharedSessionResponse 
 
   if (!isFinishedSession(session)) return { ...base, finishedAt: null };
 
-  const { exerciseCount, setCount, totalVolume } = toSessionSummary(
-    toFinishedSessionExercises(session),
-  );
+  const { exerciseCount, setCount, totalVolume } = toSessionSummary(toFinishedSessionExercises(session));
 
   return { ...base, finishedAt: session.finishedAt, exerciseCount, setCount, totalVolume };
 }

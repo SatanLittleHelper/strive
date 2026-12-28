@@ -2,14 +2,7 @@ import { expect, test } from '@playwright/test';
 import { SET_RESULT_LIMITS } from '@strive/api-interfaces';
 import { MOBILE_VIEWPORT } from './e2e.constants';
 import { fillSetForm, makeSession, selectRpe } from './support/session.fixtures';
-import {
-  position,
-  repsField,
-  saveButton,
-  setForm,
-  todayGroup,
-  weightField,
-} from './support/session.page';
+import { position, repsField, saveButton, setForm, todayGroup, weightField } from './support/session.page';
 import { startSessionServer } from './support/session.server';
 
 const HTTP_ERROR = 500;
@@ -23,10 +16,7 @@ test.describe('ввод подхода', () => {
   test('ошибка пустых повторов не меняет высоту полей', async ({ page }) => {
     await startSessionServer(page);
     await page.goto('/workouts/session');
-    const heightBefore = [
-      await weightField(page).boundingBox(),
-      await repsField(page).boundingBox(),
-    ];
+    const heightBefore = [await weightField(page).boundingBox(), await repsField(page).boundingBox()];
 
     await repsField(page).fill('');
     await saveButton(page).click();
@@ -58,9 +48,7 @@ test.describe('ввод подхода', () => {
     const form = page.getByRole('form', { name: 'Подход 1' });
     await expect(form).toBeVisible();
 
-    await expect(
-      form.getByRole('button', { name: /^(?:Увеличить|Уменьшить|−|-|\+)$/ }),
-    ).toHaveCount(0);
+    await expect(form.getByRole('button', { name: /^(?:Увеличить|Уменьшить|−|-|\+)$/ })).toHaveCount(0);
   });
 
   test('RPE выбирается сегментами 1–5, по умолчанию выбран 3', async ({ page }) => {
@@ -114,9 +102,7 @@ test.describe('ввод подхода', () => {
 
     await saveButton(page).click();
 
-    await expect(
-      page.getByText(`Не больше ${SET_RESULT_LIMITS.noteMaxLength} символов`),
-    ).toBeVisible();
+    await expect(page.getByText(`Не больше ${SET_RESULT_LIMITS.noteMaxLength} символов`)).toBeVisible();
     expect(server.saves).toEqual([]);
   });
 
@@ -127,9 +113,7 @@ test.describe('ввод подхода', () => {
 
     await saveButton(page).click();
 
-    await expect
-      .poll(() => server.saves[0]?.body.note?.length)
-      .toBe(SET_RESULT_LIMITS.noteMaxLength);
+    await expect.poll(() => server.saves[0]?.body.note?.length).toBe(SET_RESULT_LIMITS.noteMaxLength);
   });
 
   test('[rf-E4] пустой вес сохраняется с весом 0', async ({ page }) => {
@@ -139,9 +123,7 @@ test.describe('ввод подхода', () => {
 
     await saveButton(page).click();
 
-    await expect
-      .poll(() => server.saves[0]?.body)
-      .toEqual({ weight: 0, reps: 8, rpe: 3, note: null });
+    await expect.poll(() => server.saves[0]?.body).toEqual({ weight: 0, reps: 8, rpe: 3, note: null });
     await expect(todayGroup(page).getByRole('button')).toContainText('0 кг × 8 повт.');
     await expect(page.getByRole('form', { name: 'Подход 2' })).toBeVisible();
   });
@@ -166,9 +148,7 @@ test.describe('ввод подхода', () => {
     await saveButton(page).click();
 
     await expect(page.getByText(`Не меньше ${SET_RESULT_LIMITS.repsMin}`)).toBeHidden();
-    await expect
-      .poll(() => server.saves[0]?.body.reps)
-      .toBeGreaterThanOrEqual(SET_RESULT_LIMITS.repsMin);
+    await expect.poll(() => server.saves[0]?.body.reps).toBeGreaterThanOrEqual(SET_RESULT_LIMITS.repsMin);
   });
 
   test('ошибка сервера при сохранении показывается, введённое остаётся', async ({ page }) => {

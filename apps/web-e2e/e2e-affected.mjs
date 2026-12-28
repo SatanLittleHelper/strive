@@ -102,9 +102,7 @@ if (process.argv[2] === 'ci') {
     const base = process.env['NX_BASE'] ?? '';
     const head = process.env['NX_HEAD'] ?? '';
     if (base === '' || head === '') {
-      throw new Error(
-        `NX_BASE/NX_HEAD не заданы (шаг set-affected-base): base='${base}' head='${head}'`,
-      );
+      throw new Error(`NX_BASE/NX_HEAD не заданы (шаг set-affected-base): base='${base}' head='${head}'`);
     }
     const out = execFileSync('git', ['diff', '--name-only', base, head], { encoding: 'utf8' });
     const selection = selectAffectedSpecs({

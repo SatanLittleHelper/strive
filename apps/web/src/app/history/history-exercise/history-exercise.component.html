@@ -1,0 +1,30 @@
+<section
+  appearance="neutral"
+  tuiCardLarge
+>
+  <div class="flex items-center justify-between gap-2">
+    <h2 tuiTitle>{{ exercise().name }}</h2>
+    @if (exercise().supersetGroup !== null) {
+      <span
+        appearance="info"
+        tuiBadge
+        >Суперсет</span
+      >
+    }
+  </div>
+  <ol>
+    @for (set of exercise().sets; track set.setNumber) {
+      <li tuiCell="l">
+        <span tuiTitle>
+          {{ set.weight }} кг × {{ set.reps }}
+          @if (set.rpe !== null) {
+            <span tuiSubtitle>RPE {{ set.rpe }}</span>
+          }
+          @if (set.note) {
+            <span tuiSubtitle>{{ set.note }}</span>
+          }
+        </span>
+      </li>
+    }
+  </ol>
+</section>

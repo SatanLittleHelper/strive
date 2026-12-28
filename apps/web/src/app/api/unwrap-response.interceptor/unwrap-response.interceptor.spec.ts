@@ -11,10 +11,7 @@ const INVALID_RESPONSE_MESSAGE = 'Некорректный ответ API';
 describe('Интерцептор разбора ответа API', () => {
   beforeEach(() => {
     TestBed.configureTestingModule({
-      providers: [
-        provideHttpClient(withInterceptors([unwrapResponseInterceptor])),
-        provideHttpClientTesting(),
-      ],
+      providers: [provideHttpClient(withInterceptors([unwrapResponseInterceptor])), provideHttpClientTesting()],
     });
   });
 

@@ -101,9 +101,7 @@ describe('Репозиторий сессий', () => {
   });
 
   it('не начинает неизвестную тренировку', async () => {
-    await expect(repository().start(DEVICE_ID, UNKNOWN_ID)).rejects.toBeInstanceOf(
-      NotFoundException,
-    );
+    await expect(repository().start(DEVICE_ID, UNKNOWN_ID)).rejects.toBeInstanceOf(NotFoundException);
   });
 
   it('не допускает второй старт, включая одновременные запросы', async () => {
@@ -116,9 +114,7 @@ describe('Репозиторий сессий', () => {
     expect(results.find((result) => result.status === 'rejected')).toMatchObject({
       reason: expect.any(ConflictException),
     });
-    await expect(repository().start(DEVICE_ID, workoutId)).rejects.toBeInstanceOf(
-      ConflictException,
-    );
+    await expect(repository().start(DEVICE_ID, workoutId)).rejects.toBeInstanceOf(ConflictException);
   });
 
   it('создаёт и обновляет один подход, преобразует Decimal в number', async () => {
@@ -154,9 +150,7 @@ describe('Репозиторий сессий', () => {
   it('не раскрывает чужую сессию для чтения, записи и завершения', async () => {
     const { workoutId, workoutExerciseId } = await catalog();
     const session = await repository().start(DEVICE_ID, workoutId);
-    await expect(repository().getOwned(OTHER_DEVICE_ID, session.id)).rejects.toBeInstanceOf(
-      NotFoundException,
-    );
+    await expect(repository().getOwned(OTHER_DEVICE_ID, session.id)).rejects.toBeInstanceOf(NotFoundException);
     await expect(
       repository().saveSetResult({
         deviceId: OTHER_DEVICE_ID,
@@ -164,12 +158,8 @@ describe('Репозиторий сессий', () => {
         payload: RESULT,
       }),
     ).rejects.toBeInstanceOf(NotFoundException);
-    await expect(repository().finish(OTHER_DEVICE_ID, session.id)).rejects.toBeInstanceOf(
-      NotFoundException,
-    );
-    await expect(repository().getOwned(DEVICE_ID, UNKNOWN_ID)).rejects.toBeInstanceOf(
-      NotFoundException,
-    );
+    await expect(repository().finish(OTHER_DEVICE_ID, session.id)).rejects.toBeInstanceOf(NotFoundException);
+    await expect(repository().getOwned(DEVICE_ID, UNKNOWN_ID)).rejects.toBeInstanceOf(NotFoundException);
   });
 
   it('сохраняет подход с номером больше плана', async () => {
@@ -257,9 +247,7 @@ describe('Репозиторий сессий', () => {
       expect(save.reason).toBeInstanceOf(ConflictException);
       expect(finished.results).toEqual([]);
     } else {
-      expect(finished.results).toMatchObject([
-        { workoutExerciseId, setNumber: SET_NUMBER, ...RESULT },
-      ]);
+      expect(finished.results).toMatchObject([{ workoutExerciseId, setNumber: SET_NUMBER, ...RESULT }]);
     }
 
     await expect(
@@ -278,9 +266,7 @@ describe('Репозиторий сессий', () => {
     const finished = await repository().finish(DEVICE_ID, session.id);
     expect(Number.isNaN(Date.parse(finished.finishedAt ?? ''))).toBe(false);
     await expect(repository().findActive(DEVICE_ID)).resolves.toBeNull();
-    await expect(repository().finish(DEVICE_ID, session.id)).rejects.toBeInstanceOf(
-      ConflictException,
-    );
+    await expect(repository().finish(DEVICE_ID, session.id)).rejects.toBeInstanceOf(ConflictException);
     await expect(
       repository().saveSetResult({
         deviceId: DEVICE_ID,
@@ -508,15 +494,10 @@ describe('Репозиторий сессий', () => {
     }
 
     async function currentSession(workoutId: number, deviceId = DEVICE_ID): Promise<number> {
-      return Number(
-        await insertSession({ client: getClient(), deviceId, workoutId: String(workoutId) }),
-      );
+      return Number(await insertSession({ client: getClient(), deviceId, workoutId: String(workoutId) }));
     }
 
-    function entriesOf(
-      history: Awaited<ReturnType<SessionRepository['getHistory']>>,
-      exerciseId: number,
-    ) {
+    function entriesOf(history: Awaited<ReturnType<SessionRepository['getHistory']>>, exerciseId: number) {
       return history.exercises.find((item) => item.exerciseId === exerciseId)?.entries ?? [];
     }
 
@@ -537,9 +518,7 @@ describe('Репозиторий сессий', () => {
 
       const history = await repository().getHistory(DEVICE_ID, Number(requested));
 
-      expect(entriesOf(history, exerciseId).map((entry) => entry.sessionId)).toEqual([
-        Number(first),
-      ]);
+      expect(entriesOf(history, exerciseId).map((entry) => entry.sessionId)).toEqual([Number(first)]);
     });
 
     it('не включает саму запрошенную сессию', async () => {
@@ -553,9 +532,7 @@ describe('Репозиторий сессий', () => {
 
       const history = await repository().getHistory(DEVICE_ID, Number(requested));
 
-      expect(entriesOf(history, exerciseId).map((entry) => entry.sessionId)).toEqual([
-        Number(first),
-      ]);
+      expect(entriesOf(history, exerciseId).map((entry) => entry.sessionId)).toEqual([Number(first)]);
     });
 
     it('не показывает сессии другого устройства', async () => {
@@ -638,16 +615,11 @@ describe('Репозиторий сессий', () => {
 
       const history = await repository().getHistory(DEVICE_ID, current);
 
-      expect(history.exercises.map((item) => item.exerciseId)).toEqual([
-        exerciseId,
-        secondExerciseId,
+      expect(history.exercises.map((item) => item.exerciseId)).toEqual([exerciseId, secondExerciseId]);
+      expect(entriesOf(history, exerciseId)[0]?.sets.map((set) => set.workoutExerciseId)).toEqual([workoutExerciseId]);
+      expect(entriesOf(history, secondExerciseId)[0]?.sets.map((set) => set.workoutExerciseId)).toEqual([
+        Number(secondRowId),
       ]);
-      expect(entriesOf(history, exerciseId)[0]?.sets.map((set) => set.workoutExerciseId)).toEqual([
-        workoutExerciseId,
-      ]);
-      expect(
-        entriesOf(history, secondExerciseId)[0]?.sets.map((set) => set.workoutExerciseId),
-      ).toEqual([Number(secondRowId)]);
     });
 
     it('отдаёт пустой список для упражнения без истории', async () => {
@@ -710,9 +682,7 @@ describe('Репозиторий сессий', () => {
 
       const history = await repository().getHistory(DEVICE_ID, current);
 
-      expect(entriesOf(history, exerciseId).map((entry) => entry.sessionId)).toEqual([
-        Number(fromOther),
-      ]);
+      expect(entriesOf(history, exerciseId).map((entry) => entry.sessionId)).toEqual([Number(fromOther)]);
     });
 
     it('I12: для чужой сессии (read-soft)', async () => {
@@ -737,13 +707,7 @@ describe('Репозиторий сессий', () => {
       reps?: number;
     }
 
-    async function addPlanExercise({
-      workoutId,
-      name,
-    }: {
-      workoutId: string;
-      name: string;
-    }): Promise<string> {
+    async function addPlanExercise({ workoutId, name }: { workoutId: string; name: string }): Promise<string> {
       const exerciseId = await insertExercise(getClient(), name);
       return insertWorkoutExercise({ client: getClient(), workoutId, exerciseId });
     }
@@ -828,11 +792,7 @@ describe('Репозиторий сессий', () => {
 
       const [bench] = await readExercises(sessionId);
 
-      expect(bench?.sets.map((set) => set.setNumber)).toEqual([
-        FIRST_SET_NUMBER,
-        SECOND_SET_NUMBER,
-        THIRD_SET_NUMBER,
-      ]);
+      expect(bench?.sets.map((set) => set.setNumber)).toEqual([FIRST_SET_NUMBER, SECOND_SET_NUMBER, THIRD_SET_NUMBER]);
     });
 
     it('[H2-I3] не включает упражнение плана без подходов', async () => {

@@ -1,0 +1,20 @@
+@if (pending(); as current) {
+  <div
+    appearance="info"
+    class="flex items-center justify-between gap-3"
+    role="status"
+    tuiNotification
+  >
+    <span class="sr-only">Переход к «{{ name() }}» через {{ totalSeconds() }} с</span>
+    <span aria-hidden="true">Переход к «{{ name() }}» через {{ current.secondsLeft }} с</span>
+    <button
+      appearance="flat"
+      size="s"
+      tuiButton
+      type="button"
+      (click)="cancelled.emit()"
+    >
+      Отменить
+    </button>
+  </div>
+}

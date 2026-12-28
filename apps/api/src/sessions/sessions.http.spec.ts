@@ -45,8 +45,7 @@ const PLANNED_SET = { weight: 60, reps: 8 };
 const EXTRA_SET = { weight: 50, reps: 6 };
 const EXTRA_SET_NUMBER = TARGET_SETS + 1;
 const OVER_LIMIT_SET_NUMBER = MAX_SET_NUMBER + 1;
-const EXTRA_SETS_TOTAL_VOLUME =
-  TARGET_SETS * PLANNED_SET.weight * PLANNED_SET.reps + EXTRA_SET.weight * EXTRA_SET.reps;
+const EXTRA_SETS_TOTAL_VOLUME = TARGET_SETS * PLANNED_SET.weight * PLANNED_SET.reps + EXTRA_SET.weight * EXTRA_SET.reps;
 const HISTORY_WORKOUT_NAME = 'Тренировка X';
 const OTHER_HISTORY_WORKOUT_NAME = 'Тренировка Y';
 const HISTORY_FIRST_SET = { weight: 60, reps: 8 };
@@ -54,8 +53,7 @@ const HISTORY_SECOND_SET = { weight: 50, reps: 10 };
 const HISTORY_SET_COUNT = 2;
 const HISTORY_EXERCISE_COUNT = 1;
 const HISTORY_TOTAL_VOLUME =
-  HISTORY_FIRST_SET.weight * HISTORY_FIRST_SET.reps +
-  HISTORY_SECOND_SET.weight * HISTORY_SECOND_SET.reps;
+  HISTORY_FIRST_SET.weight * HISTORY_FIRST_SET.reps + HISTORY_SECOND_SET.weight * HISTORY_SECOND_SET.reps;
 
 const SUMMARY_FIRST_EXERCISE_NAME = 'Жим';
 const SUMMARY_SECOND_EXERCISE_NAME = 'Присед';
@@ -77,16 +75,7 @@ describe('HTTP сессий тренировок', () => {
   const state: { app?: INestApplication; url?: string } = {};
 
   beforeAll(async () => {
-    for (const method of [
-      'active',
-      'list',
-      'start',
-      'get',
-      'summary',
-      'history',
-      'saveSet',
-      'finish',
-    ]) {
+    for (const method of ['active', 'list', 'start', 'get', 'summary', 'history', 'saveSet', 'finish']) {
       Reflect.deleteMetadata('design:paramtypes', SessionsController.prototype, method);
     }
     process.env['LOG_PRETTY'] = 'false';
@@ -153,13 +142,7 @@ describe('HTTP сессий тренировок', () => {
     expect(await request({ ...options, deviceId: null })).toMatchObject({ status: BAD_REQUEST });
   });
 
-  it.each([
-    { path: '' },
-    { path: '/active' },
-    { path: '/1' },
-    { path: '/1/summary' },
-    { path: '/1/history' },
-  ])(
+  it.each([{ path: '' }, { path: '/active' }, { path: '/1' }, { path: '/1/summary' }, { path: '/1/history' }])(
     'запрещает кэшировать устройствозависимый GET %j: различие только в X-Device-Id, кэш по URL отдаст чужое',
     async ({ path }) => {
       const response = await fetch(`${state.url}/api/sessions${path}`, {
@@ -333,12 +316,12 @@ describe('HTTP сессий тренировок', () => {
       expect(await request({ method: 'POST', body: { workoutId: invalid } })).toMatchObject({
         status: BAD_REQUEST,
       });
-      expect(
-        await request({ method: 'PUT', path: `/1/sets/${invalid}/1`, body: RESULT }),
-      ).toMatchObject({ status: BAD_REQUEST });
-      expect(
-        await request({ method: 'PUT', path: `/1/sets/1/${invalid}`, body: RESULT }),
-      ).toMatchObject({ status: BAD_REQUEST });
+      expect(await request({ method: 'PUT', path: `/1/sets/${invalid}/1`, body: RESULT })).toMatchObject({
+        status: BAD_REQUEST,
+      });
+      expect(await request({ method: 'PUT', path: `/1/sets/1/${invalid}`, body: RESULT })).toMatchObject({
+        status: BAD_REQUEST,
+      });
     },
   );
 
@@ -409,9 +392,7 @@ describe('HTTP сессий тренировок', () => {
             exerciseId,
             entries: [
               {
-                sets: [
-                  { workoutExerciseId, setNumber: 1, weight: 55, reps: 8, rpe: null, note: null },
-                ],
+                sets: [{ workoutExerciseId, setNumber: 1, weight: 55, reps: 8, rpe: null, note: null }],
               },
             ],
           },
@@ -419,12 +400,8 @@ describe('HTTP сессий тренировок', () => {
       },
     });
     const body = response.body as ApiResponse<SessionHistoryResponse>;
-    expect(body.data?.exercises[0]?.entries[0]?.finishedAt).toMatch(
-      /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}\.\d{3}Z$/,
-    );
-    expect(Number.isNaN(Date.parse(body.data?.exercises[0]?.entries[0]?.finishedAt ?? ''))).toBe(
-      false,
-    );
+    expect(body.data?.exercises[0]?.entries[0]?.finishedAt).toMatch(/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}\.\d{3}Z$/);
+    expect(Number.isNaN(Date.parse(body.data?.exercises[0]?.entries[0]?.finishedAt ?? ''))).toBe(false);
   });
 
   it('отвечает 400 на историю без заголовка устройства', async () => {
@@ -438,9 +415,7 @@ describe('HTTP сессий тренировок', () => {
   it('история чужой сессии — 200 {exercises:[]}', async () => {
     const { currentId } = await sessionWithHistory();
 
-    expect(
-      await request({ path: `/${currentId}/history`, deviceId: OTHER_DEVICE_ID }),
-    ).toMatchObject({
+    expect(await request({ path: `/${currentId}/history`, deviceId: OTHER_DEVICE_ID })).toMatchObject({
       status: OK,
       body: { success: true, data: { exercises: [] } },
     });
@@ -573,8 +548,7 @@ describe('HTTP сессий тренировок', () => {
       const response = await request({ path: `/${currentId}/history` });
 
       const history = (response.body as ApiResponse<SessionHistoryResponse>).data;
-      const sets = history?.exercises.find((item) => item.exerciseId === exerciseId)?.entries[0]
-        ?.sets;
+      const sets = history?.exercises.find((item) => item.exerciseId === exerciseId)?.entries[0]?.sets;
       expect(sets).toHaveLength(EXTRA_SET_NUMBER);
       expect(sets?.[EXTRA_SET_NUMBER - 1]).toMatchObject({
         setNumber: EXTRA_SET_NUMBER,
@@ -859,9 +833,7 @@ describe('HTTP сессий тренировок', () => {
     const response = await request({ path: `/${sessionId}/summary` });
 
     const summary = (response.body as ApiResponse<SessionSummary>).data;
-    expect(
-      summary?.exercises.map(({ exerciseId, supersetGroup }) => [exerciseId, supersetGroup]),
-    ).toEqual(
+    expect(summary?.exercises.map(({ exerciseId, supersetGroup }) => [exerciseId, supersetGroup])).toEqual(
       exerciseIds.map((exerciseId, index) => [exerciseId, index < 2 ? SUPERSET_GROUP : null]),
     );
   });
@@ -909,14 +881,12 @@ describe('HTTP сессий тренировок', () => {
 
     const statuses = [
       (await putSet({ sessionId, row: second, setNumber: 1, weight: SECOND_ROW_WEIGHT })).status,
-      (await putSet({ sessionId, row: first, setNumber: 2, weight: FIRST_ROW_SECOND_SET_WEIGHT }))
-        .status,
+      (await putSet({ sessionId, row: first, setNumber: 2, weight: FIRST_ROW_SECOND_SET_WEIGHT })).status,
       (await putSet({ sessionId, row: first, setNumber: 1, weight: FIRST_ROW_WEIGHT })).status,
     ];
 
     expect(statuses).toEqual([OK, OK, OK]);
-    const results = ((await request({ path: `/${sessionId}` })).body as ApiResponse<WorkoutSession>)
-      .data?.results;
+    const results = ((await request({ path: `/${sessionId}` })).body as ApiResponse<WorkoutSession>).data?.results;
     expect(results?.map((set) => [set.workoutExerciseId, set.setNumber, set.weight])).toEqual([
       [first, 1, FIRST_ROW_WEIGHT],
       [first, 2, FIRST_ROW_SECOND_SET_WEIGHT],
@@ -964,21 +934,18 @@ describe('HTTP сессий тренировок', () => {
     });
   });
 
-  it.each(['abc', '0'])(
-    '[E5] некорректный идентификатор строки плана «%s» отклоняется',
-    async (row) => {
-      const { workoutId } = await lateralWorkout();
-      const sessionId = await startSession(workoutId);
+  it.each(['abc', '0'])('[E5] некорректный идентификатор строки плана «%s» отклоняется', async (row) => {
+    const { workoutId } = await lateralWorkout();
+    const sessionId = await startSession(workoutId);
 
-      const response = await request({
-        method: 'PUT',
-        path: `/${sessionId}/sets/${row}/1`,
-        body: { weight: FIRST_ROW_WEIGHT, reps: LATERAL_REPS },
-      });
+    const response = await request({
+      method: 'PUT',
+      path: `/${sessionId}/sets/${row}/1`,
+      body: { weight: FIRST_ROW_WEIGHT, reps: LATERAL_REPS },
+    });
 
-      expect(response.status).toBe(BAD_REQUEST);
-    },
-  );
+    expect(response.status).toBe(BAD_REQUEST);
+  });
 
   async function finishedLateralSession() {
     const { workoutId, rows } = await lateralWorkout();
@@ -994,9 +961,7 @@ describe('HTTP сессий тренировок', () => {
   it('[E6] сводка отдаёт две карточки одного упражнения', async () => {
     const { sessionId, rows } = await finishedLateralSession();
 
-    const summary = (
-      (await request({ path: `/${sessionId}/summary` })).body as ApiResponse<SessionSummary>
-    ).data;
+    const summary = ((await request({ path: `/${sessionId}/summary` })).body as ApiResponse<SessionSummary>).data;
 
     expect(summary?.exercises.map((item) => item.workoutExerciseId)).toEqual(rows);
   });
@@ -1004,9 +969,7 @@ describe('HTTP сессий тренировок', () => {
   it('[E7] счётчик упражнений сводки считается по вхождениям', async () => {
     const { sessionId } = await finishedLateralSession();
 
-    const summary = (
-      (await request({ path: `/${sessionId}/summary` })).body as ApiResponse<SessionSummary>
-    ).data;
+    const summary = ((await request({ path: `/${sessionId}/summary` })).body as ApiResponse<SessionSummary>).data;
 
     expect(summary?.exerciseCount).toBe(2);
   });
@@ -1014,9 +977,7 @@ describe('HTTP сессий тренировок', () => {
   it('[E14] тоннаж сводки суммирует подходы обоих вхождений', async () => {
     const { sessionId } = await finishedLateralSession();
 
-    const summary = (
-      (await request({ path: `/${sessionId}/summary` })).body as ApiResponse<SessionSummary>
-    ).data;
+    const summary = ((await request({ path: `/${sessionId}/summary` })).body as ApiResponse<SessionSummary>).data;
 
     expect(summary?.totalVolume).toBe((FIRST_ROW_WEIGHT + SECOND_ROW_WEIGHT) * LATERAL_REPS);
   });
@@ -1025,9 +986,8 @@ describe('HTTP сессий тренировок', () => {
     const { workoutId, rows } = await finishedLateralSession();
     const currentId = await startSession(workoutId);
 
-    const history = (
-      (await request({ path: `/${currentId}/history` })).body as ApiResponse<SessionHistoryResponse>
-    ).data;
+    const history = ((await request({ path: `/${currentId}/history` })).body as ApiResponse<SessionHistoryResponse>)
+      .data;
 
     expect(history?.exercises).toHaveLength(1);
     expect(rows).toHaveLength(2);

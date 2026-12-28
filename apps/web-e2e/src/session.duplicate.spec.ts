@@ -41,9 +41,7 @@ test.describe('повтор упражнения на экране тренир�
     await expect(page.getByRole('img', { name: `Выполнено 0 из ${SETS} подходов` })).toBeVisible();
   });
 
-  test('[E10] выбранный для правки подход не переходит на соседнее вхождение @touch', async ({
-    page,
-  }) => {
+  test('[E10] выбранный для правки подход не переходит на соседнее вхождение @touch', async ({ page }) => {
     await startSessionServer(page, {
       session: makeSession({
         exerciseCount: 2,
@@ -63,9 +61,7 @@ test.describe('повтор упражнения на экране тренир�
     await expect(page.getByRole('button', { name: 'Сохранить изменения' })).toHaveCount(0);
   });
 
-  test('[E53] после ухода с упражнения и возврата правка не восстанавливается @touch', async ({
-    page,
-  }) => {
+  test('[E53] после ухода с упражнения и возврата правка не восстанавливается @touch', async ({ page }) => {
     await startSessionServer(page, {
       session: makeSession({ results: setsOf({ index: 0, setNumbers: [1] }) }),
     });

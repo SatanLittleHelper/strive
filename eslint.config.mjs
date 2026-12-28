@@ -1,6 +1,6 @@
 // ai-dev-kit:imports:start
 import { fileURLToPath as kitFileURLToPath } from 'node:url';
-import { typescript as kitTypescript } from './.claude/ai-dev-kit/configs/lint/typescript.mjs';
+import { typescript as kitTypescript } from './.shared-rules/configs/lint/typescript.mjs';
 
 const kitRoot = kitFileURLToPath(new URL('./', import.meta.url));
 // ai-dev-kit:imports:end

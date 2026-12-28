@@ -21,8 +21,5 @@ test('вторичный текст в истории использует пр�
 test('подсказка на главной приглушена и не использует акцент', async ({ page }) => {
   await page.goto('/');
 
-  await expect(page.getByText('Выберите план и начинайте')).toHaveCSS(
-    'color',
-    'rgb(154, 163, 178)',
-  );
+  await expect(page.getByText('Выберите план и начинайте')).toHaveCSS('color', 'rgb(154, 163, 178)');
 });

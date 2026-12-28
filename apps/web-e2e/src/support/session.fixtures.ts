@@ -1,10 +1,6 @@
 import { expect, type Locator, type Page } from '@playwright/test';
-import type {
-  SessionHistoryResponse,
-  SetResult,
-  WorkoutExercise,
-  WorkoutSession,
-} from '@strive/api-interfaces';
+import type { SessionHistoryResponse, SetResult, WorkoutExercise, WorkoutSession } from '@strive/api-interfaces';
+import type { SessionOptions } from './session.types';
 
 export const ok = (data: unknown) => ({ success: true, message: null, data, details: null });
 export const errorBody = { success: false, message: 'Ошибка', data: null, details: null };
@@ -17,16 +13,6 @@ const REPS = 6;
 export const PLAN_WEIGHT = 60;
 
 const EXERCISE_NAMES = ['Приседания со штангой', 'Жим лёжа', 'Тяга штанги в наклоне'];
-
-export interface SessionOptions {
-  exerciseCount?: number;
-  exerciseIds?: number[];
-  sets?: number;
-  supersetGroups?: Array<number | null>;
-  weight?: number | null;
-  reps?: number;
-  results?: SetResult[];
-}
 
 export function exerciseId(index: number): number {
   return index + 1;
@@ -54,10 +40,7 @@ export function makeSession({
   sets = SETS_PER_EXERCISE,
   supersetGroups = [],
 }: SessionOptions = {}): WorkoutSession {
-  const ids = Array.from(
-    { length: exerciseCount },
-    (_, index) => exerciseIds[index] ?? exerciseId(index),
-  );
+  const ids = Array.from({ length: exerciseCount }, (_, index) => exerciseIds[index] ?? exerciseId(index));
   const exercises: WorkoutExercise[] = ids.map((currentExerciseId, index) => ({
     id: rowId(index),
     exercise: {
@@ -110,9 +93,7 @@ export function setsOf({
   setNumbers: number[];
   overrides?: Partial<SetResult>;
 }): SetResult[] {
-  return setNumbers.map((setNumber) =>
-    savedSet({ workoutExerciseId: rowId(index), setNumber, ...overrides }),
-  );
+  return setNumbers.map((setNumber) => savedSet({ workoutExerciseId: rowId(index), setNumber, ...overrides }));
 }
 
 export function historyOf(
@@ -123,14 +104,12 @@ export function historyOf(
 }
 
 export async function selectRpe(form: Locator, value: string) {
-  await form
-    .getByRole('radiogroup', { name: 'RPE от 1 до 5' })
-    .locator('label', { hasText: value })
-    .click();
+  await form.getByRole('radiogroup', { name: 'RPE от 1 до 5' }).locator('label', { hasText: value }).click();
 }
 
 export async function openNote(form: Locator) {
   const toggle = form.getByRole('button', { name: '+ Заметка' });
+  await expect(toggle.or(form.getByLabel('Заметка', { exact: true }))).toBeVisible();
   if (await toggle.isVisible()) await toggle.click();
 }
 
@@ -143,10 +122,8 @@ export async function fillSetForm(
     .getByRole('group', { name: 'План и ввод подхода' })
     .getByRole('form', { name: `Подход ${setNumber}` });
   await expect(form).toBeVisible();
-  if (values.weight !== undefined)
-    await form.getByLabel('Рабочий вес, кг', { exact: true }).fill(values.weight);
-  if (values.reps !== undefined)
-    await form.getByLabel('Повторы', { exact: true }).fill(values.reps);
+  if (values.weight !== undefined) await form.getByLabel('Рабочий вес, кг', { exact: true }).fill(values.weight);
+  if (values.reps !== undefined) await form.getByLabel('Повторы', { exact: true }).fill(values.reps);
   if (values.rpe !== undefined) await selectRpe(form, values.rpe);
   if (values.note !== undefined) {
     await openNote(form);

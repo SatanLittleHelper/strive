@@ -22,11 +22,14 @@ function isTerminal(result: PollResult): boolean {
 }
 
 function reduceState(state: SharedState, result: PollResult): SharedState {
-  if (result.type === 'session')
-    return { session: result.session, status: 'ready', offline: false };
-  if (result.type === 'invalid') return { ...state, status: 'invalid', offline: false };
-
-  return { ...state, offline: true };
+  switch (result.type) {
+    case 'session':
+      return { session: result.session, status: 'ready', offline: false };
+    case 'invalid':
+      return { ...state, status: 'invalid', offline: false };
+    case 'offline':
+      return { ...state, offline: true };
+  }
 }
 
 @Service()
@@ -58,9 +61,7 @@ export class SharedSessionService {
   private poll(token: string): Observable<PollResult> {
     return this.http.get<SharedSessionResponse>(`${SHARED_URL}/${encodeURIComponent(token)}`).pipe(
       map((response): PollResult => ({ type: 'session', session: response })),
-      catchError((error: unknown) =>
-        of<PollResult>(isInvalidLink(error) ? { type: 'invalid' } : { type: 'offline' }),
-      ),
+      catchError((error: unknown) => of<PollResult>(isInvalidLink(error) ? { type: 'invalid' } : { type: 'offline' })),
     );
   }
 }

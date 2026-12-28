@@ -15,9 +15,7 @@ const pastSets = RPES.map((rpe, index) =>
     reps: 6 + index,
   }),
 );
-const history = historyOf(1, [
-  { sessionId: 3, finishedAt: '2026-10-20T10:00:00.000Z', sets: pastSets },
-]);
+const history = historyOf(1, [{ sessionId: 3, finishedAt: '2026-10-20T10:00:00.000Z', sets: pastSets }]);
 
 test.describe('строки истории', () => {
   test.use({ viewport: MOBILE_VIEWPORT, timezoneId: 'UTC' });

@@ -16,23 +16,12 @@ import { SET_RESULT_LIMITS, type SetResult } from '@strive/api-interfaces';
 import { tuiValidationErrorsProvider, TuiError, TuiLink, TuiNotification } from '@taiga-ui/core';
 import { TuiInputNumber, TuiSegmented, TuiTextarea } from '@taiga-ui/kit';
 import { finalize } from 'rxjs';
-import {
-  isSameFormValues,
-  SessionsService,
-  toFormValues,
-  toSaveSetRequest,
-  type SetFormValues,
-} from '..';
+import { isSameFormValues, SessionsService, toFormValues, toSaveSetRequest, type SetFormValues } from '..';
 import type { FillRequest } from '../session-form.types';
 import type { ActiveEditorSet, SavedSetEvent } from '../session-view.types';
 import { RPE_VALUES } from '../sessions.helpers';
 import { WEIGHT_MIN } from '../sessions.constants';
-import {
-  NOTE_VALIDATORS,
-  REPS_VALIDATORS,
-  RPE_VALIDATORS,
-  WEIGHT_VALIDATORS,
-} from '../set-form.validators';
+import { NOTE_VALIDATORS, REPS_VALIDATORS, RPE_VALIDATORS, WEIGHT_VALIDATORS } from '../set-form.validators';
 import { SET_FORM_ID } from './set-editor.constants';
 
 const SET_ERRORS_PROVIDER = tuiValidationErrorsProvider({
@@ -41,21 +30,12 @@ const SET_ERRORS_PROVIDER = tuiValidationErrorsProvider({
   max: ({ max }: { max: number }) => `Не больше ${max}`,
   integer: 'Только целое число',
   maxDecimalPlaces: ({ places }: { places: number }) => `Не более ${places} знаков после запятой`,
-  maxlength: ({ requiredLength }: { requiredLength: number }) =>
-    `Не больше ${requiredLength} символов`,
+  maxlength: ({ requiredLength }: { requiredLength: number }) => `Не больше ${requiredLength} символов`,
 });
 
 @Component({
   selector: 'app-set-editor',
-  imports: [
-    ReactiveFormsModule,
-    TuiError,
-    TuiInputNumber,
-    TuiLink,
-    TuiNotification,
-    TuiSegmented,
-    TuiTextarea,
-  ],
+  imports: [ReactiveFormsModule, TuiError, TuiInputNumber, TuiLink, TuiNotification, TuiSegmented, TuiTextarea],
   templateUrl: './set-editor.component.html',
   providers: [SET_ERRORS_PROVIDER],
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -104,9 +84,7 @@ export class SetEditorComponent {
     const base = saved ? toFormValues(saved) : this.defaults();
     const fill = this.fillRequest();
 
-    return fill && fill.setNumber === this.setNumber()
-      ? { ...base, ...fill.values, note: base.note }
-      : base;
+    return fill && fill.setNumber === this.setNumber() ? { ...base, ...fill.values, note: base.note } : base;
   });
 
   constructor() {

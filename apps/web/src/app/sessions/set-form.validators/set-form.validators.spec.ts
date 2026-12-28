@@ -1,20 +1,14 @@
 import { FormControl, type ValidatorFn } from '@angular/forms';
 import { SET_RESULT_LIMITS } from '@strive/api-interfaces';
 import { describe, expect, it } from 'vitest';
-import {
-  NOTE_VALIDATORS,
-  REPS_VALIDATORS,
-  RPE_VALIDATORS,
-  WEIGHT_VALIDATORS,
-} from './set-form.validators';
+import { NOTE_VALIDATORS, REPS_VALIDATORS, RPE_VALIDATORS, WEIGHT_VALIDATORS } from './set-form.validators';
 
 const { weightMax, repsMin, repsMax, rpeMin, rpeMax, noteMaxLength } = SET_RESULT_LIMITS;
 const FRACTIONAL = 1.5;
 const WEIGHT_THREE_DECIMALS = 60.125;
 const WEIGHT_TWO_DECIMALS = 60.25;
 
-const errorsOf = <T>(value: T, validators: ValidatorFn[]) =>
-  new FormControl<T>(value, validators).errors;
+const errorsOf = <T>(value: T, validators: ValidatorFn[]) => new FormControl<T>(value, validators).errors;
 
 describe('Валидаторы полей подхода', () => {
   describe('вес', () => {
@@ -34,12 +28,9 @@ describe('Валидаторы полей подхода', () => {
       expect(errorsOf(value, WEIGHT_VALIDATORS)).toHaveProperty(error);
     });
 
-    it.each([0, WEIGHT_TWO_DECIMALS, weightMax])(
-      '[rf-U5] допустимый вес %s принимается',
-      (weight) => {
-        expect(errorsOf(weight, WEIGHT_VALIDATORS)).toBeNull();
-      },
-    );
+    it.each([0, WEIGHT_TWO_DECIMALS, weightMax])('[rf-U5] допустимый вес %s принимается', (weight) => {
+      expect(errorsOf(weight, WEIGHT_VALIDATORS)).toBeNull();
+    });
   });
 
   describe('повторы', () => {

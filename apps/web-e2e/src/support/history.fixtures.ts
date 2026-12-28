@@ -1,6 +1,7 @@
 import type { Page, Route } from '@playwright/test';
 import type { SessionSummary, SetResult, WorkoutSession } from '@strive/api-interfaces';
 import { errorBody, makeSession, ok, savedSet } from './session.fixtures';
+import type { FinishedSessionOptions } from './history.types';
 
 const FINISHED_AT = '2026-10-15T12:00:00.000Z';
 export const SUMMARY_ID = 7;
@@ -10,17 +11,7 @@ const SUMMARY_VOLUME = 7450;
 const SQUAT_EXERCISE_ID = 1;
 const RESPONSE_DELAY_MS = 500;
 
-interface FinishedSessionOptions {
-  id: number;
-  name: string;
-  results?: SetResult[];
-}
-
-export function makeFinishedSession({
-  id,
-  name,
-  results = [],
-}: FinishedSessionOptions): WorkoutSession {
+export function makeFinishedSession({ id, name, results = [] }: FinishedSessionOptions): WorkoutSession {
   const session = makeSession({ results });
 
   return { ...session, id, workout: { ...session.workout, name }, finishedAt: FINISHED_AT };
@@ -56,9 +47,7 @@ export function makeSummary(overrides: Partial<SessionSummary> = {}): SessionSum
         exerciseId: SQUAT_EXERCISE_ID,
         name: 'Приседания со штангой',
         supersetGroup: null,
-        sets: [
-          historySet({ workoutExerciseId: SQUAT_EXERCISE_ID, setNumber: 1, weight: 100, reps: 5 }),
-        ],
+        sets: [historySet({ workoutExerciseId: SQUAT_EXERCISE_ID, setNumber: 1, weight: 100, reps: 5 })],
       },
     ],
     ...overrides,

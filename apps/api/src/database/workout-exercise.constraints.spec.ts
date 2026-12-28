@@ -1,10 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import {
-  insertExercise,
-  insertWorkout,
-  insertWorkoutExercise,
-  useDatabaseClient,
-} from '../test-support/index.js';
+import { insertExercise, insertWorkout, insertWorkoutExercise, useDatabaseClient } from '../test-support/index.js';
 
 const UNIQUE_VIOLATION = '23505';
 const CHECK_VIOLATION = '23514';
@@ -42,9 +37,9 @@ describe('Ограничения таблицы workout_exercise', () => {
   it('не допускает нулевое число подходов', async () => {
     const parents = await createParents();
 
-    await expect(
-      insertWorkoutExercise({ client: getClient(), ...parents, targetSets: 0 }),
-    ).rejects.toMatchObject({ code: CHECK_VIOLATION });
+    await expect(insertWorkoutExercise({ client: getClient(), ...parents, targetSets: 0 })).rejects.toMatchObject({
+      code: CHECK_VIOLATION,
+    });
   });
 
   it('[I1] допускает два вхождения одного упражнения в тренировке', async () => {
@@ -105,9 +100,7 @@ describe('Ограничения таблицы workout_exercise', () => {
   it('допускает план без целевого веса', async () => {
     const parents = await createParents();
 
-    await expect(
-      insertWorkoutExercise({ client: getClient(), ...parents, targetWeight: null }),
-    ).resolves.toBeDefined();
+    await expect(insertWorkoutExercise({ client: getClient(), ...parents, targetWeight: null })).resolves.toBeDefined();
   });
 
   it('допускает нулевой целевой вес', async () => {

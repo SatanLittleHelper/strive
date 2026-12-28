@@ -1,9 +1,4 @@
-import {
-  DEFAULT_RPE,
-  type SaveSetResultRequest,
-  type SetResult,
-  type WorkoutSession,
-} from '@strive/api-interfaces';
+import { DEFAULT_RPE, type SaveSetResultRequest, type SetResult, type WorkoutSession } from '@strive/api-interfaces';
 import type {
   ActiveSetParams,
   SetDefaultsParams,
@@ -11,19 +6,9 @@ import type {
   SwipeStepParams,
   ValidSetFormValues,
 } from '../session-form.types';
-import {
-  countExerciseSets,
-  getSavedSetNumbers,
-  getSupersetIndexes,
-  isExerciseDone,
-} from '../session-progress.helpers';
+import { countExerciseSets, getSavedSetNumbers, getSupersetIndexes, isExerciseDone } from '../session-progress.helpers';
 
-export function toSaveSetRequest({
-  weight,
-  reps,
-  rpe,
-  note,
-}: ValidSetFormValues): SaveSetResultRequest {
+export function toSaveSetRequest({ weight, reps, rpe, note }: ValidSetFormValues): SaveSetResultRequest {
   return { weight, reps, rpe, note: note.trim() || null };
 }
 
@@ -58,12 +43,7 @@ export function isSameFormValues(first: SetFormValues, second: SetFormValues): b
   );
 }
 
-export function getSetDefaults({
-  exercise,
-  setNumber,
-  results,
-  history,
-}: SetDefaultsParams): SetFormValues {
+export function getSetDefaults({ exercise, setNumber, results, history }: SetDefaultsParams): SetFormValues {
   const previous = results
     .filter((result) => result.workoutExerciseId === exercise.id && result.setNumber < setNumber)
     .reduce<SetResult | undefined>(
@@ -82,9 +62,7 @@ export function getSetDefaults({
 
 export function getFirstUnfinishedExerciseIndex(session: WorkoutSession): number {
   const { exercises } = session.workout;
-  const index = exercises.findIndex(
-    (exercise) => !isExerciseDone({ exercise, results: session.results }),
-  );
+  const index = exercises.findIndex((exercise) => !isExerciseDone({ exercise, results: session.results }));
   if (index === -1) return Math.max(exercises.length - 1, 0);
 
   const unfinishedMembers = getSupersetIndexes({ exercises, index }).filter((position) => {
@@ -110,15 +88,17 @@ export function getActiveSetNumber({ exercise, results }: ActiveSetParams): numb
   const saved = getSavedSetNumbers({ exercise, results });
 
   return (
-    Array.from({ length: exercise.sets }, (_, index) => index + 1).find(
-      (setNumber) => !saved.has(setNumber),
-    ) ?? null
+    Array.from({ length: exercise.sets }, (_, index) => index + 1).find((setNumber) => !saved.has(setNumber)) ?? null
   );
 }
 
 export function getSwipeStep({ index, count, direction }: SwipeStepParams): number {
-  if (direction === 'left') return Math.min(index + 1, Math.max(count - 1, 0));
-  if (direction === 'right') return Math.max(index - 1, 0);
-
-  return index;
+  switch (direction) {
+    case 'left':
+      return Math.min(index + 1, Math.max(count - 1, 0));
+    case 'right':
+      return Math.max(index - 1, 0);
+    default:
+      return index;
+  }
 }

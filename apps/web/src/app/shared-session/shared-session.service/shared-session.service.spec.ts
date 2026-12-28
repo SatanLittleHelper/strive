@@ -40,9 +40,7 @@ describe('Сервис общей ссылки', () => {
   const http = () => TestBed.inject(HttpTestingController);
 
   function startWatch() {
-    const watch = TestBed.runInInjectionContext(() =>
-      TestBed.inject(SharedSessionService).watch(() => TOKEN),
-    );
+    const watch = TestBed.runInInjectionContext(() => TestBed.inject(SharedSessionService).watch(() => TOKEN));
     TestBed.tick();
 
     return watch;

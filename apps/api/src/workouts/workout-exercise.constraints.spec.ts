@@ -1,10 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import {
-  insertExercise,
-  insertWorkout,
-  insertWorkoutExercise,
-  useDatabaseClient,
-} from '../test-support/index.js';
+import { insertExercise, insertWorkout, insertWorkoutExercise, useDatabaseClient } from '../test-support/index.js';
 
 const CHECK_VIOLATION = '23514';
 const VALID_GROUP = 1;
@@ -36,9 +31,7 @@ describe('Ограничение superset_group', () => {
     const { client, workoutId, exerciseId } = await setup();
     const otherExerciseId = await insertExercise(client);
 
-    await expect(
-      insertWorkoutExercise({ client, workoutId, exerciseId, supersetGroup: null }),
-    ).resolves.toBeDefined();
+    await expect(insertWorkoutExercise({ client, workoutId, exerciseId, supersetGroup: null })).resolves.toBeDefined();
     await expect(
       insertWorkoutExercise({
         client,

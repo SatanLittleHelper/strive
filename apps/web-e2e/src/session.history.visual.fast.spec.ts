@@ -28,15 +28,12 @@ test.describe('история против макета', () => {
           completedAt: `2026-11-02T${index === 0 ? '18:37' : '18:42'}:00.000Z`,
         })),
       }),
-      history: historyOf(1, [
-        { sessionId: 3, finishedAt: '2026-10-20T10:00:00.000Z', sets: pastSets },
-      ]),
+      history: historyOf(1, [{ sessionId: 3, finishedAt: '2026-10-20T10:00:00.000Z', sets: pastSets }]),
     });
     await page.goto('/workouts/session');
 
-    await expect(page.getByRole('region', { name: 'История упражнения' })).toHaveScreenshot(
-      'history-rpe.png',
-      { stylePath: VISUAL_STYLES },
-    );
+    await expect(page.getByRole('region', { name: 'История упражнения' })).toHaveScreenshot('history-rpe.png', {
+      stylePath: VISUAL_STYLES,
+    });
   });
 });

@@ -23,9 +23,7 @@ test.describe('вёрстка экрана тренировки', () => {
     await expect(position({ page, current: 1, total: 3 })).toHaveClass(/sr-only/);
     await expect(heading.locator('span')).toHaveCSS('-webkit-line-clamp', '2');
     expect(
-      await page.evaluate(
-        () => document.documentElement.scrollWidth <= document.documentElement.clientWidth,
-      ),
+      await page.evaluate(() => document.documentElement.scrollWidth <= document.documentElement.clientWidth),
     ).toBe(true);
   });
 

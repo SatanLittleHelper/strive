@@ -24,13 +24,7 @@ export {
   isSessionDone,
   shouldAdvanceAfterSave,
 } from './session-progress.helpers';
-export type {
-  ActiveEditorSet,
-  EditorSet,
-  PrimaryAction,
-  PendingAdvance,
-  SavedSetEvent,
-} from './session-view.types';
+export type { ActiveEditorSet, EditorSet, PrimaryAction, PendingAdvance, SavedSetEvent } from './session-view.types';
 
 export { getEditorSet } from './editor-set.helpers';
 export { getPrimaryAction } from './primary-action.helpers';

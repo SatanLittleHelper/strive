@@ -1,38 +1,28 @@
 import { HttpErrorResponse } from '@angular/common/http';
-import {
-  ChangeDetectionStrategy,
-  Component,
-  computed,
-  DestroyRef,
-  inject,
-  input,
-  signal,
-} from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, DestroyRef, inject, input, signal } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { Router, RouterLink } from '@angular/router';
-import { TuiButton, TuiCell, TuiLink, TuiNotification, TuiTitle } from '@taiga-ui/core';
-import { TuiSkeleton } from '@taiga-ui/kit';
-import { TuiCardLarge, TuiHeader } from '@taiga-ui/layout';
+import { TuiButton, TuiLink, TuiNotification, TuiTitle } from '@taiga-ui/core';
+import { TuiHeader } from '@taiga-ui/layout';
 import { finalize } from 'rxjs';
 import { SESSION_CONFLICT_STATUS, SessionsService } from '../../sessions';
 import { ResourceStateComponent, resourceValue } from '../../shared/resource-state';
-import { formatPlan } from '../format-plan';
 import { groupSupersets } from '../superset-groups';
-import { SKELETON_ROWS } from '../workouts.constants';
+import { WorkoutPlanComponent } from '../workout-plan';
 import { WorkoutsService } from '../workouts.service';
+import { ListSkeletonComponent } from '../../shared/list-skeleton';
 
 @Component({
   selector: 'app-workout-details',
   imports: [
+    ListSkeletonComponent,
     ResourceStateComponent,
+    WorkoutPlanComponent,
     RouterLink,
     TuiButton,
-    TuiCardLarge,
-    TuiCell,
     TuiHeader,
     TuiLink,
     TuiNotification,
-    TuiSkeleton,
     TuiTitle,
   ],
   templateUrl: './workout-details.component.html',
@@ -51,8 +41,6 @@ export class WorkoutDetailsComponent {
 
   // отсутствие тренировки — 200 data:null → пустая ветка; 400 (невалидный id) — ошибка с повтором
   protected readonly workout = inject(WorkoutsService).getDetails(this.id);
-  protected readonly skeletonRows = SKELETON_ROWS;
-  protected readonly formatPlan = formatPlan;
   private readonly workoutValue = computed(() => resourceValue(this.workout));
   protected readonly rows = computed(() => groupSupersets(this.workoutValue()?.exercises ?? []));
 

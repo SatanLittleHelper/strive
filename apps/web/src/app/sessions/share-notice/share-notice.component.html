@@ -1,0 +1,9 @@
+@if (view(); as current) {
+  <div
+    tuiNotification
+    [appearance]="current.appearance"
+    [attr.role]="current.role"
+  >
+    {{ current.text }}
+  </div>
+}

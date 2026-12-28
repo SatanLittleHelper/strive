@@ -15,7 +15,5 @@ import { formatExerciseCount } from '../../workouts';
 })
 export class NextWorkoutComponent {
   readonly workout = input.required<HomeWorkout>();
-  protected readonly exerciseCount = computed(() =>
-    formatExerciseCount(this.workout().exerciseCount),
-  );
+  protected readonly exerciseCount = computed(() => formatExerciseCount(this.workout().exerciseCount));
 }

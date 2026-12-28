@@ -46,9 +46,7 @@ test.describe('каталог с мокнутым API', () => {
 
   test('страница тренировки визуально объединяет упражнения суперсета', async ({ page }) => {
     const exercises = DETAILS.exercises.map((item) => ({ ...item, supersetGroup: 1 }));
-    await page.route('**/api/workouts/1', (route) =>
-      route.fulfill({ json: ok({ ...DETAILS, exercises }) }),
-    );
+    await page.route('**/api/workouts/1', (route) => route.fulfill({ json: ok({ ...DETAILS, exercises }) }));
     await page.goto('/workouts/1');
 
     const group = page.getByRole('list', { name: 'Суперсет' });
@@ -66,9 +64,7 @@ test.describe('каталог с мокнутым API', () => {
     await expect(page.getByRole('link', { name: /Тренировка B/ })).toContainText('1 упражнение');
   });
 
-  test('при загрузке каталога виден статус «Загрузка тренировок» со скелетонами', async ({
-    page,
-  }) => {
+  test('при загрузке каталога виден статус «Загрузка тренировок» со скелетонами', async ({ page }) => {
     await page.route('**/api/workouts', (route) => fulfillAfterDelay(route, SUMMARIES));
     await page.goto('/workouts');
 
@@ -118,9 +114,7 @@ test.describe('каталог с мокнутым API', () => {
     const start = page.getByRole('button', { name: 'Начать' });
     await expect(start).toBeEnabled();
     const startBox = await start.boundingBox();
-    const navigationBox = await page
-      .getByRole('navigation', { name: 'Основная навигация' })
-      .boundingBox();
+    const navigationBox = await page.getByRole('navigation', { name: 'Основная навигация' }).boundingBox();
     expect((startBox?.y ?? 0) + (startBox?.height ?? 0)).toBeLessThanOrEqual(navigationBox?.y ?? 0);
   });
 

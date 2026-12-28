@@ -30,14 +30,8 @@ test('активная вкладка помечается aria-current', async 
   await page.goto('/workouts');
   const navigation = mainNavigation(page);
 
-  await expect(navigation.getByRole('link', { name: 'Тренировки' })).toHaveAttribute(
-    'aria-current',
-    'page',
-  );
-  await expect(navigation.getByRole('link', { name: 'Главная' })).not.toHaveAttribute(
-    'aria-current',
-    'page',
-  );
+  await expect(navigation.getByRole('link', { name: 'Тренировки' })).toHaveAttribute('aria-current', 'page');
+  await expect(navigation.getByRole('link', { name: 'Главная' })).not.toHaveAttribute('aria-current', 'page');
 });
 
 test('на телефоне навигация закреплена внизу экрана', async ({ page }) => {
@@ -79,9 +73,7 @@ test('на телефоне подписи вкладок отцентрован
     expect(tab.width).toBeCloseTo(tabs[0]?.width ?? 0, 0);
   }
   expect(tabs[0]?.textLeft).toBeGreaterThanOrEqual(MIN_EDGE_GAP);
-  expect(MOBILE_VIEWPORT.width - (tabs.at(-1)?.textRight ?? 0)).toBeGreaterThanOrEqual(
-    MIN_EDGE_GAP,
-  );
+  expect(MOBILE_VIEWPORT.width - (tabs.at(-1)?.textRight ?? 0)).toBeGreaterThanOrEqual(MIN_EDGE_GAP);
 });
 
 test('на десктопе навигация расположена сверху над контентом', async ({ page }) => {
@@ -117,9 +109,7 @@ for (const [viewportName, viewport] of [
   });
 }
 
-test('нижний отступ контента на телефоне не меньше высоты фиксированной навигации', async ({
-  page,
-}) => {
+test('нижний отступ контента на телефоне не меньше высоты фиксированной навигации', async ({ page }) => {
   await page.setViewportSize(MOBILE_VIEWPORT);
   await page.goto('/');
 
@@ -127,9 +117,7 @@ test('нижний отступ контента на телефоне не ме
   const contentPaddingBottom = await page
     .getByRole('main')
     .evaluate((element) =>
-      Number.parseFloat(
-        element.ownerDocument.defaultView?.getComputedStyle(element).paddingBottom ?? '0',
-      ),
+      Number.parseFloat(element.ownerDocument.defaultView?.getComputedStyle(element).paddingBottom ?? '0'),
     );
 
   expect(navigation).not.toBeNull();

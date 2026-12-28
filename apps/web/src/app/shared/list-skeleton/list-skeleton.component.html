@@ -1,0 +1,26 @@
+@for (row of rows; track row) {
+  @if (variant() === 'card') {
+    <div
+      aria-hidden="true"
+      appearance="neutral"
+      tuiCardLarge
+      [tuiSkeleton]="true"
+    >
+      <header tuiHeader>
+        <h2 tuiTitle>
+          Тренировка
+          <!-- TODO: текст-заглушка задаёт только ширину полосы, заменить при переделке скелетонов -->
+          <span tuiSubtitle>Описание тренировки</span>
+        </h2>
+      </header>
+    </div>
+  } @else {
+    <div
+      aria-hidden="true"
+      tuiCell="l"
+      [tuiSkeleton]="true"
+    >
+      <span tuiTitle>Название упражнения</span>
+    </div>
+  }
+}

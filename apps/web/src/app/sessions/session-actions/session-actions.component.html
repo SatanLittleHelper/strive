@@ -1,0 +1,48 @@
+<div
+  data-testid="session-actions"
+  class="sticky bottom-[calc(var(--spacing-nav)+0.75rem)] grid gap-2 bg-bg py-2 md:static"
+>
+  @if (action() === 'save') {
+    <button
+      size="l"
+      tuiButton
+      type="submit"
+      [attr.form]="formId()"
+      [disabled]="busy()"
+    >
+      {{ label() }}
+    </button>
+  } @else {
+    <button
+      size="l"
+      tuiButton
+      type="button"
+      [disabled]="busy()"
+      (click)="primary.emit()"
+    >
+      {{ label() }}
+    </button>
+  }
+  <div class="grid grid-cols-2 gap-2">
+    <button
+      appearance="secondary"
+      size="m"
+      tuiButton
+      type="button"
+      [disabled]="isFirst() || busy()"
+      (click)="previous.emit()"
+    >
+      Назад
+    </button>
+    <button
+      appearance="secondary"
+      size="m"
+      tuiButton
+      type="button"
+      [disabled]="isLast() || busy()"
+      (click)="next.emit()"
+    >
+      Далее
+    </button>
+  </div>
+</div>

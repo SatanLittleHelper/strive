@@ -77,9 +77,7 @@ describe('Сервис сессий', () => {
     TestBed.inject(HttpTestingController).expectOne('/api/sessions/active').flush(SESSION);
     await vi.waitFor(() => {
       TestBed.tick();
-      TestBed.inject(HttpTestingController)
-        .expectOne(`/api/sessions/${SESSION_ID}/history`)
-        .flush({ exercises: [] });
+      TestBed.inject(HttpTestingController).expectOne(`/api/sessions/${SESSION_ID}/history`).flush({ exercises: [] });
     });
     await TestBed.inject(ApplicationRef).whenStable();
     expect(sessions.active.value()).toEqual(SESSION);
@@ -120,9 +118,7 @@ describe('Сервис сессий', () => {
     const sessions = await service();
     sessions.active.set(SESSION);
     sessions.finish(SESSION_ID).subscribe();
-    const request = TestBed.inject(HttpTestingController).expectOne(
-      `/api/sessions/${SESSION_ID}/finish`,
-    );
+    const request = TestBed.inject(HttpTestingController).expectOne(`/api/sessions/${SESSION_ID}/finish`);
     expect(request.request.method).toBe('POST');
     expect(request.request.body).toEqual({});
     request.flush({ ...SESSION, finishedAt: SESSION.startedAt });
@@ -153,9 +149,7 @@ describe('Сервис сессий', () => {
     sessions.active.set(SESSION);
 
     sessions.share(SESSION_ID).subscribe();
-    const request = TestBed.inject(HttpTestingController).expectOne(
-      `/api/sessions/${SESSION_ID}/share`,
-    );
+    const request = TestBed.inject(HttpTestingController).expectOne(`/api/sessions/${SESSION_ID}/share`);
     expect(request.request.method).toBe('POST');
     request.flush(SHARE);
 
@@ -167,9 +161,7 @@ describe('Сервис сессий', () => {
     sessions.active.set({ ...SESSION, share: SHARE });
 
     sessions.revokeShare(SESSION_ID).subscribe();
-    const request = TestBed.inject(HttpTestingController).expectOne(
-      `/api/sessions/${SESSION_ID}/share`,
-    );
+    const request = TestBed.inject(HttpTestingController).expectOne(`/api/sessions/${SESSION_ID}/share`);
     expect(request.request.method).toBe('DELETE');
     request.flush(null);
 
@@ -218,9 +210,7 @@ describe('Сервис сессий', () => {
     sessions.active.set({ ...SESSION, id: HISTORY_SESSION_ID });
     await vi.waitFor(() => {
       TestBed.tick();
-      TestBed.inject(HttpTestingController)
-        .expectOne(`/api/sessions/${HISTORY_SESSION_ID}/history`)
-        .flush(HISTORY);
+      TestBed.inject(HttpTestingController).expectOne(`/api/sessions/${HISTORY_SESSION_ID}/history`).flush(HISTORY);
     });
     await TestBed.inject(ApplicationRef).whenStable();
 

@@ -83,9 +83,7 @@ test.describe('список истории с мокнутым API', () => {
   });
 
   test('[H2-E7] пока список грузится, виден индикатор загрузки', async ({ page }) => {
-    await page.route('**/api/sessions', (route) =>
-      fulfillAfterDelay(route, { sessions: [FIRST_SESSION] }),
-    );
+    await page.route('**/api/sessions', (route) => fulfillAfterDelay(route, { sessions: [FIRST_SESSION] }));
     await page.goto('/history');
 
     await expect(page.getByRole('status', { name: 'Загрузка истории' })).toBeVisible();
@@ -144,9 +142,7 @@ test.describe('детали истории с мокнутым API', () => {
     await expect(sets.nth(1)).not.toContainText(NOTE);
   });
 
-  test('[H2-E10] отсутствующая сводка (200 data:null) — «не найдена» со ссылкой назад', async ({
-    page,
-  }) => {
+  test('[H2-E10] отсутствующая сводка (200 data:null) — «не найдена» со ссылкой назад', async ({ page }) => {
     await mockSummary({ page, id: UNKNOWN_SESSION_ID, response: null });
     await page.goto(`/history/${UNKNOWN_SESSION_ID}`);
 
@@ -169,9 +165,7 @@ test.describe('детали истории с мокнутым API', () => {
     await expect(page.getByRole('heading', { name: 'Тренировка A', level: 1 })).toBeVisible();
   });
 
-  test('[H2-E12] незавершённая сводка (200 data:null) — «не найдена», а не повтор', async ({
-    page,
-  }) => {
+  test('[H2-E12] незавершённая сводка (200 data:null) — «не найдена», а не повтор', async ({ page }) => {
     await mockSummary({ page, id: NOT_FINISHED_SESSION_ID, response: null });
     await page.goto(`/history/${NOT_FINISHED_SESSION_ID}`);
 
@@ -204,9 +198,7 @@ test.describe('детали истории с мокнутым API', () => {
   });
 
   test('[H2-E15] пока детали грузятся, виден индикатор загрузки', async ({ page }) => {
-    await page.route(`**/api/sessions/${SUMMARY_ID}/summary`, (route) =>
-      fulfillAfterDelay(route, makeSummary()),
-    );
+    await page.route(`**/api/sessions/${SUMMARY_ID}/summary`, (route) => fulfillAfterDelay(route, makeSummary()));
     await page.goto(`/history/${SUMMARY_ID}`);
 
     await expect(page.getByRole('status', { name: 'Загрузка тренировки' })).toBeVisible();

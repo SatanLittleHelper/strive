@@ -1,10 +1,13 @@
 <tui-progress-circle
-	aria-hidden="true"
-	size="m"
-	[color]="color()"
-	[max]="max()"
-	[value]="value()"
+  aria-hidden="true"
+  size="m"
+  [color]="color()"
+  [max]="max()"
+  [value]="value()"
 />
-<span aria-hidden="true" class="absolute inset-0 grid place-items-center">
-	<ng-content />
+<span
+  aria-hidden="true"
+  class="absolute inset-0 grid place-items-center"
+>
+  <ng-content />
 </span>

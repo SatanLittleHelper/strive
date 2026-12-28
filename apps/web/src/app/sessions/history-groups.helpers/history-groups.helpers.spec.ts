@@ -10,13 +10,7 @@ const OVER_LIMIT_ENTRIES = HISTORY_GROUPS_LIMIT + 2;
 const BASE_DAY_MS = Date.parse('2026-10-01T12:00:00.000Z');
 const DAY_MS = 24 * 60 * 60 * 1000;
 
-function entryOf({
-  sessionId,
-  daysAgo,
-}: {
-  sessionId: number;
-  daysAgo: number;
-}): ExerciseHistoryEntry {
+function entryOf({ sessionId, daysAgo }: { sessionId: number; daysAgo: number }): ExerciseHistoryEntry {
   return {
     sessionId,
     finishedAt: new Date(BASE_DAY_MS - daysAgo * DAY_MS).toISOString(),
@@ -73,21 +67,13 @@ describe('Группы истории упражнения', () => {
 
     const groups = getHistoryGroups(history);
 
-    expect(groups.map((group) => group.finishedAt)).toEqual(
-      entries.map((entry) => entry.finishedAt),
-    );
-    expect(groups.map((group) => group.sets.map((set) => set.setNumber))).toEqual([
-      [2, 1],
-      [2],
-      [3],
-    ]);
+    expect(groups.map((group) => group.finishedAt)).toEqual(entries.map((entry) => entry.finishedAt));
+    expect(groups.map((group) => group.sets.map((set) => set.setNumber))).toEqual([[2, 1], [2], [3]]);
     expect(history.entries[0]?.sets.map((set) => set.setNumber)).toEqual([1, 2]);
   });
 
   it('групп прошлых дат не больше десяти', () => {
-    const entries = range(OVER_LIMIT_ENTRIES).map((sessionId) =>
-      entryOf({ sessionId, daysAgo: sessionId }),
-    );
+    const entries = range(OVER_LIMIT_ENTRIES).map((sessionId) => entryOf({ sessionId, daysAgo: sessionId }));
 
     const groups = getHistoryGroups({ exerciseId: FIRST_ID, entries });
 

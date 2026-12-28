@@ -58,14 +58,7 @@ for (const s of selection.specs) {
 }
 const run = spawnSync(
   'npx',
-  [
-    'playwright',
-    'test',
-    '--config',
-    'apps/web-e2e/playwright.config.mts',
-    '--project=chromium',
-    ...selection.specs,
-  ],
+  ['playwright', 'test', '--config', 'apps/web-e2e/playwright.config.mts', '--project=chromium', ...selection.specs],
   { stdio: 'inherit' },
 );
 process.exit(run.status ?? 1);

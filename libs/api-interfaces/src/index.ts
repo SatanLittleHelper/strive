@@ -1,19 +1,8 @@
 export { API_GLOBAL_PREFIX } from './api.constants.js';
 export { DEVICE_ID_HEADER } from './api-headers.constants.js';
 export { isDeviceId } from './device-id.helpers.js';
-export type {
-  ApiResponse,
-  HealthIndicatorStatus,
-  HealthResponse,
-  HealthStatus,
-} from './api.types.js';
-export type {
-  Exercise,
-  Workout,
-  WorkoutExercise,
-  WorkoutIdRequest,
-  WorkoutSummary,
-} from './workout.types.js';
+export type { ApiResponse, HealthIndicatorStatus, HealthResponse, HealthStatus } from './api.types.js';
+export type { Exercise, Workout, WorkoutExercise, WorkoutIdRequest, WorkoutSummary } from './workout.types.js';
 export { DEFAULT_RPE, SET_RESULT_LIMITS } from './set-result.constants.js';
 export type {
   ActiveSharedSession,

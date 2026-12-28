@@ -2,24 +2,25 @@ import { DatePipe } from '@angular/common';
 import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { TuiTitle } from '@taiga-ui/core';
-import { TuiBadge, TuiSkeleton } from '@taiga-ui/kit';
+import { TuiBadge } from '@taiga-ui/kit';
 import { TuiCardLarge, TuiHeader } from '@taiga-ui/layout';
 import type { SessionListResponse } from '@strive/api-interfaces';
 import { SessionsService } from '../../sessions';
 import { ResourceStateComponent } from '../../shared/resource-state';
 import { formatSessionSummary } from '../format-session-summary';
-import { SESSION_DATE_FORMAT, SKELETON_ROWS } from '../history.constants';
+import { SESSION_DATE_FORMAT } from '../history.constants';
+import { ListSkeletonComponent } from '../../shared/list-skeleton';
 
 @Component({
   selector: 'app-history-list',
   imports: [
+    ListSkeletonComponent,
     DatePipe,
     ResourceStateComponent,
     RouterLink,
     TuiBadge,
     TuiCardLarge,
     TuiHeader,
-    TuiSkeleton,
     TuiTitle,
   ],
   templateUrl: './history-list.component.html',
@@ -28,7 +29,6 @@ import { SESSION_DATE_FORMAT, SKELETON_ROWS } from '../history.constants';
 })
 export class HistoryListComponent {
   protected readonly sessions = inject(SessionsService).getFinished();
-  protected readonly skeletonRows = SKELETON_ROWS;
   protected readonly dateFormat = SESSION_DATE_FORMAT;
   protected readonly formatSessionSummary = formatSessionSummary;
 

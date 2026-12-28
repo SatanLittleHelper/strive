@@ -40,9 +40,7 @@ test.describe('прогресс тренировки', () => {
 
     await expect.poll(() => progressValue(page)).toBeCloseTo(1 + 1 / PLANNED_SETS);
   });
-  test('[rf-E2] подходы сверх плана видны в кольцах и «Сегодня», но не в прогрессе', async ({
-    page,
-  }) => {
+  test('[rf-E2] подходы сверх плана видны в кольцах и «Сегодня», но не в прогрессе', async ({ page }) => {
     await startSessionServer(page, {
       session: makeSession({
         results: [...fullExercise(0), ...setsOf({ index: 0, setNumbers: [EXTRA_SET_NUMBER] })],
@@ -79,9 +77,7 @@ test.describe('прогресс тренировки', () => {
     expect(ratios[2]).toBe(0);
   });
 
-  test('[rf-E29] участники суперсета связаны в индикаторе, метки над упражнением нет', async ({
-    page,
-  }) => {
+  test('[rf-E29] участники суперсета связаны в индикаторе, метки над упражнением нет', async ({ page }) => {
     await startSessionServer(page, { session: makeSession({ supersetGroups: [1, 1, null] }) });
     await page.goto('/workouts/session');
 
@@ -89,9 +85,7 @@ test.describe('прогресс тренировки', () => {
     await expect(segments.nth(0)).toHaveAttribute('data-group', '1');
     await expect(segments.nth(1)).toHaveAttribute('data-group', '1');
     await expect(segments.nth(2)).not.toHaveAttribute('data-group', /.+/);
-    const boxes = await segments.evaluateAll((items) =>
-      items.map((item) => item.getBoundingClientRect()),
-    );
+    const boxes = await segments.evaluateAll((items) => items.map((item) => item.getBoundingClientRect()));
     const withinGroup = boxes[1].left - boxes[0].right;
     const betweenGroups = boxes[2].left - boxes[1].right;
     expect(withinGroup).toBeGreaterThan(0);

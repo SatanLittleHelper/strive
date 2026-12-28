@@ -27,6 +27,5 @@ export class HomeComponent {
   protected readonly home = inject(HomeApiService).getHome();
 
   // ответ главной — размеченное union-значение, пустота здесь это kind === 'empty'
-  protected readonly isHomeEmpty = (value: HomeResponse | undefined): boolean =>
-    !value || value.kind === 'empty';
+  protected readonly isHomeEmpty = (value: HomeResponse | undefined): boolean => !value || value.kind === 'empty';
 }

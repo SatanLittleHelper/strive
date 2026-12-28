@@ -1,17 +1,6 @@
 import { DatePipe, NgTemplateOutlet } from '@angular/common';
-import {
-  ChangeDetectionStrategy,
-  Component,
-  computed,
-  input,
-  output,
-  type ResourceStatus,
-} from '@angular/core';
-import {
-  SET_RESULT_LIMITS,
-  type ExerciseHistoryEntry,
-  type SetResult,
-} from '@strive/api-interfaces';
+import { ChangeDetectionStrategy, Component, computed, input, output, type ResourceStatus } from '@angular/core';
+import { SET_RESULT_LIMITS, type ExerciseHistoryEntry, type SetResult } from '@strive/api-interfaces';
 import { TuiSwipe, type TuiSwipeEvent } from '@taiga-ui/cdk';
 import { TuiTitle } from '@taiga-ui/core';
 import { TuiCardLarge } from '@taiga-ui/layout';
@@ -59,12 +48,13 @@ export class ExerciseHistoryComponent {
 
   protected readonly dateFormat = HISTORY_DATE_FORMAT;
   protected readonly timeFormat = TIME_FORMAT;
-  protected readonly rpeMax = SET_RESULT_LIMITS.rpeMax;
+
+  protected getRpeLabel(rpe: number | null): string {
+    return rpe === null ? 'RPE не указан' : `RPE ${rpe} из ${SET_RESULT_LIMITS.rpeMax}`;
+  }
 
   protected getRpeColor(rpe: number | null): string {
-    return rpe === null
-      ? 'var(--color-text-muted)'
-      : (RPE_COLORS[rpe - 1] ?? 'var(--color-text-muted)');
+    return rpe === null ? 'var(--color-text-muted)' : (RPE_COLORS[rpe - 1] ?? 'var(--color-text-muted)');
   }
 
   protected editToday(event: TuiSwipeEvent, set: SetResult): void {

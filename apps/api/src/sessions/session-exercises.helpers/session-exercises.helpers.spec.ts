@@ -119,11 +119,7 @@ describe('Сводка завершённой сессии: toFinishedSessionExe
     const { exercises } = toFinishedSessionExercises(session);
 
     expect(
-      exercises.map(({ workoutExerciseId, exerciseId, sets }) => [
-        workoutExerciseId,
-        exerciseId,
-        sets.length,
-      ]),
+      exercises.map(({ workoutExerciseId, exerciseId, sets }) => [workoutExerciseId, exerciseId, sets.length]),
     ).toEqual([
       [1, LATERAL_EXERCISE_ID, FIRST_ROW_SET_COUNT],
       [2, LATERAL_EXERCISE_ID, SECOND_ROW_SET_NUMBERS.length],

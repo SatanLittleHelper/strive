@@ -16,10 +16,7 @@ test.describe('общая ссылка на реальном API', () => {
   test.use({ viewport: MOBILE_VIEWPORT });
 
   test.beforeEach(async ({ browserName, context, page }) => {
-    test.skip(
-      browserName !== 'chromium',
-      'Разрешения буфера обмена настраиваются только в Chromium',
-    );
+    test.skip(browserName !== 'chromium', 'Разрешения буфера обмена настраиваются только в Chromium');
     await context.grantPermissions(['clipboard-read', 'clipboard-write']);
     await page.addInitScript(
       ({ key, id }) => {
@@ -40,9 +37,7 @@ test.describe('общая ссылка на реальном API', () => {
   async function saveSet(page: Page, setNumber: number): Promise<void> {
     await expect(page.getByRole('form', { name: `Подход ${setNumber}` })).toBeVisible();
     await saveButton(page).click();
-    await expect(
-      page.getByRole('img', { name: `Выполнено ${setNumber} из ${PLANNED_SETS} подходов` }),
-    ).toBeVisible();
+    await expect(page.getByRole('img', { name: `Выполнено ${setNumber} из ${PLANNED_SETS} подходов` })).toBeVisible();
   }
 
   test('[ss-E22] друг видит прогресс без заметок, сводку, а после отзыва — недействительную ссылку', async ({

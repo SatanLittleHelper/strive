@@ -2,8 +2,7 @@ import type { WorkoutExercise } from '@strive/api-interfaces';
 import { describe, expect, it } from 'vitest';
 import { groupSupersets } from './superset-groups';
 
-const item = (id: number, supersetGroup: number | null) =>
-  ({ id, supersetGroup }) as WorkoutExercise;
+const item = (id: number, supersetGroup: number | null) => ({ id, supersetGroup }) as WorkoutExercise;
 
 describe('groupSupersets', () => {
   it('собирает соседние упражнения одной группы в суперсет', () => {
@@ -24,9 +23,6 @@ describe('groupSupersets', () => {
   });
 
   it('одиночное упражнение с группой не считается суперсетом', () => {
-    expect(groupSupersets([item(1, 1), item(2, null)]).map((row) => row.superset)).toEqual([
-      false,
-      false,
-    ]);
+    expect(groupSupersets([item(1, 1), item(2, null)]).map((row) => row.superset)).toEqual([false, false]);
   });
 });

@@ -32,15 +32,11 @@ export class SessionsService {
 
   // 400 (невалидный id) — ошибка (retry); отсутствие/чужая/незавершённая — 200 data:null → пустая ветка
   getSummary(id: () => string): HttpResourceRef<SessionSummary | null | undefined> {
-    return httpResource<SessionSummary | null>(
-      () => `${SESSIONS_URL}/${encodeURIComponent(id())}/summary`,
-    );
+    return httpResource<SessionSummary | null>(() => `${SESSIONS_URL}/${encodeURIComponent(id())}/summary`);
   }
 
   start(workoutId: number): Observable<WorkoutSession> {
-    return this.http
-      .post<WorkoutSession>(SESSIONS_URL, { workoutId })
-      .pipe(tap((session) => this.active.set(session)));
+    return this.http.post<WorkoutSession>(SESSIONS_URL, { workoutId }).pipe(tap((session) => this.active.set(session)));
   }
 
   saveSet({
@@ -55,10 +51,7 @@ export class SessionsService {
     payload: SaveSetResultRequest;
   }): Observable<WorkoutSession> {
     return this.http
-      .put<WorkoutSession>(
-        `${SESSIONS_URL}/${sessionId}/sets/${workoutExerciseId}/${setNumber}`,
-        payload,
-      )
+      .put<WorkoutSession>(`${SESSIONS_URL}/${sessionId}/sets/${workoutExerciseId}/${setNumber}`, payload)
       .pipe(tap((session) => this.active.set(session)));
   }
 
@@ -69,15 +62,11 @@ export class SessionsService {
   }
 
   share(sessionId: number): Observable<ShareLink> {
-    return this.http
-      .post<ShareLink>(`${SESSIONS_URL}/${sessionId}/share`, {})
-      .pipe(tap((link) => this.setShare(link)));
+    return this.http.post<ShareLink>(`${SESSIONS_URL}/${sessionId}/share`, {}).pipe(tap((link) => this.setShare(link)));
   }
 
   revokeShare(sessionId: number): Observable<void> {
-    return this.http
-      .delete<void>(`${SESSIONS_URL}/${sessionId}/share`)
-      .pipe(tap(() => this.setShare(null)));
+    return this.http.delete<void>(`${SESSIONS_URL}/${sessionId}/share`).pipe(tap(() => this.setShare(null)));
   }
 
   private setShare(share: ShareLink | null): void {

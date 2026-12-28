@@ -189,17 +189,12 @@ describe('HTTP общей ссылки на сессию', () => {
       data: null,
     };
     for (const { status, body } of replies) {
-      expect({ status, success: body.success, message: body.message, data: body.data }).toEqual(
-        expected,
-      );
+      expect({ status, success: body.success, message: body.message, data: body.data }).toEqual(expected);
     }
   });
 
   it('[ss-E8] некорректный токен — тот же 404', async () => {
-    const tokens = [
-      encodeURIComponent(`<script>alert(1)</script>"';--`),
-      'a'.repeat(LONG_TOKEN_LENGTH),
-    ];
+    const tokens = [encodeURIComponent(`<script>alert(1)</script>"';--`), 'a'.repeat(LONG_TOKEN_LENGTH)];
 
     for (const token of tokens) {
       const { status, body } = await call({ path: sharedPath(token), deviceId: null });

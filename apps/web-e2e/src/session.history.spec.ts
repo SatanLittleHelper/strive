@@ -1,14 +1,6 @@
 import { expect, test } from '@playwright/test';
 import { MOBILE_VIEWPORT } from './e2e.constants';
-import {
-  fillSetForm,
-  fullExercise,
-  historyOf,
-  makeSession,
-  ok,
-  savedSet,
-  setsOf,
-} from './support/session.fixtures';
+import { fillSetForm, fullExercise, historyOf, makeSession, ok, savedSet, setsOf } from './support/session.fixtures';
 import {
   noteField,
   position,
@@ -31,17 +23,8 @@ const SECOND_DATE = '2026-10-22T12:00:00.000Z';
 const FIRST_DATE_TITLE = '29.10.2026';
 const SECOND_DATE_TITLE = '22.10.2026';
 
-const pastSet = ({
-  setNumber,
-  weight,
-  reps,
-  rpe,
-}: {
-  setNumber: number;
-  weight: number;
-  reps: number;
-  rpe: number;
-}) => savedSet({ workoutExerciseId: 1, setNumber, weight, reps, rpe });
+const pastSet = ({ setNumber, weight, reps, rpe }: { setNumber: number; weight: number; reps: number; rpe: number }) =>
+  savedSet({ workoutExerciseId: 1, setNumber, weight, reps, rpe });
 
 const TWO_ENTRIES = historyOf(1, [
   {
@@ -85,9 +68,7 @@ test.describe('история упражнения и правка подход�
     expect(newer?.y).toBeLessThan(older?.y ?? 0);
   });
 
-  test('[E1] подходы в «Сегодня» и в прошлой дате идут от последнего к первому', async ({
-    page,
-  }) => {
+  test('[E1] подходы в «Сегодня» и в прошлой дате идут от последнего к первому', async ({ page }) => {
     await startSessionServer(page, {
       session: makeSession({
         exerciseCount: 1,
@@ -145,9 +126,7 @@ test.describe('история упражнения и правка подход�
     expect(server.saves).toEqual([]);
   });
 
-  test('[E20] тап по сегодняшней записи подставляет значения, заметка и запись не меняются', async ({
-    page,
-  }) => {
+  test('[E20] тап по сегодняшней записи подставляет значения, заметка и запись не меняются', async ({ page }) => {
     const server = await startSessionServer(page, {
       session: makeSession({
         results: [pastSet({ setNumber: 1, weight: 40, reps: 10, rpe: 3 })],
@@ -177,9 +156,7 @@ test.describe('история упражнения и правка подход�
     });
     await page.goto('/workouts/session');
 
-    await expect(
-      page.getByRole('group', { name: FIRST_DATE_TITLE }).getByRole('button').first(),
-    ).toBeDisabled();
+    await expect(page.getByRole('group', { name: FIRST_DATE_TITLE }).getByRole('button').first()).toBeDisabled();
   });
 
   test('[E28] без сегодняшних и прошлых подходов после загрузки — сообщение', async ({ page }) => {
@@ -201,9 +178,7 @@ test.describe('история упражнения и правка подход�
     await expect(page.getByText(EMPTY_MESSAGE)).toHaveCount(0);
   });
 
-  test('[E29] пока история загружается, сообщения нет, после ответа оно появляется', async ({
-    page,
-  }) => {
+  test('[E29] пока история загружается, сообщения нет, после ответа оно появляется', async ({ page }) => {
     const server = await startSessionServer(page, {
       history: { exercises: [] },
       holdHistory: true,
@@ -243,9 +218,7 @@ test.describe('история упражнения и правка подход�
     await startSessionServer(page, { history: { status: HTTP_ERROR } });
     await page.goto('/workouts/session');
     await expect(page.getByRole('button', { name: 'Повторить' })).toBeVisible();
-    await page.route('**/api/sessions/1/history', (route) =>
-      route.fulfill({ json: ok(TWO_ENTRIES) }),
-    );
+    await page.route('**/api/sessions/1/history', (route) => route.fulfill({ json: ok(TWO_ENTRIES) }));
 
     await page.getByRole('button', { name: 'Повторить' }).click();
 
@@ -286,9 +259,7 @@ test.describe('история упражнения и правка подход�
     await expect(row).toContainText('RPE 4');
   });
 
-  test('[E2] свайп влево по строке «Сегодня» открывает подход на правку @touch', async ({
-    page,
-  }) => {
+  test('[E2] свайп влево по строке «Сегодня» открывает подход на правку @touch', async ({ page }) => {
     await startSessionServer(page, {
       session: makeSession({
         results: [
@@ -342,9 +313,7 @@ test.describe('история упражнения и правка подход�
     await expect(page.getByText('правка 1', { exact: true })).toBeVisible();
   });
 
-  test('[E54] во время сохранения свайп по строке «Сегодня» правку не открывает @touch', async ({
-    page,
-  }) => {
+  test('[E54] во время сохранения свайп по строке «Сегодня» правку не открывает @touch', async ({ page }) => {
     const server = await startSessionServer(page, {
       session: makeSession({ results: [pastSet({ setNumber: 1, weight: 60, reps: 6, rpe: 4 })] }),
       holdSaves: true,
@@ -376,9 +345,7 @@ test.describe('история упражнения и правка подход�
     expect(server.saves[0]?.body.weight).toBe(65);
   });
 
-  test('[E18] после правки форма возвращается к первому несохранённому подходу @touch', async ({
-    page,
-  }) => {
+  test('[E18] после правки форма возвращается к первому несохранённому подходу @touch', async ({ page }) => {
     await startSessionServer(page, {
       session: makeSession({ results: setsOf({ index: 0, setNumbers: [1, 2] }) }),
     });
@@ -453,9 +420,7 @@ test.describe('история упражнения и правка подход�
     ).toBeChecked();
   });
 
-  test('[E48] «Отменить правку» закрывает правку без запроса на сервер @touch', async ({
-    page,
-  }) => {
+  test('[E48] «Отменить правку» закрывает правку без запроса на сервер @touch', async ({ page }) => {
     const server = await startSessionServer(page, {
       session: makeSession({ results: setsOf({ index: 0, setNumbers: [1, 2] }) }),
     });

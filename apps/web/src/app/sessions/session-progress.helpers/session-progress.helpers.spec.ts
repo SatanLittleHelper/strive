@@ -125,9 +125,7 @@ describe('Следующий шаг после сохранения подход
   const NEXT = planExercise({ id: 9 });
 
   function sets(entries: Array<[exercise: number, setNumbers: number[]]>) {
-    return entries.flatMap(([exerciseId, setNumbers]) =>
-      setsOf({ workoutExerciseId: exerciseId, setNumbers }),
-    );
+    return entries.flatMap(([exerciseId, setNumbers]) => setsOf({ workoutExerciseId: exerciseId, setNumbers }));
   }
 
   it('[U1] после подхода A1 №1 переход к A2', () => {
@@ -160,12 +158,8 @@ describe('Следующий шаг после сохранения подход
     const exercises = [single, NEXT];
     const params = { exercises, currentIndex: 0 };
 
-    expect(
-      getAdvanceTarget({ ...params, resultsBefore: sets([[5, [1]]]), savedSetNumber: 2 }),
-    ).toBeNull();
-    expect(
-      getAdvanceTarget({ ...params, resultsBefore: sets([[5, [1, 2]]]), savedSetNumber: 3 }),
-    ).toBe(1);
+    expect(getAdvanceTarget({ ...params, resultsBefore: sets([[5, [1]]]), savedSetNumber: 2 })).toBeNull();
+    expect(getAdvanceTarget({ ...params, resultsBefore: sets([[5, [1, 2]]]), savedSetNumber: 3 })).toBe(1);
   });
 
   it('[U4] при неравном числе подходов закрытое упражнение не предлагается', () => {
@@ -365,9 +359,7 @@ describe('Цель автоперехода для отсчёта', () => {
       savedSetNumber: 2,
     },
   ])('[rf-U7] цели нет после $title', ({ currentIndex, resultsBefore, savedSetNumber }) => {
-    expect(
-      getAdvanceTarget({ exercises: plain, resultsBefore, currentIndex, savedSetNumber }),
-    ).toBeNull();
+    expect(getAdvanceTarget({ exercises: plain, resultsBefore, currentIndex, savedSetNumber })).toBeNull();
   });
 
   it.each([
@@ -388,9 +380,7 @@ describe('Цель автоперехода для отсчёта', () => {
   ])(
     '[rf-U8] в суперсете цель — упражнение группы $title',
     ({ currentIndex, resultsBefore, savedSetNumber, target }) => {
-      expect(
-        getAdvanceTarget({ exercises: pair, resultsBefore, currentIndex, savedSetNumber }),
-      ).toBe(target);
+      expect(getAdvanceTarget({ exercises: pair, resultsBefore, currentIndex, savedSetNumber })).toBe(target);
     },
   );
 });

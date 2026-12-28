@@ -7,9 +7,7 @@ import { startSessionServer } from './support/session.server';
 test.describe('подходы только по плану', () => {
   test.use({ viewport: MOBILE_VIEWPORT });
 
-  test('[rf-E1] карточка «Упражнение выполнено» без кнопки добавления подхода', async ({
-    page,
-  }) => {
+  test('[rf-E1] карточка «Упражнение выполнено» без кнопки добавления подхода', async ({ page }) => {
     await startSessionServer(page, {
       session: makeSession({ exerciseCount: 1, results: fullExercise(0) }),
     });

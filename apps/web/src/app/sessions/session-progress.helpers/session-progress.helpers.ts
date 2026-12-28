@@ -1,15 +1,9 @@
 import { type SetResult, type WorkoutExercise, type WorkoutSession } from '@strive/api-interfaces';
-import type {
-  AdvanceParams,
-  AdvanceTargetParams,
-  ExerciseResultsParams,
-} from '../session-view.types';
+import type { AdvanceParams, AdvanceTargetParams, ExerciseResultsParams } from '../session-view.types';
 
 export function getSavedSetNumbers({ exercise, results }: ExerciseResultsParams): Set<number> {
   return new Set(
-    results
-      .filter((result) => result.workoutExerciseId === exercise.id)
-      .map((result) => result.setNumber),
+    results.filter((result) => result.workoutExerciseId === exercise.id).map((result) => result.setNumber),
   );
 }
 
@@ -23,9 +17,7 @@ export function getRingMax(params: ExerciseResultsParams): number {
 
 // подходы сверх плана не засчитываются: считаются только номера 1…planned
 function countPlannedSaved({ saved, planned }: { saved: Set<number>; planned: number }): number {
-  return Array.from({ length: planned }, (_, index) => index + 1).filter((setNumber) =>
-    saved.has(setNumber),
-  ).length;
+  return Array.from({ length: planned }, (_, index) => index + 1).filter((setNumber) => saved.has(setNumber)).length;
 }
 
 function hasAllPlannedSets(params: { saved: Set<number>; planned: number }): boolean {
@@ -37,9 +29,7 @@ export function isExerciseDone(params: ExerciseResultsParams): boolean {
 }
 
 export function isSessionDone(session: WorkoutSession): boolean {
-  return session.workout.exercises.every((exercise) =>
-    isExerciseDone({ exercise, results: session.results }),
-  );
+  return session.workout.exercises.every((exercise) => isExerciseDone({ exercise, results: session.results }));
 }
 
 export function getExerciseCompletion({ exercise, results }: ExerciseResultsParams): number {
@@ -72,19 +62,11 @@ export function shouldAdvanceAfterSave({
   );
 }
 
-export function getSupersetIndexes({
-  exercises,
-  index,
-}: {
-  exercises: WorkoutExercise[];
-  index: number;
-}): number[] {
+export function getSupersetIndexes({ exercises, index }: { exercises: WorkoutExercise[]; index: number }): number[] {
   const group = exercises[index]?.supersetGroup ?? null;
   if (group === null) return [];
 
-  return exercises.flatMap((exercise, position) =>
-    exercise.supersetGroup === group ? [position] : [],
-  );
+  return exercises.flatMap((exercise, position) => (exercise.supersetGroup === group ? [position] : []));
 }
 
 function isPlanDoneWith({
@@ -130,10 +112,7 @@ export function getAdvanceTarget({
   const next = others.find((index) => {
     const member = exercises[index];
 
-    return (
-      member !== undefined &&
-      !isPlanDoneWith({ exercise: member, results: resultsBefore, extraSetNumber: null })
-    );
+    return member !== undefined && !isPlanDoneWith({ exercise: member, results: resultsBefore, extraSetNumber: null });
   });
   if (next !== undefined) return next;
 

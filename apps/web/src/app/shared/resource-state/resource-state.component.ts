@@ -41,20 +41,20 @@ export class ResourceStateComponent<T> {
   // тоже дают TemplateRef, и первый попавшийся окажется скелетоном, а не списком
   protected readonly content = contentChild('readyContent', { read: TemplateRef });
 
-  protected readonly viewState = computed(() =>
+  protected readonly viewState = computed(() => {
     // все статусы ресурса (idle/loading/reloading/resolved/local/error) сводим к четырём состояниям
     // страницы; пустоту проверяем только когда значение есть: value() бросает в состоянии ошибки.
     // hasValue() тут не замена isEmpty: он true и для разрешённого [] / {sessions: []},
     // а это по-прежнему пустое состояние (H2-E4), и только !hasValue() guard'ит value() от броска
-    getResourceViewState({
+    const state = getResourceViewState({
       status: this.resource().status(),
       isEmpty: !this.resource().hasValue() || this.isEmpty()(this.resource().value()),
-    }),
-  );
+    });
 
-  protected readonly data = computed(() =>
-    this.viewState() === 'ready' ? this.resource().value() : undefined,
-  );
+    return state === 'empty' && this.hideEmpty() ? 'hidden' : state;
+  });
+
+  protected readonly data = computed(() => (this.viewState() === 'ready' ? this.resource().value() : undefined));
 
   protected retry(): void {
     this.resource().reload();
