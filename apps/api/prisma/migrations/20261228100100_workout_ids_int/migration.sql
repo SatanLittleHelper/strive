@@ -1,0 +1,2 @@
+ALTER TABLE "workout" ALTER COLUMN "id" SET DATA TYPE INTEGER;
+ALTER SEQUENCE "workout_id_seq" AS integer;

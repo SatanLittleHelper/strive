@@ -5,7 +5,7 @@ import type { SessionRow, SetResultRow } from './session.types.js';
 
 export function toSetResult(result: SetResultRow): SetResult {
   return {
-    workoutExerciseId: Number(result.workout_exercise_id),
+    workoutExerciseId: result.workout_exercise_id,
     setNumber: result.set_number,
     weight: Number(result.weight),
     reps: result.reps,
@@ -17,7 +17,7 @@ export function toSetResult(result: SetResultRow): SetResult {
 
 export function toSession(row: SessionRow): WorkoutSession {
   return {
-    id: Number(row.id),
+    id: row.id,
     workout: toWorkout(row.workout),
     startedAt: row.started_at.toISOString(),
     finishedAt: row.finished_at?.toISOString() ?? null,

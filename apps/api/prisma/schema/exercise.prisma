@@ -1,5 +1,14 @@
 model exercise {
-  id                BigInt             @id @default(autoincrement())
+  id                Int                @id @default(autoincrement())
   name              String             @unique
+  name_en           String?
+  instructions_en   String[]           @default([])
+  instructions_ru   String[]           @default([])
+  primary_muscles   String[]           @default([])
+  secondary_muscles String[]           @default([])
+  equipment         String?
+  aliases           String[]           @default([])
+  images            String[]           @default([])
+  sources           Json               @default("[]") @db.JsonB
   workout_exercises workout_exercise[]
 }

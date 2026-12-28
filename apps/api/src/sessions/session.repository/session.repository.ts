@@ -249,12 +249,12 @@ export class SessionRepository {
         exerciseId,
         entries: rows
           .flatMap((row) => {
-            const sets = row.set_results.filter((set) => Number(set.workout_exercise.exercise_id) === exerciseId);
+            const sets = row.set_results.filter((set) => set.workout_exercise.exercise_id === exerciseId);
             if (sets.length === 0 || row.finished_at === null) return [];
 
             return [
               {
-                sessionId: Number(row.id),
+                sessionId: row.id,
                 finishedAt: row.finished_at.toISOString(),
                 sets: sets.map(toSetResult),
               },
