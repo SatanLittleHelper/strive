@@ -42,13 +42,18 @@ import {
   type PendingAdvance,
   type SavedSetEvent,
 } from '..';
+import { AdvanceNoticeComponent } from '../advance-notice';
 import { ExerciseStepComponent } from '../exercise-step';
+import { SessionActionsComponent } from '../session-actions';
 import { SET_FORM_ID } from '../set-editor';
 import { SessionProgressComponent } from '../session-progress';
+import { ShareNoticeComponent } from '../share-notice';
+import type { ShareMessage } from '../share-link.types';
 
 const AUTO_ADVANCE_SECONDS = 3;
 const TICK_MS = 1000;
 
+// TODO: компонент слишком большой, разнести при следующей доработке экрана тренировки
 @Component({
   selector: 'app-active-session',
   imports: [
@@ -67,6 +72,9 @@ const TICK_MS = 1000;
     EmptyStateComponent,
     ExerciseStepComponent,
     ResourceStateComponent,
+    AdvanceNoticeComponent,
+    SessionActionsComponent,
+    ShareNoticeComponent,
   ],
   templateUrl: './active-session.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -97,9 +105,7 @@ export class ActiveSessionComponent {
     },
   });
   protected readonly currentExercise = computed(() => this.exercises()[this.currentIndex()]);
-  protected readonly isLastExercise = computed(
-    () => this.currentIndex() >= this.exercises().length - 1,
-  );
+  protected readonly isLastExercise = computed(() => this.currentIndex() >= this.exercises().length - 1);
   protected readonly sessionDone = computed(() => {
     const session = this.session();
 
@@ -130,24 +136,19 @@ export class ActiveSessionComponent {
     }),
   );
   protected readonly primaryLabel = computed(() => {
-    const action = this.primaryAction();
-    if (action === 'next') return 'Следующее упражнение';
-    if (action === 'finish') return 'Завершить тренировку';
-
-    return this.editorSet().mode === 'edit' ? 'Сохранить изменения' : 'Сохранить подход';
+    switch (this.primaryAction()) {
+      case 'next':
+        return 'Следующее упражнение';
+      case 'finish':
+        return 'Завершить тренировку';
+      default:
+        return this.editorSet().mode === 'edit' ? 'Сохранить изменения' : 'Сохранить подход';
+    }
   });
 
-  protected readonly busy = computed(
-    () => this.finishing() || this.confirming() || this.pendingSaves() > 0,
-  );
+  protected readonly busy = computed(() => this.finishing() || this.confirming() || this.pendingSaves() > 0);
   protected readonly histories = computed(
-    () =>
-      new Map(
-        (resourceValue(this.sessions.history)?.exercises ?? []).map((item) => [
-          item.exerciseId,
-          item,
-        ]),
-      ),
+    () => new Map((resourceValue(this.sessions.history)?.exercises ?? []).map((item) => [item.exerciseId, item])),
   );
   protected readonly historyStatus = computed(() => this.sessions.history.status());
   protected readonly finishing = signal(false);
@@ -156,8 +157,7 @@ export class ActiveSessionComponent {
   protected readonly error = signal('');
   protected readonly sharing = signal(false);
   protected readonly menuOpen = signal(false);
-  protected readonly shareNotice = signal('');
-  protected readonly shareError = signal('');
+  protected readonly shareMessage = signal<ShareMessage | null>(null);
   // просроченная локальная ссылка считается отсутствующей: нажатие снова выпустит её
   protected readonly hasShare = computed(() => {
     const share = this.session()?.share ?? null;
@@ -227,11 +227,7 @@ export class ActiveSessionComponent {
     this.pendingAdvance.set({ target, secondsLeft: AUTO_ADVANCE_SECONDS });
 
     interval(TICK_MS)
-      .pipe(
-        take(AUTO_ADVANCE_SECONDS),
-        takeUntil(this.advanceCancelled),
-        takeUntilDestroyed(this.destroyRef),
-      )
+      .pipe(take(AUTO_ADVANCE_SECONDS), takeUntil(this.advanceCancelled), takeUntilDestroyed(this.destroyRef))
       .subscribe((tick) => {
         const secondsLeft = AUTO_ADVANCE_SECONDS - tick - 1;
         if (secondsLeft > 0) {
@@ -251,9 +247,14 @@ export class ActiveSessionComponent {
   }
 
   protected runPrimary(): void {
-    const action = this.primaryAction();
-    if (action === 'next') this.go('left');
-    else if (action === 'finish') this.requestFinish();
+    switch (this.primaryAction()) {
+      case 'next':
+        this.go('left');
+        break;
+      case 'finish':
+        this.requestFinish();
+        break;
+    }
   }
 
   protected onSwipe(event: TuiSwipeEvent): void {
@@ -325,7 +326,7 @@ export class ActiveSessionComponent {
     // TODO: ссылка может быть отозвана в другой вкладке, перечитывать active перед отправкой
     const issued = this.session()?.share ?? null;
     this.menuOpen.set(false);
-    this.clearShareMessages();
+    this.shareMessage.set(null);
 
     if (issued !== null) void this.deliver(issued.token);
   }
@@ -337,7 +338,7 @@ export class ActiveSessionComponent {
 
     this.runShareAction({
       request: this.sessions.revokeShare(session.id),
-      onNext: () => this.shareNotice.set('Ссылка отозвана'),
+      onNext: () => this.shareMessage.set({ type: 'success', text: 'Ссылка отозвана' }),
       errorText: 'Не удалось отозвать ссылку. Попробуйте ещё раз.',
     });
   }
@@ -363,30 +364,30 @@ export class ActiveSessionComponent {
     errorText: string;
   }): void {
     this.sharing.set(true);
-    this.clearShareMessages();
+    this.shareMessage.set(null);
 
     request
       .pipe(
         takeUntilDestroyed(this.destroyRef),
         finalize(() => this.sharing.set(false)),
       )
-      .subscribe({ next: onNext, error: () => this.shareError.set(errorText) });
-  }
-
-  private clearShareMessages(): void {
-    this.shareNotice.set('');
-    this.shareError.set('');
+      .subscribe({ next: onNext, error: () => this.shareMessage.set({ type: 'error', text: errorText }) });
   }
 
   private async deliver(token: string): Promise<void> {
     const outcome = await shareLink({ token });
 
-    if (outcome === 'copied') this.shareNotice.set('Ссылка скопирована');
-    else if (outcome === 'failed') {
-      // ссылка уже выдана: следующее нажатие откроет меню, где «Поделиться» сработает в жесте
-      this.shareError.set(
-        'Не удалось поделиться ссылкой. Нажмите на кнопку и выберите «Поделиться».',
-      );
+    switch (outcome) {
+      case 'copied':
+        this.shareMessage.set({ type: 'success', text: 'Ссылка скопирована' });
+        break;
+      case 'failed':
+        // ссылка уже выдана: следующее нажатие откроет меню, где «Поделиться» сработает в жесте
+        this.shareMessage.set({
+          type: 'error',
+          text: 'Не удалось поделиться ссылкой. Нажмите на кнопку и выберите «Поделиться».',
+        });
+        break;
     }
   }
 

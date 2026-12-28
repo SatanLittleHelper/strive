@@ -1,32 +1,39 @@
 <section class="grid gap-3 py-8">
-	<p class="text-xs font-semibold uppercase tracking-widest text-text-muted">Дневник тренировок</p>
-	<h1 class="text-5xl font-extrabold tracking-tight">Strive</h1>
-	<p class="text-sm text-text-muted">
-		Каждая тренировка приближает к цели. Выберите план и начинайте.
-	</p>
+  <p class="text-xs font-semibold uppercase tracking-widest text-text-muted">Дневник тренировок</p>
+  <h1 class="text-5xl font-extrabold tracking-tight">Strive</h1>
+  <p class="text-sm text-text-muted">Каждая тренировка приближает к цели. Выберите план и начинайте.</p>
 </section>
 <app-resource-state
-	errorMessage="Не удалось загрузить главную"
-	hideEmpty
-	loadingLabel="Загрузка главной"
-	[isEmpty]="isHomeEmpty"
-	[resource]="home"
+  errorMessage="Не удалось загрузить главную"
+  hideEmpty
+  loadingLabel="Загрузка главной"
+  [isEmpty]="isHomeEmpty"
+  [resource]="home"
 >
-	<div aria-hidden="true" appearance="neutral" loading tuiCardLarge [tuiSkeleton]="true">
-		<header tuiHeader>
-			<h2 tuiTitle>Тренировка<span tuiSubtitle>Загрузка тренировки</span></h2>
-		</header>
-	</div>
-	<ng-template #readyContent let-data>
-		@if (data; as view) {
-			@switch (view.kind) {
-				@case ('active') {
-					<app-continue-banner [workoutName]="view.workoutName" />
-				}
-				@case ('next') {
-					<app-next-workout [workout]="view.workout" />
-				}
-			}
-		}
-	</ng-template>
+  <div
+    aria-hidden="true"
+    appearance="neutral"
+    loading
+    tuiCardLarge
+    [tuiSkeleton]="true"
+  >
+    <header tuiHeader>
+      <h2 tuiTitle>Тренировка<span tuiSubtitle>Загрузка тренировки</span></h2>
+    </header>
+  </div>
+  <ng-template
+    #readyContent
+    let-data
+  >
+    @if (data; as view) {
+      @switch (view.kind) {
+        @case ('active') {
+          <app-continue-banner [workoutName]="view.workoutName" />
+        }
+        @case ('next') {
+          <app-next-workout [workout]="view.workout" />
+        }
+      }
+    }
+  </ng-template>
 </app-resource-state>

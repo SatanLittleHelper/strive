@@ -47,9 +47,7 @@ describe('Чтение данных главной', () => {
   }
 
   async function seedCatalog(): Promise<void> {
-    await client().query(
-      "INSERT INTO workout (id, name) VALUES (9, 'Поздняя'), (2, 'Ноги'), (5, 'Грудь')",
-    );
+    await client().query("INSERT INTO workout (id, name) VALUES (9, 'Поздняя'), (2, 'Ноги'), (5, 'Грудь')");
   }
 
   it('[I1] исключает активную сессию другого устройства', async () => {

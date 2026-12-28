@@ -1,26 +1,21 @@
 import type { Page } from '@playwright/test';
-import type {
-  FinishedSharedSession,
-  SharedSessionResponse,
-  WorkoutSession,
-} from '@strive/api-interfaces';
+import type { FinishedSharedSession, SharedSessionResponse, WorkoutSession } from '@strive/api-interfaces';
 import { errorBody, ok } from './session.fixtures';
+import type { SharedReply } from './shared.types';
 
 export const SHARED_TOKEN = 'share-token';
 export const SHARED_POLL_MS = 5000;
 const FINISHED_AT = '2026-11-02T13:00:00.000Z';
 
 function withoutNotes(session: WorkoutSession) {
-  return session.results.map(
-    ({ workoutExerciseId, setNumber, weight, reps, rpe, completedAt }) => ({
-      workoutExerciseId,
-      setNumber,
-      weight,
-      reps,
-      rpe,
-      completedAt,
-    }),
-  );
+  return session.results.map(({ workoutExerciseId, setNumber, weight, reps, rpe, completedAt }) => ({
+    workoutExerciseId,
+    setNumber,
+    weight,
+    reps,
+    rpe,
+    completedAt,
+  }));
 }
 
 export function toSharedActive(session: WorkoutSession): SharedSessionResponse {
@@ -46,13 +41,8 @@ export function toSharedFinished(session: WorkoutSession): FinishedSharedSession
   };
 }
 
-export type SharedReply = { body: SharedSessionResponse } | { status: number } | { abort: true };
-
 // последний ответ повторяется, пока тест не потребует другого
-export async function mockShared(
-  page: Page,
-  replies: SharedReply[],
-): Promise<{ calls: () => number }> {
+export async function mockShared(page: Page, replies: SharedReply[]): Promise<{ calls: () => number }> {
   let calls = 0;
   await page.route(`**/api/shared/${SHARED_TOKEN}`, (route) => {
     const reply = replies[Math.min(calls, replies.length - 1)];

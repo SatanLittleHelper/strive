@@ -20,9 +20,7 @@ function groupExercises(session: FinishedWorkoutSession): SessionExerciseResults
   });
 }
 
-export function toFinishedSessionExercises(
-  session: FinishedWorkoutSession,
-): FinishedSessionExercises {
+export function toFinishedSessionExercises(session: FinishedWorkoutSession): FinishedSessionExercises {
   return {
     id: session.id,
     workout: { id: session.workout.id, name: session.workout.name },

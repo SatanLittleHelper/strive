@@ -100,16 +100,12 @@ describe('Общая ссылка на сессию', () => {
   it('[ss-I5] чужая сессия не получает ссылку', async () => {
     const { id, sessionId } = await newSession(OTHER_DEVICE_ID);
 
-    await expect(repository().getOrCreateShare(DEVICE_ID, sessionId)).rejects.toBeInstanceOf(
-      NotFoundException,
-    );
+    await expect(repository().getOrCreateShare(DEVICE_ID, sessionId)).rejects.toBeInstanceOf(NotFoundException);
     await expect(columnsOf(id)).resolves.toEqual({ token: null, expiresAt: null });
   });
 
   it('[ss-I6] несуществующая сессия — 404', async () => {
-    await expect(repository().getOrCreateShare(DEVICE_ID, UNKNOWN_ID)).rejects.toBeInstanceOf(
-      NotFoundException,
-    );
+    await expect(repository().getOrCreateShare(DEVICE_ID, UNKNOWN_ID)).rejects.toBeInstanceOf(NotFoundException);
   });
 
   it('[ss-I7] отзыв обнуляет токен и срок', async () => {
@@ -135,16 +131,12 @@ describe('Общая ссылка на сессию', () => {
     const { id, sessionId } = await newSession();
     const link = await repository().getOrCreateShare(DEVICE_ID, sessionId);
 
-    await expect(repository().revokeShare(OTHER_DEVICE_ID, sessionId)).rejects.toBeInstanceOf(
-      NotFoundException,
-    );
+    await expect(repository().revokeShare(OTHER_DEVICE_ID, sessionId)).rejects.toBeInstanceOf(NotFoundException);
     await expect(columnsOf(id)).resolves.toMatchObject({ token: link.token });
   });
 
   it('[ss-I10] отзыв несуществующей сессии — 404', async () => {
-    await expect(repository().revokeShare(DEVICE_ID, UNKNOWN_ID)).rejects.toBeInstanceOf(
-      NotFoundException,
-    );
+    await expect(repository().revokeShare(DEVICE_ID, UNKNOWN_ID)).rejects.toBeInstanceOf(NotFoundException);
   });
 
   it('[ss-I11] действующая ссылка видна в активной сессии и в сессии по идентификатору', async () => {
@@ -209,9 +201,7 @@ describe('Общая ссылка на сессию', () => {
   });
 
   it('[ss-I16] неизвестный токен — не найдено', async () => {
-    await expect(repository().getByShareToken('unknown-token')).rejects.toBeInstanceOf(
-      NotFoundException,
-    );
+    await expect(repository().getByShareToken('unknown-token')).rejects.toBeInstanceOf(NotFoundException);
   });
 
   it('[ss-I17] отозванный токен — не найдено', async () => {
@@ -219,8 +209,6 @@ describe('Общая ссылка на сессию', () => {
     const link = await repository().getOrCreateShare(DEVICE_ID, sessionId);
     await repository().revokeShare(DEVICE_ID, sessionId);
 
-    await expect(repository().getByShareToken(link.token)).rejects.toBeInstanceOf(
-      NotFoundException,
-    );
+    await expect(repository().getByShareToken(link.token)).rejects.toBeInstanceOf(NotFoundException);
   });
 });

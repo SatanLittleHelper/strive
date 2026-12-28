@@ -2,13 +2,7 @@ import { expect, test } from '@playwright/test';
 import { MOBILE_VIEWPORT } from './e2e.constants';
 import { fullExercise, makeSession, ok, setsOf } from './support/session.fixtures';
 import { progressBar } from './support/session.page';
-import {
-  mockShared,
-  SHARED_POLL_MS,
-  SHARED_TOKEN,
-  toSharedActive,
-  toSharedFinished,
-} from './support/shared.fixtures';
+import { mockShared, SHARED_POLL_MS, SHARED_TOKEN, toSharedActive, toSharedFinished } from './support/shared.fixtures';
 
 const SHARED_PATH = `/s/${SHARED_TOKEN}`;
 const INVALID_MESSAGE = 'Ссылка недействительна';
@@ -35,11 +29,7 @@ const SESSION_B = makeSession({
 
 const SUPERSET_SESSION = makeSession({
   supersetGroups: [null, 1, 1],
-  results: [
-    ...fullExercise(0),
-    ...setsOf({ index: 1, setNumbers: [1] }),
-    ...setsOf({ index: 2, setNumbers: [1] }),
-  ],
+  results: [...fullExercise(0), ...setsOf({ index: 1, setNumbers: [1] }), ...setsOf({ index: 2, setNumbers: [1] })],
 });
 
 test.describe('страница друга', () => {
@@ -70,10 +60,7 @@ test.describe('страница друга', () => {
 
   test('[ss-E15] прогресс обновляется при следующем опросе', async ({ page }) => {
     await page.clock.install();
-    await mockShared(page, [
-      { body: toSharedActive(SESSION_A) },
-      { body: toSharedActive(SESSION_B) },
-    ]);
+    await mockShared(page, [{ body: toSharedActive(SESSION_A) }, { body: toSharedActive(SESSION_B) }]);
     await page.goto(SHARED_PATH);
     await expect(page.getByText(PLAN_SET_TEXT)).toHaveCount(CURRENT_SETS_A);
 
@@ -113,11 +100,7 @@ test.describe('страница друга', () => {
 
   test('[ss-E18] сетевая ошибка при опросе оставляет данные на экране', async ({ page }) => {
     await page.clock.install();
-    await mockShared(page, [
-      { body: toSharedActive(SESSION_A) },
-      { abort: true },
-      { body: toSharedActive(SESSION_B) },
-    ]);
+    await mockShared(page, [{ body: toSharedActive(SESSION_A) }, { abort: true }, { body: toSharedActive(SESSION_B) }]);
     await page.goto(SHARED_PATH);
     await expect(page.getByText(PLAN_SET_TEXT)).toHaveCount(CURRENT_SETS_A);
 
@@ -165,9 +148,7 @@ test.describe('страница друга', () => {
     await expect(page.getByRole('heading', { name: STATUS_HEADING, level: 1 })).toBeVisible();
   });
 
-  test('[ss-E21] страница открывается вне оболочки приложения и не показывает заметок', async ({
-    page,
-  }) => {
+  test('[ss-E21] страница открывается вне оболочки приложения и не показывает заметок', async ({ page }) => {
     // сервер заметок не отдаёт; страница не должна выводить их, даже если поле окажется в ответе
     const leaked = toSharedActive(SESSION_A);
     const withNote = {

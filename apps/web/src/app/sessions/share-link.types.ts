@@ -5,3 +5,8 @@ export interface ShareLinkParams {
   origin?: string;
   nav?: Navigator;
 }
+
+export interface ShareMessage {
+  type: 'success' | 'error';
+  text: string;
+}

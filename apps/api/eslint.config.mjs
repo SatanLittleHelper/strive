@@ -1,6 +1,6 @@
 // ai-dev-kit:imports:start
 import { fileURLToPath as kitFileURLToPath } from 'node:url';
-import { nestjs as kitNestjs } from '../../.claude/ai-dev-kit/configs/lint/nestjs.mjs';
+import { nestjs as kitNestjs } from '../../.shared-rules/configs/lint/nestjs.mjs';
 import kitBase from '../../eslint.config.mjs';
 
 const kitRoot = kitFileURLToPath(new URL('../../', import.meta.url));

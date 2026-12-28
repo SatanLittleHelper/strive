@@ -1,0 +1,25 @@
+<div tuiCell="l">
+  <span tuiTitle>
+    {{ item().name }}
+    <span tuiSubtitle>Подходов: {{ item().doneSets }} из {{ item().plannedSets }}</span>
+  </span>
+  <span
+    tuiBadge
+    [appearance]="statusAppearance[item().status]"
+    >{{ statusLabel[item().status] }}</span
+  >
+</div>
+@if (item().sets.length > 0) {
+  <ul class="grid pb-2">
+    @for (set of item().sets; track set.setNumber) {
+      <li tuiCell="l">
+        <span tuiTitle>
+          {{ set.weight }} кг × {{ set.reps }}
+          @if (set.rpe !== null) {
+            <span tuiSubtitle>RPE {{ set.rpe }}</span>
+          }
+        </span>
+      </li>
+    }
+  </ul>
+}

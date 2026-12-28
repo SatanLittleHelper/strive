@@ -1,11 +1,6 @@
 import type { SetResult } from '@strive/api-interfaces';
 import { describe, expect, it } from 'vitest';
-import {
-  formatDuration,
-  formatSessionSummary,
-  formatSetCount,
-  formatVolume,
-} from './format-session-summary';
+import { formatDuration, formatSessionSummary, formatSetCount, formatVolume } from './format-session-summary';
 
 const FIRST_EXERCISE_ID = 1;
 const SECOND_EXERCISE_ID = 2;
@@ -43,11 +38,7 @@ describe('formatSetCount', () => {
 
 describe('formatSessionSummary', () => {
   it('[H2-U7] считает уникальные упражнения и все подходы', () => {
-    const results = [
-      setOf(FIRST_EXERCISE_ID, 1),
-      setOf(FIRST_EXERCISE_ID, 2),
-      setOf(SECOND_EXERCISE_ID, 1),
-    ];
+    const results = [setOf(FIRST_EXERCISE_ID, 1), setOf(FIRST_EXERCISE_ID, 2), setOf(SECOND_EXERCISE_ID, 1)];
 
     expect(formatSessionSummary(results)).toBe('2 упражнения · 3 подхода');
   });

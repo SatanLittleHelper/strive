@@ -1,18 +1,12 @@
-import {
-  createParamDecorator,
-  InternalServerErrorException,
-  type ExecutionContext,
-} from '@nestjs/common';
+import { createParamDecorator, InternalServerErrorException, type ExecutionContext } from '@nestjs/common';
 import type { DeviceIdRequest } from './device-id.types.js';
 
-export const DeviceId = createParamDecorator(
-  (_data: unknown, context: ExecutionContext): string => {
-    const { deviceId } = context.switchToHttp().getRequest<DeviceIdRequest>();
+export const DeviceId = createParamDecorator((_data: unknown, context: ExecutionContext): string => {
+  const { deviceId } = context.switchToHttp().getRequest<DeviceIdRequest>();
 
-    if (deviceId === undefined) {
-      throw new InternalServerErrorException('DeviceIdGuard не применён к маршруту');
-    }
+  if (deviceId === undefined) {
+    throw new InternalServerErrorException('DeviceIdGuard не применён к маршруту');
+  }
 
-    return deviceId;
-  },
-);
+  return deviceId;
+});

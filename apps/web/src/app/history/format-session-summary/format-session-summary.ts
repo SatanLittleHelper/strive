@@ -22,9 +22,7 @@ export function formatSetCount(count: number): string {
 export function formatSessionSummary(results: SetResult[]): string {
   const exerciseCount = new Set(results.map((set) => set.workoutExerciseId)).size;
 
-  return [formatExerciseCount(exerciseCount), formatSetCount(results.length)].join(
-    SUMMARY_SEPARATOR,
-  );
+  return [formatExerciseCount(exerciseCount), formatSetCount(results.length)].join(SUMMARY_SEPARATOR);
 }
 
 export function formatDuration(startedAt: string, finishedAt: string): string {

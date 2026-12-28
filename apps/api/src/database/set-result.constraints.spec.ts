@@ -41,9 +41,7 @@ describe('Ограничения таблицы set_result', () => {
     });
     await insertSetResult({ client: getClient(), sessionId, workoutExerciseId });
 
-    await expect(
-      insertSetResult({ client: getClient(), sessionId, workoutExerciseId }),
-    ).rejects.toMatchObject({
+    await expect(insertSetResult({ client: getClient(), sessionId, workoutExerciseId })).rejects.toMatchObject({
       code: UNIQUE_VIOLATION,
     });
   });
@@ -65,25 +63,25 @@ describe('Ограничения таблицы set_result', () => {
   it('не допускает отрицательный вес', async () => {
     const sessionId = await createSession();
 
-    await expect(
-      insertSetResult({ client: getClient(), sessionId, weight: -1 }),
-    ).rejects.toMatchObject({ code: CHECK_VIOLATION });
+    await expect(insertSetResult({ client: getClient(), sessionId, weight: -1 })).rejects.toMatchObject({
+      code: CHECK_VIOLATION,
+    });
   });
 
   it('не допускает нулевое число повторов', async () => {
     const sessionId = await createSession();
 
-    await expect(
-      insertSetResult({ client: getClient(), sessionId, reps: 0 }),
-    ).rejects.toMatchObject({ code: CHECK_VIOLATION });
+    await expect(insertSetResult({ client: getClient(), sessionId, reps: 0 })).rejects.toMatchObject({
+      code: CHECK_VIOLATION,
+    });
   });
 
   it('не допускает нулевой номер подхода', async () => {
     const sessionId = await createSession();
 
-    await expect(
-      insertSetResult({ client: getClient(), sessionId, setNumber: 0 }),
-    ).rejects.toMatchObject({ code: CHECK_VIOLATION });
+    await expect(insertSetResult({ client: getClient(), sessionId, setNumber: 0 })).rejects.toMatchObject({
+      code: CHECK_VIOLATION,
+    });
   });
 
   it('[I5] не допускает подход с несуществующей строкой плана', async () => {
@@ -109,13 +107,12 @@ describe('Ограничения таблицы set_result', () => {
     });
     await insertSetResult({ client: getClient(), sessionId, workoutExerciseId });
 
-    await expect(
-      getClient().query('DELETE FROM exercise WHERE id = $1', [exerciseId]),
-    ).rejects.toMatchObject({ code: FOREIGN_KEY_VIOLATION });
-    const remaining = await getClient().query(
-      'SELECT 1 FROM set_result WHERE workout_exercise_id = $1',
-      [workoutExerciseId],
-    );
+    await expect(getClient().query('DELETE FROM exercise WHERE id = $1', [exerciseId])).rejects.toMatchObject({
+      code: FOREIGN_KEY_VIOLATION,
+    });
+    const remaining = await getClient().query('SELECT 1 FROM set_result WHERE workout_exercise_id = $1', [
+      workoutExerciseId,
+    ]);
     expect(remaining.rowCount).toBe(1);
   });
 
@@ -158,13 +155,10 @@ describe('Ограничения таблицы set_result', () => {
     const { sessionId, rowId } = await insertPlanRow();
     await insertSetResult({ client: getClient(), sessionId, workoutExerciseId: rowId });
 
-    await expect(
-      getClient().query('DELETE FROM workout_exercise WHERE id = $1', [rowId]),
-    ).rejects.toMatchObject({ code: FOREIGN_KEY_VIOLATION });
-    const remaining = await getClient().query(
-      'SELECT 1 FROM set_result WHERE workout_exercise_id = $1',
-      [rowId],
-    );
+    await expect(getClient().query('DELETE FROM workout_exercise WHERE id = $1', [rowId])).rejects.toMatchObject({
+      code: FOREIGN_KEY_VIOLATION,
+    });
+    const remaining = await getClient().query('SELECT 1 FROM set_result WHERE workout_exercise_id = $1', [rowId]);
     expect(remaining.rowCount).toBe(1);
   });
 

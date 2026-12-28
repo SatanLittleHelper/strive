@@ -16,7 +16,5 @@ import { formatExerciseCount } from '../format-exercise-count';
 export class WorkoutCardComponent {
   readonly workout = input.required<WorkoutSummary>();
 
-  protected readonly exerciseCount = computed(() =>
-    formatExerciseCount(this.workout().exerciseCount),
-  );
+  protected readonly exerciseCount = computed(() => formatExerciseCount(this.workout().exerciseCount));
 }

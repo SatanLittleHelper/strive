@@ -1,0 +1,24 @@
+{
+  "version": 1,
+  "files": {
+    "configs/lint/angular.mjs": "d0ba18d3baa6c9b73818d61038cb579b029bb38bf64967c7aa8eca4220be46a1",
+    "configs/lint/eslint-version.mjs": "42f2dc2dae0aebd9417ef5a30815ec8055adc48f541bf2f546c6d46f821eb123",
+    "configs/lint/nestjs.mjs": "d0a62d2480b5ad68c803ce5fc9bf76893e3ce1d082475c9eba152b3e4b1e7d10",
+    "configs/lint/nx.mjs": "a403ada867ea9fb4a30444a1694ffafb57fbbe4d395fc9bbab2050ef06963ddb",
+    "configs/lint/plugin.mjs": "e32e6d01f03bc12d255050a5228f970696653134ef0a8eecca4d6f502d970c6f",
+    "configs/lint/resolve.mjs": "84a901f0dfe6b72b158389d0225bd730419d7670656b718d39e8516594a63681",
+    "configs/lint/rules/angular.mjs": "1ca63b98233721e500e20312a610d3005d169a8ab2836899d5ff5946ab46009d",
+    "configs/lint/rules/constants.mjs": "f9e54be82cdac9924f3134b8d488493e204de4a678df05a178a745f426affe0b",
+    "configs/lint/rules/cron.mjs": "f506b9516b86ddeb09a2080b759e521519d592603453e1ba1202f2e7f0831761",
+    "configs/lint/rules/manual-date.mjs": "b2ee4a872f200e3d7713eec1336a9ab1b3685904e7d12c46d20518134f45ab59",
+    "configs/lint/rules/max-params.mjs": "729b87227a8666c3f2ae15716afeb2eb8548a742be1934e91a83a50f4843aa9f",
+    "configs/lint/rules/object-intersection.mjs": "bbeacce5b758e79e472606a5efef92414e14e3c9060f83190b07dae9cbb83c8f",
+    "configs/lint/rules/prefer-switch.mjs": "1a3094b08d91c8d6cf4a328029895440153375f45fff864a9273bfaa4f138b48",
+    "configs/lint/rules/reexport.mjs": "41797635618476a476a554416cb0792fd30dbf6aa9b974ef08d1719b9f64817e",
+    "configs/lint/rules/template.mjs": "8aefc76e37aeaae44e3a799e41728bf5e7b272ae9ac8b71a49f4739e974a5d08",
+    "configs/lint/rules/types-file.mjs": "a52872a81a7632c05c87e0330830489bc5f74555383a2f8fa35916790fc79cc6",
+    "configs/lint/typescript.mjs": "a7d107fd383380c963c0e8e9405562171ae5ee138318c86f5c907d752adf2bea",
+    "configs/lint/with-ignores.mjs": "60c55001557074df3577b1510cbc1b9868bb175cce96e7fb215a335714d10b9a",
+    "configs/prettier.mjs": "01f2dbacfc80a6593a2781e3f18de6608a3c185c4b95b375ab8069ca23a9c9df"
+  }
+}

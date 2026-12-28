@@ -7,15 +7,7 @@ const FIRST = { exerciseId: 1, name: 'Приседания со штангой' 
 const SECOND = { exerciseId: 2, name: 'Жим лёжа' };
 const SINGLE = { exerciseId: 3, name: 'Тяга штанги в наклоне' };
 
-function exerciseOf({
-  exerciseId,
-  name,
-  group,
-}: {
-  exerciseId: number;
-  name: string;
-  group: number | null;
-}) {
+function exerciseOf({ exerciseId, name, group }: { exerciseId: number; name: string; group: number | null }) {
   return {
     workoutExerciseId: exerciseId,
     exerciseId,
@@ -42,16 +34,10 @@ test.describe('детали истории с суперсетом', () => {
     });
     await page.goto(`/history/${SUMMARY_ID}`);
 
-    await expect(page.getByRole('heading', { level: 2 })).toHaveText([
-      FIRST.name,
-      SECOND.name,
-      SINGLE.name,
-    ]);
+    await expect(page.getByRole('heading', { level: 2 })).toHaveText([FIRST.name, SECOND.name, SINGLE.name]);
     await expect(page.getByRole('main').getByText('Суперсет', { exact: true })).toHaveCount(2);
     await expect(
-      page
-        .locator('section[tuiCardLarge]', { hasText: SINGLE.name })
-        .getByText('Суперсет', { exact: true }),
+      page.locator('section[tuiCardLarge]', { hasText: SINGLE.name }).getByText('Суперсет', { exact: true }),
     ).toHaveCount(0);
   });
 });

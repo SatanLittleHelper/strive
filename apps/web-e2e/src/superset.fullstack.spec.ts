@@ -3,7 +3,8 @@ import { expect, test, type Page } from '@playwright/test';
 import { MOBILE_VIEWPORT } from './e2e.constants';
 import { fillSetForm } from './support/session.fixtures';
 import { exerciseHeading, saveButton } from './support/session.page';
-import { createSupersetWorkout, type SupersetWorkout } from './support/superset.db';
+import { createSupersetWorkout } from './support/superset.db';
+import type { SupersetWorkout } from './support/superset.types';
 
 const DEVICE_STORAGE_KEY = 'strive.device-id';
 const WEIGHT = '40';
@@ -43,36 +44,20 @@ test.describe('суперсет на реальном API', () => {
     await expect(page).toHaveURL(/\/workouts\/session$/);
 
     // порядок экрана: Блок №1, Махи(2) №1, Блок №2, Махи(2) №2, Махи(3) №1, Французский №1, Махи(3) №2, Французский №2
-    for (const [index, name] of [
-      block,
-      lateral,
-      block,
-      lateral,
-      lateral,
-      french,
-      lateral,
-      french,
-    ].entries()) {
+    for (const [index, name] of [block, lateral, block, lateral, lateral, french, lateral, french].entries()) {
       await expect(exerciseHeading(page, name)).toBeVisible();
       await saveSet(page, Math.floor((index % (GROUP_LENGTH * SETS_PER_ROW)) / GROUP_LENGTH) + 1);
     }
     await page.getByRole('button', { name: 'Завершить', exact: true }).first().click();
     await expect(page).toHaveURL(/\/history\/\d+$/);
 
-    await expect(page.getByRole('heading', { level: 2 })).toHaveText([
-      block,
-      lateral,
-      lateral,
-      french,
-    ]);
+    await expect(page.getByRole('heading', { level: 2 })).toHaveText([block, lateral, lateral, french]);
     const cards = page.getByRole('main').locator('section[tuiCardLarge]');
     const expectedNames = [block, lateral, lateral, french];
     await expect(cards).toHaveCount(expectedNames.length);
     for (const index of expectedNames.keys()) {
       await expect(cards.nth(index).getByRole('listitem')).toHaveCount(SETS_PER_ROW);
     }
-    await expect(page.getByRole('main').getByRole('listitem')).toHaveCount(
-      expectedNames.length * SETS_PER_ROW,
-    );
+    await expect(page.getByRole('main').getByRole('listitem')).toHaveCount(expectedNames.length * SETS_PER_ROW);
   });
 });

@@ -1,10 +1,4 @@
-import {
-  BadRequestException,
-  ConflictException,
-  Inject,
-  Injectable,
-  NotFoundException,
-} from '@nestjs/common';
+import { BadRequestException, ConflictException, Inject, Injectable, NotFoundException } from '@nestjs/common';
 import {
   SET_RESULT_LIMITS,
   type SaveSetResultRequest,
@@ -255,9 +249,7 @@ export class SessionRepository {
         exerciseId,
         entries: rows
           .flatMap((row) => {
-            const sets = row.set_results.filter(
-              (set) => Number(set.workout_exercise.exercise_id) === exerciseId,
-            );
+            const sets = row.set_results.filter((set) => Number(set.workout_exercise.exercise_id) === exerciseId);
             if (sets.length === 0 || row.finished_at === null) return [];
 
             return [

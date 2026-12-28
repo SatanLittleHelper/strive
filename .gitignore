@@ -70,3 +70,6 @@ __screenshots__/
 .claude/dev-conventions.local.json
 .sidecar-implement/
 .sidecar/
+/tmp/
+docs/*/steps/*/*.md
+!docs/*/steps/*/*-design.md

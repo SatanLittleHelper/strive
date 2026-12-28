@@ -1,19 +1,8 @@
 import { expect, test } from '@playwright/test';
 import { DESKTOP_VIEWPORT, MOBILE_VIEWPORT } from './e2e.constants';
 import { fullExercise, makeSession, ok, setsOf, STARTED_AT } from './support/session.fixtures';
-import {
-  bottomFinishButton,
-  finishButton,
-  position,
-  saveButton,
-  setForm,
-} from './support/session.page';
-import {
-  makeFinishedSession,
-  makeSummary,
-  mockSessionList,
-  mockSummary,
-} from './support/history.fixtures';
+import { bottomFinishButton, finishButton, position, saveButton, setForm } from './support/session.page';
+import { makeFinishedSession, makeSummary, mockSessionList, mockSummary } from './support/history.fixtures';
 import { startSessionServer } from './support/session.server';
 
 const HTTP_ERROR = 500;
@@ -21,11 +10,7 @@ const SESSION_ID = 1;
 const OTHER_SESSION_ID = 8;
 const MAX_COLUMN_WIDTH = 720;
 const ALL_DONE = [...fullExercise(0), ...fullExercise(1), ...fullExercise(2)];
-const FIRST_MISSING_SET = [
-  ...setsOf({ index: 0, setNumbers: [1, 2] }),
-  ...fullExercise(1),
-  ...fullExercise(2),
-];
+const FIRST_MISSING_SET = [...setsOf({ index: 0, setNumbers: [1, 2] }), ...fullExercise(1), ...fullExercise(2)];
 const FINISH_DIALOG = 'Завершить тренировку?';
 
 test.describe('действие и завершение', () => {
@@ -33,9 +18,7 @@ test.describe('действие и завершение', () => {
 
   test('[rf-E7] завершение открывает детали именно этой тренировки', async ({ page }) => {
     await startSessionServer(page, { session: makeSession({ results: ALL_DONE }) });
-    await mockSessionList(page, [
-      makeFinishedSession({ id: OTHER_SESSION_ID, name: 'Тренировка B' }),
-    ]);
+    await mockSessionList(page, [makeFinishedSession({ id: OTHER_SESSION_ID, name: 'Тренировка B' })]);
     await mockSummary({
       page,
       id: SESSION_ID,
@@ -121,9 +104,7 @@ test.describe('действие и завершение', () => {
     expect(server.finishes).toEqual(['POST']);
   });
 
-  test('нижняя «Завершить тренировку» при неполных подходах тоже просит подтверждение', async ({
-    page,
-  }) => {
+  test('нижняя «Завершить тренировку» при неполных подходах тоже просит подтверждение', async ({ page }) => {
     const server = await startSessionServer(page, {
       session: makeSession({ results: FIRST_MISSING_SET }),
     });
@@ -137,9 +118,7 @@ test.describe('действие и завершение', () => {
     expect(server.finishes).toEqual([]);
   });
 
-  test('когда выполнены все подходы, «Завершить тренировку» завершает без диалога', async ({
-    page,
-  }) => {
+  test('когда выполнены все подходы, «Завершить тренировку» завершает без диалога', async ({ page }) => {
     const server = await startSessionServer(page, { session: makeSession({ results: ALL_DONE }) });
     await page.goto('/workouts/session');
 
@@ -150,16 +129,12 @@ test.describe('действие и завершение', () => {
     expect(server.finishes).toEqual(['POST']);
   });
 
-  test('[rf-E10] ошибка завершения оставляет на экране тренировки, повтор открывает детали', async ({
-    page,
-  }) => {
+  test('[rf-E10] ошибка завершения оставляет на экране тренировки, повтор открывает детали', async ({ page }) => {
     await startSessionServer(page, { finishStatus: HTTP_ERROR });
     await page.goto('/workouts/session');
     await finishButton(page).click();
     await page.getByRole('dialog').getByRole('button', { name: 'Завершить', exact: true }).click();
-    await expect(page.getByRole('alert')).toContainText(
-      'Не удалось завершить тренировку. Попробуйте ещё раз.',
-    );
+    await expect(page.getByRole('alert')).toContainText('Не удалось завершить тренировку. Попробуйте ещё раз.');
     await expect(page).toHaveURL(/\/workouts\/session$/);
     await page.route('**/api/sessions/1/finish', (route) =>
       route.fulfill({ json: ok({ ...makeSession(), finishedAt: STARTED_AT }) }),

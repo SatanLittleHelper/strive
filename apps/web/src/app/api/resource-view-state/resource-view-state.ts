@@ -1,9 +1,6 @@
 import type { ResourceViewState, ResourceViewStateParams } from './resource-view-state.types';
 
-export function getResourceViewState({
-  status,
-  isEmpty,
-}: ResourceViewStateParams): ResourceViewState {
+export function getResourceViewState({ status, isEmpty }: ResourceViewStateParams): ResourceViewState {
   switch (status) {
     case 'error':
       return 'error';

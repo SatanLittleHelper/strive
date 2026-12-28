@@ -1,12 +1,6 @@
 import { expect, test, type Route } from '@playwright/test';
 import { MOBILE_VIEWPORT } from './e2e.constants';
-import {
-  errorBody as error,
-  makeSession,
-  mockActive,
-  mockHistory,
-  ok,
-} from './support/session.fixtures';
+import { errorBody as error, makeSession, mockActive, mockHistory, ok } from './support/session.fixtures';
 import { position, repsField, weightField } from './support/session.page';
 import { startSessionServer } from './support/session.server';
 import { swipe } from './support/swipe';
@@ -87,9 +81,7 @@ test.describe('навигация между упражнениями', () => {
     await expect(repsField(page)).toBeVisible();
   });
 
-  test('вертикальный жест прокручивает страницу и не переключает упражнение @touch', async ({
-    page,
-  }) => {
+  test('вертикальный жест прокручивает страницу и не переключает упражнение @touch', async ({ page }) => {
     await startSessionServer(page);
     await page.goto('/workouts/session');
     await page.evaluate(() => {
@@ -125,9 +117,7 @@ test.describe('состояния экрана тренировки', () => {
   });
 
   test('ошибка загрузки и повторный запрос', async ({ page }) => {
-    await page.route('**/api/sessions/active', (route) =>
-      route.fulfill({ status: HTTP_ERROR, json: error }),
-    );
+    await page.route('**/api/sessions/active', (route) => route.fulfill({ status: HTTP_ERROR, json: error }));
     await page.goto('/workouts/session');
     await expect(page.getByRole('alert')).toContainText('Не удалось загрузить активную тренировку');
     await page.unroute('**/api/sessions/active');
@@ -150,14 +140,8 @@ test.describe('маршрут экрана тренировки', () => {
   test('на экране тренировки вкладка «Тренировки» активна, «Главная» нет', async ({ page }) => {
     await page.goto('/workouts/session');
 
-    await expect(page.getByRole('link', { name: 'Тренировки', exact: true })).toHaveAttribute(
-      'aria-current',
-      'page',
-    );
-    await expect(page.getByRole('link', { name: 'Главная', exact: true })).not.toHaveAttribute(
-      'aria-current',
-      'page',
-    );
+    await expect(page.getByRole('link', { name: 'Тренировки', exact: true })).toHaveAttribute('aria-current', 'page');
+    await expect(page.getByRole('link', { name: 'Главная', exact: true })).not.toHaveAttribute('aria-current', 'page');
   });
 
   test('пустое состояние ведёт в каталог', async ({ page }) => {
@@ -166,19 +150,14 @@ test.describe('маршрут экрана тренировки', () => {
     await page.goto('/workouts/session');
 
     await expect(page.getByText('Нет активной тренировки')).toBeVisible();
-    await expect(page.getByRole('link', { name: 'Выбрать тренировку' })).toHaveAttribute(
-      'href',
-      '/workouts',
-    );
+    await expect(page.getByRole('link', { name: 'Выбрать тренировку' })).toHaveAttribute('href', '/workouts');
   });
 
   test('«Начать» в деталях тренировки ведёт на экран тренировки', async ({ page }) => {
     await page.unroute('**/api/sessions/active');
     await mockActive(page, null);
     await page.route('**/api/workouts/1', (route) => route.fulfill({ json: ok(SESSION.workout) }));
-    await page.route('**/api/sessions', (route) =>
-      route.fulfill({ status: HTTP_CREATED, json: ok(SESSION) }),
-    );
+    await page.route('**/api/sessions', (route) => route.fulfill({ status: HTTP_CREATED, json: ok(SESSION) }));
     await page.goto('/workouts/1');
 
     await page.getByRole('button', { name: 'Начать', exact: true }).click();
@@ -188,16 +167,12 @@ test.describe('маршрут экрана тренировки', () => {
 
   test('ошибка старта показана в деталях, 409 открывает существующую сессию', async ({ page }) => {
     await page.route('**/api/workouts/1', (route) => route.fulfill({ json: ok(SESSION.workout) }));
-    await page.route('**/api/sessions', (route) =>
-      route.fulfill({ status: HTTP_ERROR, json: error }),
-    );
+    await page.route('**/api/sessions', (route) => route.fulfill({ status: HTTP_ERROR, json: error }));
     await page.goto('/workouts/1');
     await page.getByRole('button', { name: 'Начать', exact: true }).click();
     await expect(page.getByRole('alert')).toContainText('Не удалось начать тренировку');
     await page.unroute('**/api/sessions');
-    await page.route('**/api/sessions', (route) =>
-      route.fulfill({ status: HTTP_CONFLICT, json: error }),
-    );
+    await page.route('**/api/sessions', (route) => route.fulfill({ status: HTTP_CONFLICT, json: error }));
 
     await page.getByRole('button', { name: 'Начать', exact: true }).click();
 

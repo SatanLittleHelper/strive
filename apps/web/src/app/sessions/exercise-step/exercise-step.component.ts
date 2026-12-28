@@ -7,12 +7,7 @@ import {
   signal,
   type ResourceStatus,
 } from '@angular/core';
-import type {
-  ExerciseHistory,
-  SetResult,
-  WorkoutExercise,
-  WorkoutSession,
-} from '@strive/api-interfaces';
+import type { ExerciseHistory, SetResult, WorkoutExercise, WorkoutSession } from '@strive/api-interfaces';
 import { TuiButton, TuiTitle } from '@taiga-ui/core';
 import { TuiCardLarge } from '@taiga-ui/layout';
 import {
@@ -34,14 +29,7 @@ import { SetRingsComponent } from '../set-rings';
 
 @Component({
   selector: 'app-exercise-step',
-  imports: [
-    TuiButton,
-    TuiCardLarge,
-    TuiTitle,
-    ExerciseHistoryComponent,
-    SetEditorComponent,
-    SetRingsComponent,
-  ],
+  imports: [TuiButton, TuiCardLarge, TuiTitle, ExerciseHistoryComponent, SetEditorComponent, SetRingsComponent],
   templateUrl: './exercise-step.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
   host: { class: 'block' },

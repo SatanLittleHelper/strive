@@ -129,11 +129,7 @@ describe('WorkoutRepository', () => {
     const workout = await createRepository().getById(Number(workoutId));
     if (workout === null) throw new Error('нет тренировки');
 
-    expect(workout.exercises.map((item) => item.supersetGroup)).toEqual([
-      SUPERSET_GROUP,
-      SUPERSET_GROUP,
-      null,
-    ]);
+    expect(workout.exercises.map((item) => item.supersetGroup)).toEqual([SUPERSET_GROUP, SUPERSET_GROUP, null]);
   });
   it('[I3] отдаёт оба вхождения с id строк плана и группами', async () => {
     const LATERAL_NAME = 'Махи';
@@ -160,14 +156,7 @@ describe('WorkoutRepository', () => {
     const workout = await createRepository().getById(Number(workoutId));
     if (workout === null) throw new Error('нет тренировки');
 
-    expect(
-      workout.exercises.map((item) => [
-        item.id,
-        item.exercise.id,
-        item.occurrence,
-        item.supersetGroup,
-      ]),
-    ).toEqual([
+    expect(workout.exercises.map((item) => [item.id, item.exercise.id, item.occurrence, item.supersetGroup])).toEqual([
       [Number(firstRow), Number(lateralId), 1, 1],
       [Number(secondRow), Number(lateralId), 2, 2],
       [expect.any(Number), Number(pressId), 1, null],

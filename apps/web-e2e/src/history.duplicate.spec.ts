@@ -4,13 +4,7 @@ import { historySet, makeSummary, mockSummary, SUMMARY_ID } from './support/hist
 
 const LATERAL = { exerciseId: 2, name: 'Жим лёжа' };
 
-function card({
-  workoutExerciseId,
-  setNumbers,
-}: {
-  workoutExerciseId: number;
-  setNumbers: number[];
-}) {
+function card({ workoutExerciseId, setNumbers }: { workoutExerciseId: number; setNumbers: number[] }) {
   return {
     workoutExerciseId,
     exerciseId: LATERAL.exerciseId,

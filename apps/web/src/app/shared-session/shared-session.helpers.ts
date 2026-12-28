@@ -1,17 +1,7 @@
-import type {
-  SetResult,
-  SharedSessionResponse,
-  WorkoutExercise,
-  WorkoutSession,
-} from '@strive/api-interfaces';
+import type { SetResult, SharedSessionResponse, WorkoutExercise, WorkoutSession } from '@strive/api-interfaces';
 import { getSavedSetNumbers, isExerciseDone } from '../sessions';
 import { groupSupersets } from '../workouts';
-import type {
-  SharedCounters,
-  SharedExerciseStatus,
-  SharedExerciseView,
-  SharedView,
-} from './shared-session.types';
+import type { SharedCounters, SharedExerciseStatus, SharedExerciseView, SharedView } from './shared-session.types';
 
 // существующие помощники прогресса принимают WorkoutSession; заметок у друга нет
 function toProgressSession(shared: SharedSessionResponse): WorkoutSession {
@@ -26,21 +16,14 @@ function toProgressSession(shared: SharedSessionResponse): WorkoutSession {
 
 // подходы сверх плана не считаются
 function countDoneSets(exercise: WorkoutExercise, results: SetResult[]): number {
-  return [...getSavedSetNumbers({ exercise, results })].filter(
-    (setNumber) => setNumber <= exercise.sets,
-  ).length;
+  return [...getSavedSetNumbers({ exercise, results })].filter((setNumber) => setNumber <= exercise.sets).length;
 }
 
 function getCounters(session: WorkoutSession): SharedCounters {
   const { exercises } = session.workout;
-  const doneSets = exercises.reduce(
-    (sum, exercise) => sum + countDoneSets(exercise, session.results),
-    0,
-  );
+  const doneSets = exercises.reduce((sum, exercise) => sum + countDoneSets(exercise, session.results), 0);
   const totalSets = exercises.reduce((sum, exercise) => sum + exercise.sets, 0);
-  const doneExercises = exercises.filter((exercise) =>
-    isExerciseDone({ exercise, results: session.results }),
-  ).length;
+  const doneExercises = exercises.filter((exercise) => isExerciseDone({ exercise, results: session.results })).length;
 
   return {
     remainingSets: totalSets - doneSets,

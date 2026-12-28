@@ -10,10 +10,7 @@ describe('Интерцептор идентификатора устройств
   beforeEach(() => {
     localStorage.clear();
     TestBed.configureTestingModule({
-      providers: [
-        provideHttpClient(withInterceptors([deviceIdInterceptor])),
-        provideHttpClientTesting(),
-      ],
+      providers: [provideHttpClient(withInterceptors([deviceIdInterceptor])), provideHttpClientTesting()],
     });
   });
 

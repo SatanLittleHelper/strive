@@ -5,8 +5,7 @@ import type { ExerciseRow } from './superset-groups.types';
 export function groupSupersets(exercises: WorkoutExercise[]): ExerciseRow[] {
   return exercises.reduce<ExerciseRow[]>((rows, item) => {
     const last = rows.at(-1);
-    const joinsLast =
-      item.supersetGroup !== null && last?.items.at(-1)?.supersetGroup === item.supersetGroup;
+    const joinsLast = item.supersetGroup !== null && last?.items.at(-1)?.supersetGroup === item.supersetGroup;
     if (last && joinsLast) {
       last.items.push(item);
       last.superset = true;

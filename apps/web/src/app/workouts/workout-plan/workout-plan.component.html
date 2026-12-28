@@ -1,0 +1,31 @@
+<ol
+  appearance="neutral"
+  class="grid gap-3"
+  tuiCardLarge
+>
+  @for (row of rows(); track row.items[0].id) {
+    @if (row.superset) {
+      <li
+        class="-mx-3 my-3 rounded-xl px-3 py-3 bg-(--tui-background-neutral-1) shadow-[inset_4px_0_0_var(--tui-background-accent-1)]"
+        data-superset
+      >
+        <ul
+          aria-label="Суперсет"
+          class="grid gap-3"
+        >
+          @for (item of row.items; track item.id) {
+            <li tuiCell="l">
+              <span tuiTitle>{{ item.exercise.name }}</span>
+              <strong>{{ formatPlan(item) }}</strong>
+            </li>
+          }
+        </ul>
+      </li>
+    } @else {
+      <li tuiCell="l">
+        <span tuiTitle>{{ row.items[0].exercise.name }}</span>
+        <strong>{{ formatPlan(row.items[0]) }}</strong>
+      </li>
+    }
+  }
+</ol>

@@ -59,10 +59,9 @@ describe('selectAffectedSpecs', () => {
   });
 
   it('U2: изменённой спеки нет в пуле хука — штатный skip', () => {
-    assert.deepEqual(
-      selectAffectedSpecs({ changedFiles: [S('app.fullstack.spec.ts')], pool: HOOK_POOL }),
-      { skip: 'затронутые спеки не найдены' },
-    );
+    assert.deepEqual(selectAffectedSpecs({ changedFiles: [S('app.fullstack.spec.ts')], pool: HOOK_POOL }), {
+      skip: 'затронутые спеки не найдены',
+    });
   });
 
   it('U3: каталог фичи web тянет спекы с префиксом фичи, включая её fullstack', () => {
@@ -92,11 +91,7 @@ describe('selectAffectedSpecs', () => {
         pool: CI_POOL,
       }),
       {
-        specs: [
-          S('app.fullstack.spec.ts'),
-          S('history.fullstack.spec.ts'),
-          S('session.progress.fullstack.spec.ts'),
-        ],
+        specs: [S('app.fullstack.spec.ts'), S('history.fullstack.spec.ts'), S('session.progress.fullstack.spec.ts')],
       },
     );
   });
@@ -132,10 +127,9 @@ describe('selectAffectedSpecs', () => {
   });
 
   it('U9: нет изменений в web/api/e2e/libs — skip', () => {
-    assert.deepEqual(
-      selectAffectedSpecs({ changedFiles: ['README.md', 'devops/nginx.conf'], pool: CI_POOL }),
-      { skip: 'изменений в web/api/e2e/libs нет' },
-    );
+    assert.deepEqual(selectAffectedSpecs({ changedFiles: ['README.md', 'devops/nginx.conf'], pool: CI_POOL }), {
+      skip: 'изменений в web/api/e2e/libs нет',
+    });
   });
 
   it('U10: пересечение правил не дублирует и сортирует', () => {
@@ -155,11 +149,10 @@ describe('cli: ci-контракт (fail-closed)', () => {
   let branchSha = '';
 
   const git = (args) => {
-    const r = spawnSync(
-      'git',
-      ['-c', 'user.name=test', '-c', 'user.email=test@example.com', ...args],
-      { cwd: fixture, encoding: 'utf8' },
-    );
+    const r = spawnSync('git', ['-c', 'user.name=test', '-c', 'user.email=test@example.com', ...args], {
+      cwd: fixture,
+      encoding: 'utf8',
+    });
     assert.equal(r.status, 0, `git ${args.join(' ')}: ${r.stderr}`);
     return r.stdout.trim();
   };

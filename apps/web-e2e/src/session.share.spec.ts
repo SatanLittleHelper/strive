@@ -9,10 +9,7 @@ const SERVER_ERROR = 500;
 const SHARE_BUTTON = 'Поделиться';
 const REVOKE_BUTTON = 'Отозвать ссылку';
 
-async function mockShare(
-  page: Page,
-  postStatus = 200,
-): Promise<{ posts: number; deletes: number }> {
+async function mockShare(page: Page, postStatus = 200): Promise<{ posts: number; deletes: number }> {
   const counters = { posts: 0, deletes: 0 };
   await page.route(SHARE_URL, (route) => {
     if (route.request().method() === 'POST') {
@@ -34,17 +31,12 @@ test.describe('общая ссылка на экране тренировки', 
   test.use({ viewport: MOBILE_VIEWPORT });
 
   test.beforeEach(async ({ browserName, context, page }) => {
-    test.skip(
-      browserName !== 'chromium',
-      'Разрешения буфера обмена настраиваются только в Chromium',
-    );
+    test.skip(browserName !== 'chromium', 'Разрешения буфера обмена настраиваются только в Chromium');
     // Фиксированное время: срок ссылки LINK.expiresAt не должен истечь относительно реальных часов
     await page.clock.setFixedTime(new Date('2026-11-20T12:00:00.000Z'));
     await context.grantPermissions(['clipboard-read', 'clipboard-write']);
     // Web Share есть не во всех сборках Chromium: проверяем запасной путь с буфером
-    await page.addInitScript(() =>
-      Object.defineProperty(navigator, 'share', { value: undefined, configurable: true }),
-    );
+    await page.addInitScript(() => Object.defineProperty(navigator, 'share', { value: undefined, configurable: true }));
     await startSessionServer(page, { session: makeSession() });
   });
 
@@ -60,9 +52,7 @@ test.describe('общая ссылка на экране тренировки', 
     expect(copied).toBe(`${new URL(page.url()).origin}/s/${LINK.token}`);
   });
 
-  test('[ss-E12] «Отозвать ссылку» доступна в меню только при выданной ссылке', async ({
-    page,
-  }) => {
+  test('[ss-E12] «Отозвать ссылку» доступна в меню только при выданной ссылке', async ({ page }) => {
     const counters = await mockShare(page);
     await page.goto('/workouts/session');
     const share = page.getByRole('button', { name: SHARE_BUTTON, exact: true });

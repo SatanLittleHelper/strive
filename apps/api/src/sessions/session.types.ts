@@ -12,7 +12,9 @@ export interface SaveSetParams {
 
 export type SetResultRow = Prisma.set_resultGetPayload<Record<string, never>>;
 
-export type FinishedWorkoutSession = WorkoutSession & { finishedAt: string };
+export interface FinishedWorkoutSession extends WorkoutSession {
+  finishedAt: string;
+}
 
 export interface FinishedSessionExercises {
   id: number;

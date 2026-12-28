@@ -17,10 +17,7 @@ export default defineConfig({
   forbidOnly: isCI,
   retries: isCI ? 1 : 0,
   workers: isCI ? 2 : undefined,
-  reporter: [
-    ['list'],
-    ['html', { open: 'never', outputFolder: `${workspaceRoot}/tmp/playwright/report` }],
-  ],
+  reporter: [['list'], ['html', { open: 'never', outputFolder: `${workspaceRoot}/tmp/playwright/report` }]],
   outputDir: '../../tmp/playwright/test-results',
   use: { baseURL: 'http://127.0.0.1:4200', trace: 'on-first-retry' },
   webServer: [

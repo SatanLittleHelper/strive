@@ -1,21 +1,9 @@
 import { randomUUID } from 'node:crypto';
 import { expect, test, type APIRequestContext, type Page } from '@playwright/test';
-import {
-  DEFAULT_RPE,
-  DEVICE_ID_HEADER,
-  type WorkoutSession,
-  type WorkoutSummary,
-} from '@strive/api-interfaces';
+import { DEFAULT_RPE, DEVICE_ID_HEADER, type WorkoutSession, type WorkoutSummary } from '@strive/api-interfaces';
 import { API_URL, LEGS_WORKOUT_LINK, MOBILE_VIEWPORT } from './e2e.constants';
 import { fillSetForm } from './support/session.fixtures';
-import {
-  bottomFinishButton,
-  saveButton,
-  todayGroup,
-  todayRow,
-  weightField,
-  repsField,
-} from './support/session.page';
+import { bottomFinishButton, saveButton, todayGroup, todayRow, weightField, repsField } from './support/session.page';
 import { swipeRow } from './support/swipe';
 
 const DEVICE_STORAGE_KEY = 'strive.device-id';
@@ -28,9 +16,7 @@ const PLANNED_SETS = 3;
 
 test.afterEach(async ({ page, request }) => {
   // У каждого browser context своё устройство; завершаем оставшуюся сессию даже после ошибки теста.
-  const deviceId = await page
-    .evaluate((key) => localStorage.getItem(key), DEVICE_STORAGE_KEY)
-    .catch(() => null);
+  const deviceId = await page.evaluate((key) => localStorage.getItem(key), DEVICE_STORAGE_KEY).catch(() => null);
   if (!deviceId) return;
   const headers = { [DEVICE_ID_HEADER]: deviceId };
   const active = await request.get(`${API_URL}/api/sessions/active`, { headers });
@@ -70,9 +56,7 @@ test.describe('выполнение тренировки на реальном A
           page.getByRole('img', { name: `Выполнено ${setNumber} из ${PLANNED_SETS} подходов` }),
         ).toBeVisible();
       } else {
-        await expect(
-          page.getByRole('heading', { name: 'Ягодичный мост в тренажере', level: 2 }),
-        ).toBeVisible();
+        await expect(page.getByRole('heading', { name: 'Ягодичный мост в тренажере', level: 2 })).toBeVisible();
       }
     }
   }
@@ -83,9 +67,7 @@ test.describe('выполнение тренировки на реальном A
     await expect(weightField(page)).toHaveValue(SEED_WEIGHT);
     await expect(repsField(page)).toHaveValue(SEED_REPS);
     await expect(
-      page
-        .getByRole('radiogroup', { name: 'RPE от 1 до 5' })
-        .getByRole('radio', { name: DEFAULT_RPE_LABEL }),
+      page.getByRole('radiogroup', { name: 'RPE от 1 до 5' }).getByRole('radio', { name: DEFAULT_RPE_LABEL }),
     ).toBeChecked();
   });
 
@@ -132,18 +114,15 @@ test.describe('выполнение тренировки на реальном A
     const { id, workout } = started.data;
     for (const exercise of workout.exercises) {
       for (let setNumber = 1; setNumber <= exercise.sets; setNumber += 1) {
-        const saved = await request.put(
-          `${API_URL}/api/sessions/${id}/sets/${exercise.id}/${setNumber}`,
-          {
-            headers,
-            data: {
-              weight: exercise.weight ?? FALLBACK_WEIGHT,
-              reps: exercise.reps,
-              rpe: DEFAULT_RPE,
-              note: null,
-            },
+        const saved = await request.put(`${API_URL}/api/sessions/${id}/sets/${exercise.id}/${setNumber}`, {
+          headers,
+          data: {
+            weight: exercise.weight ?? FALLBACK_WEIGHT,
+            reps: exercise.reps,
+            rpe: DEFAULT_RPE,
+            note: null,
           },
-        );
+        });
         expect(saved.ok()).toBeTruthy();
       }
     }
@@ -166,9 +145,7 @@ test.describe('выполнение тренировки на реальном A
     await startLegsWorkout(page);
     await fillSetForm(page, { weight: '' }, 1);
     await saveButton(page).click();
-    await expect(
-      page.getByRole('img', { name: `Выполнено 1 из ${PLANNED_SETS} подходов` }),
-    ).toBeVisible();
+    await expect(page.getByRole('img', { name: `Выполнено 1 из ${PLANNED_SETS} подходов` })).toBeVisible();
     await page.getByRole('button', { name: 'Завершить', exact: true }).click();
     await page.getByRole('dialog').getByRole('button', { name: 'Завершить', exact: true }).click();
     await expect(page).toHaveURL(/\/history\/\d+$/);

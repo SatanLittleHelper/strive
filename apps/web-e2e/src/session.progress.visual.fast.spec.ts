@@ -6,9 +6,7 @@ import { VISUAL_NOW, VISUAL_STYLES, VISUAL_USE } from './support/visual';
 test.describe('индикатор прогресса против макета', () => {
   test.use(VISUAL_USE);
 
-  test('[rf-E30] индикатор с частичным прогрессом и суперсетом совпадает с эталоном', async ({
-    page,
-  }) => {
+  test('[rf-E30] индикатор с частичным прогрессом и суперсетом совпадает с эталоном', async ({ page }) => {
     await page.clock.install({ time: VISUAL_NOW });
     await startSessionServer(page, {
       session: makeSession({
@@ -18,9 +16,9 @@ test.describe('индикатор прогресса против макета',
     });
     await page.goto('/workouts/session');
 
-    await expect(page.getByTestId('progress-segments')).toHaveScreenshot(
-      'progress-partial-superset.png',
-      { stylePath: VISUAL_STYLES, maxDiffPixels: 0 },
-    );
+    await expect(page.getByTestId('progress-segments')).toHaveScreenshot('progress-partial-superset.png', {
+      stylePath: VISUAL_STYLES,
+      maxDiffPixels: 0,
+    });
   });
 });

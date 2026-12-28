@@ -33,9 +33,7 @@ export class SetRingsComponent {
 
     return weight === null ? 'Вес: цель не задана' : `Вес: цель ${weight} кг`;
   });
-  protected readonly setsLabel = computed(
-    () => `Выполнено ${this.savedCount()} из ${this.plannedSets()} подходов`,
-  );
+  protected readonly setsLabel = computed(() => `Выполнено ${this.savedCount()} из ${this.plannedSets()} подходов`);
   protected readonly setsText = computed(() => `${this.savedCount()}/${this.plannedSets()}`);
   protected readonly caption = computed(() => {
     const { mode, setNumber } = this.editorSet();

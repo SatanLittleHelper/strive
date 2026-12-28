@@ -49,9 +49,7 @@ test.describe('сквозной сценарий на реальном API', () 
 
     await test.step('список', async () => {
       await page.getByRole('link', { name: '← История' }).click();
-      await expect(main.getByRole('link', { name: LEGS_WORKOUT_LINK })).toContainText(
-        EXPECTED_SUMMARY,
-      );
+      await expect(main.getByRole('link', { name: LEGS_WORKOUT_LINK })).toContainText(EXPECTED_SUMMARY);
     });
   });
 });

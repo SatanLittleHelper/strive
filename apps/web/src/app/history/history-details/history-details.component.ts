@@ -1,26 +1,27 @@
 import { DatePipe } from '@angular/common';
 import { ChangeDetectionStrategy, Component, inject, input } from '@angular/core';
 import { RouterLink } from '@angular/router';
-import { TuiCell, TuiLink, TuiTitle } from '@taiga-ui/core';
-import { TuiBadge, TuiSkeleton } from '@taiga-ui/kit';
-import { TuiCardLarge, TuiHeader } from '@taiga-ui/layout';
+import { TuiLink, TuiTitle } from '@taiga-ui/core';
+import { TuiBadge } from '@taiga-ui/kit';
+import { TuiHeader } from '@taiga-ui/layout';
 import { SessionsService } from '../../sessions';
 import { ResourceStateComponent } from '../../shared/resource-state';
 import { formatDuration, formatVolume } from '../format-session-summary';
-import { SESSION_DATE_FORMAT, SKELETON_ROWS } from '../history.constants';
+import { HistoryExerciseComponent } from '../history-exercise';
+import { SESSION_DATE_FORMAT } from '../history.constants';
+import { ListSkeletonComponent } from '../../shared/list-skeleton';
 
 @Component({
   selector: 'app-history-details',
   imports: [
+    ListSkeletonComponent,
     ResourceStateComponent,
+    HistoryExerciseComponent,
     DatePipe,
     RouterLink,
     TuiBadge,
-    TuiCardLarge,
-    TuiCell,
     TuiHeader,
     TuiLink,
-    TuiSkeleton,
     TuiTitle,
   ],
   templateUrl: './history-details.component.html',
@@ -32,7 +33,6 @@ export class HistoryDetailsComponent {
 
   // отсутствие/незавершённая/чужая сводка — 200 data:null → пустая ветка; 400 — ошибка с повтором
   protected readonly summary = inject(SessionsService).getSummary(this.id);
-  protected readonly skeletonRows = SKELETON_ROWS;
   protected readonly dateFormat = SESSION_DATE_FORMAT;
   protected readonly formatDuration = formatDuration;
   protected readonly formatVolume = formatVolume;

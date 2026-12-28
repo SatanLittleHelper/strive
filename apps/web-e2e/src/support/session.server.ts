@@ -1,37 +1,11 @@
 import type { Page } from '@playwright/test';
-import type {
-  SaveSetResultRequest,
-  SessionHistoryResponse,
-  SetResult,
-  WorkoutSession,
-} from '@strive/api-interfaces';
+import type { SaveSetResultRequest, SetResult, WorkoutSession } from '@strive/api-interfaces';
 import { errorBody, makeSession, ok, STARTED_AT } from './session.fixtures';
+import type { SavedRequest, SessionServer, SessionServerOptions } from './session.server.types';
 
 const HTTP_OK = 200;
 const SET_URL_PATTERN = '**/api/sessions/1/sets/*/*';
 const SET_URL_REGEX = /\/sets\/(\d+)\/(\d+)$/;
-
-export interface SavedRequest {
-  workoutExerciseId: number;
-  setNumber: number;
-  body: SaveSetResultRequest;
-}
-
-export interface SessionServerOptions {
-  session?: WorkoutSession;
-  history?: SessionHistoryResponse | { status: number };
-  saveStatus?: number;
-  finishStatus?: number;
-  holdSaves?: boolean;
-  holdHistory?: boolean;
-}
-
-export interface SessionServer {
-  saves: SavedRequest[];
-  finishes: string[];
-  releaseSaves: () => void;
-  releaseHistory: () => void;
-}
 
 function createGate(held: boolean): { wait: () => Promise<void>; release: () => void } {
   const state = { release: (): void => undefined };
@@ -44,10 +18,7 @@ function createGate(held: boolean): { wait: () => Promise<void>; release: () => 
   return { wait: () => promise, release: () => state.release() };
 }
 
-function withSavedSet(
-  session: WorkoutSession,
-  { workoutExerciseId, setNumber, body }: SavedRequest,
-) {
+function withSavedSet(session: WorkoutSession, { workoutExerciseId, setNumber, body }: SavedRequest) {
   const saved: SetResult = {
     workoutExerciseId,
     setNumber,
@@ -61,17 +32,13 @@ function withSavedSet(
     (result) => !(result.workoutExerciseId === workoutExerciseId && result.setNumber === setNumber),
   );
   const results = [...others, saved].sort(
-    (first, second) =>
-      first.workoutExerciseId - second.workoutExerciseId || first.setNumber - second.setNumber,
+    (first, second) => first.workoutExerciseId - second.workoutExerciseId || first.setNumber - second.setNumber,
   );
 
   return { ...session, results };
 }
 
-export async function startSessionServer(
-  page: Page,
-  options: SessionServerOptions = {},
-): Promise<SessionServer> {
+export async function startSessionServer(page: Page, options: SessionServerOptions = {}): Promise<SessionServer> {
   const {
     session = makeSession(),
     history = { exercises: [] },

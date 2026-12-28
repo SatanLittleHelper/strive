@@ -25,13 +25,7 @@ async function openHome(page: Page): Promise<void> {
   await expect(page.getByRole('status', { name: 'Загрузка главной' })).toHaveCount(0);
 }
 
-async function openActiveSession({
-  page,
-  navigate,
-}: {
-  page: Page;
-  navigate: () => Promise<unknown>;
-}) {
+async function openActiveSession({ page, navigate }: { page: Page; navigate: () => Promise<unknown> }) {
   await mockActive(page, session);
   await mockHistory(page);
   const activeResponse = page.waitForResponse('**/api/sessions/active');

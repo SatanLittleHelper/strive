@@ -1,9 +1,4 @@
-import {
-  Validators,
-  type AbstractControl,
-  type ValidationErrors,
-  type ValidatorFn,
-} from '@angular/forms';
+import { Validators, type AbstractControl, type ValidationErrors, type ValidatorFn } from '@angular/forms';
 import { SET_RESULT_LIMITS } from '@strive/api-interfaces';
 import { WEIGHT_DECIMAL_PLACES, WEIGHT_MIN } from '../sessions.constants';
 
@@ -41,6 +36,4 @@ export const RPE_VALIDATORS: ValidatorFn[] = [
   integer,
 ];
 
-export const NOTE_VALIDATORS: ValidatorFn[] = [
-  Validators.maxLength(SET_RESULT_LIMITS.noteMaxLength),
-];
+export const NOTE_VALIDATORS: ValidatorFn[] = [Validators.maxLength(SET_RESULT_LIMITS.noteMaxLength)];

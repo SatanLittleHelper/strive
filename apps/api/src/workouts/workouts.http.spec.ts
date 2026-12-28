@@ -162,11 +162,7 @@ describe('HTTP каталога тренировок', () => {
 
     expect(response.status).toBe(HttpStatus.OK);
     const workout = (response.body as ApiResponse<Workout>).data;
-    expect(workout?.exercises.map((item) => item.supersetGroup)).toEqual([
-      SUPERSET_GROUP,
-      SUPERSET_GROUP,
-      null,
-    ]);
+    expect(workout?.exercises.map((item) => item.supersetGroup)).toEqual([SUPERSET_GROUP, SUPERSET_GROUP, null]);
   });
 
   it('[E2] каталог с суперсетами отдаётся прежним форматом сводок', async () => {
