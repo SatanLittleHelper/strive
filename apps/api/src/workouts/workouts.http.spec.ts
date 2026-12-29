@@ -11,7 +11,6 @@ import {
   insertWorkoutExercise,
   useDatabaseClient,
 } from '../test-support/index.js';
-import { WorkoutsController } from './workouts.controller.js';
 
 const SUPERSET_GROUP = 1;
 const SUPERSET_WORKOUT = { name: 'Суперсет HTTP' };
@@ -27,8 +26,6 @@ describe('HTTP каталога тренировок', () => {
   const state: { app?: INestApplication; url?: string } = {};
 
   beforeAll(async () => {
-    // dev-запуск идёт через tsx, который не эмитит метаданные типов параметров: проверяем в тех же условиях
-    Reflect.deleteMetadata('design:paramtypes', WorkoutsController.prototype, 'getDetails');
     process.env['LOG_PRETTY'] = 'false';
     process.env['DATABASE_URL'] = getDatabaseUrl();
     const { AppModule } = await import('../app/app.module.js');

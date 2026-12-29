@@ -1,0 +1,13 @@
+<article class="grid gap-4">
+  <h1 tuiTitle="l">{{ view().name }}</h1>
+  <app-exercise-tags [tags]="view().tags" />
+  <app-exercise-images
+    [images]="view().images"
+    [name]="view().name"
+  />
+  <app-exercise-instructions
+    [language]="view().language"
+    [steps]="view().steps"
+  />
+  <p class="text-(--tui-text-secondary)">Источники: {{ view().credits }}</p>
+</article>

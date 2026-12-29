@@ -19,6 +19,17 @@
       "title": "Вкладка «Упражнения» и новое меню из четырёх вкладок",
       "ticket": "TBD",
       "dependsOn": ["L1"],
+      "stepFolder": "docs/training-programs/steps/exercises-tab/",
+      "status": "closed",
+      "specPath": "docs/training-programs/steps/exercises-tab/2026-12-28-exercises-tab-design.md",
+      "testPlanPath": null,
+      "planPath": null
+    },
+    {
+      "id": "L3",
+      "title": "Пагинация списка упражнений на бэкенде вместо порций на клиенте",
+      "ticket": "TBD",
+      "dependsOn": ["L2"],
       "stepFolder": null,
       "status": "not-started",
       "specPath": null,

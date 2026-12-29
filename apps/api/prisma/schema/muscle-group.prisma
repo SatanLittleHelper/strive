@@ -1,0 +1,6 @@
+model muscle_group {
+  id      Int      @id @default(autoincrement())
+  key     String   @unique
+  name    String
+  muscles muscle[]
+}

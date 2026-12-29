@@ -1,0 +1,26 @@
+<ul class="grid">
+  @for (row of rows(); track row.id) {
+    <li>
+      <a
+        tuiCell="l"
+        [routerLink]="['/exercises', row.id]"
+      >
+        <span tuiTitle>
+          {{ row.name }}
+          <span tuiSubtitle>{{ row.subtitle }}</span>
+        </span>
+      </a>
+    </li>
+  }
+</ul>
+@if (hasMore()) {
+  <button
+    appearance="neutral"
+    class="mt-3 w-full"
+    tuiButton
+    type="button"
+    (click)="showMore()"
+  >
+    Показать ещё
+  </button>
+}

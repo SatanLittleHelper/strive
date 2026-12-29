@@ -1,0 +1,9 @@
+<div class="flex flex-wrap gap-2">
+  @for (tag of tags(); track tag.label) {
+    <span
+      tuiBadge
+      [appearance]="tag.appearance"
+      >{{ tag.label }}</span
+    >
+  }
+</div>

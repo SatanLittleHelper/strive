@@ -1,0 +1,10 @@
+model exercise_muscle {
+  exercise_id Int
+  muscle_id   Int
+  is_primary  Boolean
+  exercise    exercise @relation(fields: [exercise_id], references: [id], onDelete: Cascade)
+  muscle      muscle   @relation(fields: [muscle_id], references: [id])
+
+  @@id([exercise_id, muscle_id])
+  @@index([muscle_id])
+}

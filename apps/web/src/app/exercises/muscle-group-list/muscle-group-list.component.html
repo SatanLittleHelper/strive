@@ -1,0 +1,29 @@
+<app-resource-state
+  emptyMessage="Упражнений пока нет"
+  errorMessage="Не удалось загрузить упражнения"
+  loadingLabel="Загрузка групп"
+  [resource]="groups"
+>
+  <app-list-skeleton
+    loading
+    variant="cell"
+  />
+  <ng-template
+    #readyContent
+    let-data
+  >
+    <ul class="grid">
+      @for (group of data; track group.key) {
+        <li>
+          <a
+            tuiCell="l"
+            [routerLink]="['/exercises/group', group.key]"
+          >
+            <span tuiTitle>{{ group.label }}</span>
+            <span class="ml-auto">{{ group.count }}</span>
+          </a>
+        </li>
+      }
+    </ul>
+  </ng-template>
+</app-resource-state>

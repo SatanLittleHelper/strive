@@ -1,4 +1,4 @@
-import { Controller, Get, Inject } from '@nestjs/common';
+import { Controller, Get } from '@nestjs/common';
 import { HealthCheck, HealthCheckService, PrismaHealthIndicator, type HealthCheckResult } from '@nestjs/terminus';
 import { PrismaService } from '../prisma/index.js';
 import { DATABASE_INDICATOR_KEY } from './health.constants.js';
@@ -6,9 +6,9 @@ import { DATABASE_INDICATOR_KEY } from './health.constants.js';
 @Controller('health')
 export class HealthController {
   constructor(
-    @Inject(HealthCheckService) private readonly health: HealthCheckService,
-    @Inject(PrismaHealthIndicator) private readonly prismaIndicator: PrismaHealthIndicator,
-    @Inject(PrismaService) private readonly prisma: PrismaService,
+    private readonly health: HealthCheckService,
+    private readonly prismaIndicator: PrismaHealthIndicator,
+    private readonly prisma: PrismaService,
   ) {}
 
   @Get()

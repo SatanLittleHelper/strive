@@ -15,7 +15,10 @@
         tuiTab
         [routerLink]="item.path"
         [routerLinkActiveOptions]="{ exact: !!item.exact }"
-        ><span class="max-md:mx-auto">{{ item.label }}</span></a
+        ><span class="flex items-center gap-1 max-md:mx-auto max-md:flex-col max-md:text-xs">
+          <tui-icon [icon]="item.icon" />
+          {{ item.label }}
+        </span></a
       >
     }
   </tui-tabs>

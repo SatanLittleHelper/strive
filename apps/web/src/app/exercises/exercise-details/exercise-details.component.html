@@ -1,0 +1,29 @@
+<section class="grid gap-4">
+  <button
+    appearance="flat"
+    class="justify-self-start"
+    size="s"
+    tuiButton
+    type="button"
+    (click)="back()"
+  >
+    ← Назад
+  </button>
+  <app-resource-state
+    emptyMessage="Упражнение не найдено"
+    errorMessage="Не удалось загрузить упражнение"
+    loadingLabel="Загрузка упражнения"
+    [resource]="exercise"
+  >
+    <app-list-skeleton
+      loading
+      variant="cell"
+    />
+    <ng-template
+      #readyContent
+      let-data
+    >
+      <app-exercise-card [exercise]="data" />
+    </ng-template>
+  </app-resource-state>
+</section>

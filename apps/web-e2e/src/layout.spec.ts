@@ -2,7 +2,7 @@ import { expect, test, type Page } from '@playwright/test';
 import { DESKTOP_VIEWPORT, MOBILE_VIEWPORT } from './e2e.constants';
 import { mockSessionList } from './support/history.fixtures';
 
-const NAV_TAB_COUNT = 3;
+const NAV_TAB_COUNT = 4;
 const CENTER_TOLERANCE = 1;
 const MIN_EDGE_GAP = 8;
 
@@ -101,7 +101,7 @@ for (const [viewportName, viewport] of [
     await page.setViewportSize(viewport);
     await page.goto('/');
 
-    for (const name of ['Главная', 'Тренировки', 'История']) {
+    for (const name of ['Главная', 'Тренировки', 'Упражнения', 'История']) {
       const box = await mainNavigation(page).getByRole('link', { name }).boundingBox();
 
       expect(box?.height ?? 0).toBeGreaterThanOrEqual(44);

@@ -1,0 +1,30 @@
+model muscle {
+  id        Int               @id @default(autoincrement())
+  group_id  Int
+  code      muscle_code       @unique
+  group     muscle_group      @relation(fields: [group_id], references: [id])
+  exercises exercise_muscle[]
+
+  @@index([group_id])
+}
+
+enum muscle_code {
+  quadriceps
+  hamstrings
+  glutes
+  calves
+  chest
+  lats
+  middle_back
+  lower_back
+  traps
+  shoulders
+  biceps
+  triceps
+  abdominals
+  cardio
+  forearms
+  adductors
+  abductors
+  neck
+}

@@ -16,8 +16,6 @@ import {
   setShare,
   useDatabaseClient,
 } from '../test-support/index.js';
-import { SessionsController } from './sessions.controller.js';
-import { SharedController } from './shared.controller.js';
 
 const DEVICE_ID = randomUUID();
 const OTHER_DEVICE_ID = randomUUID();
@@ -36,10 +34,6 @@ describe('HTTP общей ссылки на сессию', () => {
   const state: { app?: INestApplication; url?: string } = {};
 
   beforeAll(async () => {
-    for (const method of ['share', 'revokeShare', 'active']) {
-      Reflect.deleteMetadata('design:paramtypes', SessionsController.prototype, method);
-    }
-    Reflect.deleteMetadata('design:paramtypes', SharedController.prototype, 'get');
     process.env['LOG_PRETTY'] = 'false';
     process.env['DATABASE_URL'] = getDatabaseUrl();
     const { AppModule } = await import('../app/app.module.js');

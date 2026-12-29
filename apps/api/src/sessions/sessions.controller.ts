@@ -1,17 +1,4 @@
-import {
-  Body,
-  Controller,
-  Delete,
-  Get,
-  Header,
-  HttpCode,
-  Inject,
-  Param,
-  Post,
-  Put,
-  UseGuards,
-  ValidationPipe,
-} from '@nestjs/common';
+import { Body, Controller, Delete, Get, Header, HttpCode, Param, Post, Put, UseGuards } from '@nestjs/common';
 import type {
   SessionHistoryResponse,
   SessionListResponse,
@@ -19,7 +6,6 @@ import type {
   ShareLink,
   WorkoutSession,
 } from '@strive/api-interfaces';
-import { VALIDATION_PIPE_OPTIONS } from '../common/validation-pipe.constants.js';
 import { DeviceId, DeviceIdGuard } from '../device-id/index.js';
 import { SaveSetResultDto } from './save-set-result.dto.js';
 import { SessionIdDto } from './session-id.dto.js';
@@ -30,7 +16,7 @@ import { StartSessionDto } from './start-session.dto.js';
 @Controller('sessions')
 @UseGuards(DeviceIdGuard)
 export class SessionsController {
-  constructor(@Inject(SessionRepository) private readonly sessions: SessionRepository) {}
+  constructor(private readonly sessions: SessionRepository) {}
 
   @Get('active')
   @Header('Cache-Control', 'no-store')
@@ -47,7 +33,7 @@ export class SessionsController {
   @Post()
   start(
     @DeviceId() deviceId: string,
-    @Body(new ValidationPipe({ ...VALIDATION_PIPE_OPTIONS, expectedType: StartSessionDto }))
+    @Body()
     body: StartSessionDto,
   ): Promise<WorkoutSession> {
     return this.sessions.start(deviceId, body.workoutId);
@@ -57,7 +43,7 @@ export class SessionsController {
   @Header('Cache-Control', 'no-store')
   async get(
     @DeviceId() deviceId: string,
-    @Param(new ValidationPipe({ ...VALIDATION_PIPE_OPTIONS, expectedType: SessionIdDto }))
+    @Param()
     params: SessionIdDto,
   ): Promise<WorkoutSession | null> {
     return this.sessions.findOwnedForRead(deviceId, params.id);
@@ -67,7 +53,7 @@ export class SessionsController {
   @Header('Cache-Control', 'no-store')
   async summary(
     @DeviceId() deviceId: string,
-    @Param(new ValidationPipe({ ...VALIDATION_PIPE_OPTIONS, expectedType: SessionIdDto }))
+    @Param()
     params: SessionIdDto,
   ): Promise<SessionSummary | null> {
     return this.sessions.findSummaryForRead(deviceId, params.id);
@@ -77,7 +63,7 @@ export class SessionsController {
   @Header('Cache-Control', 'no-store')
   history(
     @DeviceId() deviceId: string,
-    @Param(new ValidationPipe({ ...VALIDATION_PIPE_OPTIONS, expectedType: SessionIdDto }))
+    @Param()
     params: SessionIdDto,
   ): Promise<SessionHistoryResponse> {
     return this.sessions.getHistory(deviceId, params.id);
@@ -86,9 +72,9 @@ export class SessionsController {
   @Put(':id/sets/:workoutExerciseId/:setNumber')
   saveSet(
     @DeviceId() deviceId: string,
-    @Param(new ValidationPipe({ ...VALIDATION_PIPE_OPTIONS, expectedType: SetResultParamsDto }))
+    @Param()
     params: SetResultParamsDto,
-    @Body(new ValidationPipe({ ...VALIDATION_PIPE_OPTIONS, expectedType: SaveSetResultDto }))
+    @Body()
     body: SaveSetResultDto,
   ): Promise<WorkoutSession> {
     return this.sessions.saveSetResult({
@@ -106,7 +92,7 @@ export class SessionsController {
   @HttpCode(200)
   finish(
     @DeviceId() deviceId: string,
-    @Param(new ValidationPipe({ ...VALIDATION_PIPE_OPTIONS, expectedType: SessionIdDto }))
+    @Param()
     params: SessionIdDto,
   ): Promise<WorkoutSession> {
     return this.sessions.finish(deviceId, params.id);
@@ -115,7 +101,7 @@ export class SessionsController {
   @Post(':id/share')
   share(
     @DeviceId() deviceId: string,
-    @Param(new ValidationPipe({ ...VALIDATION_PIPE_OPTIONS, expectedType: SessionIdDto }))
+    @Param()
     params: SessionIdDto,
   ): Promise<ShareLink> {
     return this.sessions.getOrCreateShare(deviceId, params.id);
@@ -125,7 +111,7 @@ export class SessionsController {
   @HttpCode(204)
   async revokeShare(
     @DeviceId() deviceId: string,
-    @Param(new ValidationPipe({ ...VALIDATION_PIPE_OPTIONS, expectedType: SessionIdDto }))
+    @Param()
     params: SessionIdDto,
   ): Promise<void> {
     await this.sessions.revokeShare(deviceId, params.id);

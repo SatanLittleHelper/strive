@@ -1,4 +1,4 @@
-import { Inject, Injectable } from '@nestjs/common';
+import { Injectable } from '@nestjs/common';
 import type { Workout, WorkoutSummary } from '@strive/api-interfaces';
 import { PrismaService } from '../../prisma/index.js';
 import { toWorkout, toWorkoutSummary } from '../workout.mapper.js';
@@ -6,7 +6,7 @@ import { WORKOUT_INCLUDE, WORKOUT_SUMMARY_INCLUDE } from '../workouts.constants.
 
 @Injectable()
 export class WorkoutRepository {
-  constructor(@Inject(PrismaService) private readonly prisma: PrismaService) {}
+  constructor(private readonly prisma: PrismaService) {}
 
   async findAll(): Promise<WorkoutSummary[]> {
     const rows = await this.prisma.workout.findMany({

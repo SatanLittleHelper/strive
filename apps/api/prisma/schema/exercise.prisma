@@ -4,11 +4,26 @@ model exercise {
   name_en           String?
   instructions_en   String[]           @default([])
   instructions_ru   String[]           @default([])
-  primary_muscles   String[]           @default([])
-  secondary_muscles String[]           @default([])
-  equipment         String?
+  equipment         equipment?
+  search_text       String @default("")
+  muscles           exercise_muscle[]
   aliases           String[]           @default([])
   images            String[]           @default([])
   sources           Json               @default("[]") @db.JsonB
   workout_exercises workout_exercise[]
+}
+
+enum equipment {
+  bands
+  barbell
+  body_only
+  cable
+  dumbbell
+  ez_curl_bar
+  exercise_ball
+  foam_roll
+  kettlebells
+  machine
+  medicine_ball
+  other
 }
