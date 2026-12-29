@@ -22,7 +22,6 @@ import {
   insertWorkoutExercise,
   useDatabaseClient,
 } from '../test-support/index.js';
-import { SessionsController } from './sessions.controller.js';
 
 const LATERAL_NAME = 'Махи';
 const FIRST_ROW_WEIGHT = 10;
@@ -76,9 +75,6 @@ describe('HTTP сессий тренировок', () => {
   const state: { app?: INestApplication; url?: string } = {};
 
   beforeAll(async () => {
-    for (const method of ['active', 'list', 'start', 'get', 'summary', 'history', 'saveSet', 'finish']) {
-      Reflect.deleteMetadata('design:paramtypes', SessionsController.prototype, method);
-    }
     process.env['LOG_PRETTY'] = 'false';
     process.env['DATABASE_URL'] = getDatabaseUrl();
     const { AppModule } = await import('../app/app.module.js');

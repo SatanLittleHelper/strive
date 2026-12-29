@@ -24,3 +24,18 @@ export type {
   WorkoutSession,
 } from './workout-session.types.js';
 export type { HomeResponse, HomeWorkout } from './home.types.js';
+
+export { MIN_SEARCH_LENGTH } from './exercise.constants.js';
+export type {
+  Equipment,
+  ExerciseDetails,
+  ExerciseIdRequest,
+  ExerciseListItem,
+  ExerciseSearchRequest,
+  ExerciseSearchResponse,
+  ExerciseSection,
+  ExerciseSource,
+  InstructionsLanguage,
+  Muscle,
+  MuscleGroupSummary,
+} from './exercise.types.js';

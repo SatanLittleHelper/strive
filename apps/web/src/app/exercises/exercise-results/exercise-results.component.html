@@ -1,0 +1,25 @@
+<app-resource-state
+  emptyMessage="Ничего не найдено"
+  errorMessage="Не удалось загрузить упражнения"
+  loadingLabel="Загрузка упражнений"
+  [isEmpty]="isEmpty"
+  [resource]="resource()"
+>
+  <app-list-skeleton
+    loading
+    variant="cell"
+  />
+  <ng-template
+    #readyContent
+    let-data
+  >
+    @for (section of data.sections; track section.key) {
+      <section class="mt-4 grid gap-2 first:mt-0">
+        @if (showHeadings()) {
+          <h2 tuiTitle="m">{{ section.label }}</h2>
+        }
+        <app-exercise-list [exercises]="section.exercises" />
+      </section>
+    }
+  </ng-template>
+</app-resource-state>

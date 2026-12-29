@@ -1,4 +1,4 @@
-import { BadRequestException, ConflictException, Inject, Injectable, NotFoundException } from '@nestjs/common';
+import { BadRequestException, ConflictException, Injectable, NotFoundException } from '@nestjs/common';
 import {
   SET_RESULT_LIMITS,
   type SaveSetResultRequest,
@@ -25,7 +25,7 @@ import {
 
 @Injectable()
 export class SessionRepository {
-  constructor(@Inject(PrismaService) private readonly prisma: PrismaService) {}
+  constructor(private readonly prisma: PrismaService) {}
 
   async findActive(deviceId: string): Promise<WorkoutSession | null> {
     const row = await this.prisma.workout_session.findFirst({

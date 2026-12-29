@@ -1,4 +1,4 @@
-import { Inject, Injectable } from '@nestjs/common';
+import { Injectable } from '@nestjs/common';
 import type { HomeWorkout } from '@strive/api-interfaces';
 import { PrismaService } from '../../prisma/index.js';
 import { HOME_WORKOUT_SELECT } from './home.constants.js';
@@ -6,7 +6,7 @@ import { toHomeWorkout } from './home.mapper.js';
 
 @Injectable()
 export class HomeRepository {
-  constructor(@Inject(PrismaService) private readonly prisma: PrismaService) {}
+  constructor(private readonly prisma: PrismaService) {}
 
   async findActiveWorkoutName(deviceId: string): Promise<string | null> {
     const row = await this.prisma.workout_session.findFirst({

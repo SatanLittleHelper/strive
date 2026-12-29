@@ -1,10 +1,10 @@
-import { Controller, Get, Header, Inject, Param } from '@nestjs/common';
+import { Controller, Get, Header, Param } from '@nestjs/common';
 import type { SharedSessionResponse } from '@strive/api-interfaces';
 import { SharedSessionsService } from './shared-sessions.service.js';
 
 @Controller('shared')
 export class SharedController {
-  constructor(@Inject(SharedSessionsService) private readonly shared: SharedSessionsService) {}
+  constructor(private readonly shared: SharedSessionsService) {}
 
   // прогресс меняется каждые секунды, а после отзыва ответ должен пропасть: кэшировать нельзя
   @Get(':token')

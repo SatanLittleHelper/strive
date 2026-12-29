@@ -1,0 +1,15 @@
+<tui-textfield
+  tuiChevron
+  [stringify]="stringify"
+>
+  <label tuiLabel>Оборудование</label>
+  <input
+    placeholder="Всё оборудование"
+    tuiSelect
+    [formControl]="control"
+  />
+  <tui-data-list-wrapper
+    *tuiDropdown
+    [items]="items()"
+  />
+</tui-textfield>

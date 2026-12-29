@@ -1,0 +1,15 @@
+@if (language() === 'en') {
+  <p class="mb-2 text-(--tui-text-secondary)">Описание на английском</p>
+}
+@if (steps().length) {
+  <ol
+    class="grid list-decimal gap-2 pl-5"
+    [attr.lang]="language()"
+  >
+    @for (step of steps(); track step.number) {
+      <li>{{ step.text }}</li>
+    }
+  </ol>
+} @else {
+  <p class="text-(--tui-text-secondary)">Описания пока нет</p>
+}

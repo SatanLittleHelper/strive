@@ -1,0 +1,19 @@
+<section class="grid gap-4">
+  <a
+    routerLink="/exercises"
+    tuiLink
+    >← Все группы</a
+  >
+  <h1 tuiTitle="l">{{ title() }}</h1>
+  <app-exercise-search-field
+    [label]="'Поиск в «' + title() + '»'"
+    [value]="q() ?? ''"
+    (valueChange)="search($event)"
+  />
+  <app-equipment-filter
+    [options]="options()"
+    [value]="equipment() ?? ''"
+    (valueChange)="filter($event)"
+  />
+  <app-exercise-results [resource]="results" />
+</section>

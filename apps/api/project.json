@@ -10,10 +10,14 @@
       "inputs": [
         "{projectRoot}/prisma/schema/**",
         "{projectRoot}/prisma.config.ts",
-        { "externalDependencies": ["prisma", "@prisma/client"] }
+        {
+          "externalDependencies": ["prisma", "@prisma/client"]
+        }
       ],
       "outputs": ["{projectRoot}/src/generated"],
-      "options": { "command": "npm run db:generate" }
+      "options": {
+        "command": "npm run db:generate"
+      }
     },
     "build": {
       "executor": "nx:run-commands",
@@ -26,9 +30,13 @@
     "serve": {
       "executor": "nx:run-commands",
       "options": {
-        "command": "tsx watch --tsconfig apps/api/tsconfig.app.json apps/api/src/main.ts"
+        "commands": [
+          "tsc -p apps/api/tsconfig.app.json --watch --preserveWatchOutput",
+          "node --watch dist/apps/api/main.js"
+        ],
+        "parallel": true
       },
-      "dependsOn": ["^build", "generate"]
+      "dependsOn": ["build"]
     },
     "test": {
       "executor": "nx:run-commands",

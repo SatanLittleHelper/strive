@@ -27,6 +27,18 @@ export const appRoutes: Routes = [
         loadComponent: () => import('./workouts/workout-details').then((module) => module.WorkoutDetailsComponent),
       },
       {
+        path: 'exercises',
+        loadComponent: () => import('./exercises/exercise-groups').then((module) => module.ExerciseGroupsComponent),
+      },
+      {
+        path: 'exercises/group/:group',
+        loadComponent: () => import('./exercises/group-exercises').then((module) => module.GroupExercisesComponent),
+      },
+      {
+        path: 'exercises/:id',
+        loadComponent: () => import('./exercises/exercise-details').then((module) => module.ExerciseDetailsComponent),
+      },
+      {
         path: 'history',
         loadComponent: () => import('./history/history-list').then((module) => module.HistoryListComponent),
       },
